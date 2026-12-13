@@ -891,3 +891,93 @@ test("Starla offers the set-up when the sky is empty, and buttons are big enough
     const box = await b.boundingBox(); expect(box.height).toBeGreaterThanOrEqual(44);
   }
 });
+
+// ---- Questions to think through, and constellations (groups of galaxies) ----
+test("Starla: a question to think through gives room to think, shows a way to think about it, and keeps nothing you typed", async ({ page }) => {
+  const errs = errorsOf(page);
+  const THINK = { ...MINE, snacks: [{ id: "t-1", type: "think", galaxy: "g-light", title: "What makes a face feel trustworthy on camera?",
+    body: "Soft light from the front, eyes that catch a light, and a camera at eye level.", note: "From a lighting class" }] };
+  await plant(page, THINK);
+  expect(await page.evaluate(() => S.snacks[0].note)).toBe("From a lighting class");
+  await tab(page, "orbit");
+  await page.locator("[data-orbtab=quiz]").click();
+  await expect(page.locator("#orb-quiz .qq")).toHaveText("What makes a face feel trustworthy on camera?");
+  await expect(page.locator("#orb-quiz .meta")).toContainText("Comet Cocoa");
+  await page.locator("#orb-think").fill("my private idea 123");
+  await page.locator("#orb-reveal").click();
+  await expect(page.locator("#orb-quiz .orb-way")).toHaveText("Soft light from the front, eyes that catch a light, and a camera at eye level.");
+  await expect(page.locator("#orb-quiz")).toContainText("From a lighting class");
+  await page.locator("#orb-knew").click();
+  await expect(page.locator("#orb-quiz .orb-fb")).toHaveClass(/good/);
+  expect(await page.evaluate(() => S.snacks[0].box)).toBe(1);
+  // "New to me" brings it back soon, kindly
+  await page.locator("#orb-next").click();
+  await page.locator("#orb-reveal").click();
+  await page.locator("#orb-not").click();
+  await expect(page.locator("#orb-quiz .orb-fb")).toContainText("A good one to sit with");
+  expect(await page.evaluate(() => S.snacks[0].box)).toBe(0);
+  expect(await page.evaluate(() => localStorage.getItem("goal-galaxy-v1"))).not.toContain("my private idea 123");
+  // fed from the form like any snack
+  await page.locator("[data-orbtab=feed]").click();
+  await page.locator("[data-otype=think]").click();
+  await page.locator("#o-title").fill("Why does a long lens feel lonely?");
+  await page.locator("#o-body").fill("It squeezes the space and cuts the person off from what's around them.");
+  await page.locator("#o-feed").click();
+  await expect(page.locator("#o-err")).toContainText("Comet Cocoa filed under Lighting");
+  await page.locator("[data-orbtab=pantry]").click();
+  await expect(page.locator(".orb-snack")).toHaveCount(2);
+  expect(errs).toEqual([]);
+});
+
+const GROUPED = { goalGalaxy: 1, v: 1, goal: { title: "Fashions, Flowers & Film", why: "" },
+  galaxies: [
+    { id: "f-cam", name: "Camera", emoji: "🎥", color: "Teal", target: 40, group: "Film", outcomes: [{ id: "s1", text: "Build a camera" }] },
+    { id: "f-dit", name: "DIT", emoji: "💾", color: "Blue", target: 40, group: "Film", after: { id: "f-cam", level: 5 }, outcomes: [{ id: "s2", text: "Offload a card" }] },
+    { id: "x-run", name: "Pre-order runs", emoji: "👗", color: "Pink", target: 30, group: "  Fashion  ", outcomes: [{ id: "s3", text: "Open a run" }] },
+    { id: "x-look", name: "Lookbook", emoji: "📸", color: "Pink", target: 30, group: "Fashion", after: { id: "f-cam", level: 10 }, outcomes: [{ id: "s4", text: "Shoot a lookbook" }] },
+    { id: "loose", name: "Money", emoji: "💵", color: "Green", target: 30, outcomes: [{ id: "s5", text: "Pay rent" }] }],
+  courses: [], study: [] };
+
+test("constellations: galaxies can be grouped, and the sky shows one group at a time", async ({ page }) => {
+  const errs = errorsOf(page);
+  await plant(page, GROUPED);
+  expect(await page.evaluate(() => S.galaxies.map(g => g.group || null))).toEqual(["Film", "Film", "Fashion", "Fashion", null]);
+  expect(await page.evaluate(() => "group" in S.galaxies[4])).toBe(false);
+  const chips = page.locator(".group-chips [data-vgroup]");
+  await expect(chips).toHaveText(["All", "Film", "Fashion"]);
+  await expect(page.locator(".sky svg g[data-g]")).toHaveCount(5);
+  await chips.filter({ hasText: "Film" }).click();
+  await expect(page.locator(".sky svg g[data-g]")).toHaveCount(2);
+  await expect(page.locator(".gal-list .gal")).toHaveCount(2);
+  await expect(chips.filter({ hasText: "Film" })).toHaveAttribute("aria-pressed", "true");
+  // a galaxy that opens after one in another group still shows, on its own row
+  await page.locator(".group-chips [data-vgroup=Fashion]").click();
+  await expect(page.locator(".sky svg g[data-g]")).toHaveCount(2);
+  await expect(page.locator(".gal-list")).toContainText("Lookbook");
+  await page.reload();                                                          // the choice is remembered
+  await expect(page.locator(".gal-list .gal")).toHaveCount(2);
+  await page.locator(".group-chips [data-vgroup='']").click();
+  await expect(page.locator(".gal-list .gal")).toHaveCount(5);
+  // the galaxy form sets the group
+  await page.evaluate(() => galaxyEdit(gById("loose")));
+  await page.locator("#g-group").fill("Money & Home");
+  await page.locator("#g-save").click();
+  expect(await page.evaluate(() => gById("loose").group)).toBe("Money & Home");
+  await expect(chips).toHaveText(["All", "Film", "Fashion", "Money & Home"]);
+  await page.evaluate(() => galaxyEdit(gById("loose")));
+  await page.locator("#g-group").fill("");
+  await page.locator("#g-save").click();
+  expect(await page.evaluate(() => "group" in gById("loose"))).toBe(false);
+  expect(errs).toEqual([]);
+});
+
+test("constellations: Add to my sky fills in a missing group and never changes one I set; a wide row gets a wider sky", async ({ page }) => {
+  await plant(page, { ...GROUPED, galaxies: GROUPED.galaxies.map(g => ({ ...g, group: g.id === "f-cam" ? "Camera work" : undefined })) });
+  await expect(page.locator(".group-chips")).toHaveCount(0);                   // one group: nothing to choose between
+  await page.evaluate(t => mergeSky(readIncoming(t).sky), JSON.stringify(GROUPED));
+  expect(await page.evaluate(() => S.galaxies.map(g => g.group || null))).toEqual(["Camera work", "Film", "Fashion", "Fashion", null]);
+  // six galaxies with nothing before them need more room than the usual 1000
+  const six = { ...GROUPED, galaxies: Array.from({ length: 6 }, (_, i) => ({ id: "r" + i, name: "Root " + i, target: 20, outcomes: [{ id: "o" + i, text: "Star " + i }] })) };
+  await plant(page, six);
+  expect(await page.locator(".sky svg").getAttribute("viewBox")).toBe("0 0 1600 440");
+});

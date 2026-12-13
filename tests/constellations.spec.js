@@ -139,3 +139,14 @@ test("a share link carries the whole Constellation to another browser", async ({
   expect(errs).toEqual([]);
   await other.close();
 });
+
+test("a Constellation added to a sky puts its galaxies in a group named after it, and think snacks pass the checks", async ({ page }) => {
+  await page.goto("./");
+  const groups = await page.evaluate(d => cstSky(readConstellation(d)).galaxies.map(g => g.group), DIT);
+  expect(new Set(groups)).toEqual(new Set([DIT.title]));
+  const withThink = JSON.parse(JSON.stringify(DIT));
+  withThink.snacks.push({ galaxy: DIT.galaxies[0].id, type: "think", title: "What would you check first on a new camera?", body: "Its settings and its media.", note: "A way in, not the only one" });
+  expect(lib.check(withThink, "dit-basics.json")).toEqual([]);
+  const kept = await page.evaluate(d => readConstellation(d).snacks.at(-1), withThink);
+  expect(kept).toEqual({ galaxy: DIT.galaxies[0].id, type: "think", title: "What would you check first on a new camera?", body: "Its settings and its media.", note: "A way in, not the only one" });
+});

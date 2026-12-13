@@ -40,6 +40,9 @@ It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain th
   `goal-galaxy-wizard` (localStorage) until the last step, which builds the sky with `wizSky()` and opens it or
   adds it with `mergeSky()`. Galaxies may have optional `start` and `end` dates (`galDates()`); a galaxy without
   dates has no keys for them.
+  Galaxies may also have an optional `group` (`galGroup()`): the constellation they belong to, like "Film". With two
+  or more groups the sky shows chips to look at one at a time (kept in `goal-galaxy-view-group`); a galaxy without one
+  has no key for it. A Constellation added from the shelf puts its galaxies in a group named after it.
 - Starla can be renamed (`S.orbit.name`, `ON()` in the code). The category "Starla Tutor XP" keeps its name.
 - The star bot was called Orbit until December 2026. Inside the code and in sky files she is still `orbit`
   (`S.orbit`, `orbitView`, the `orbit` tab id); renaming those would strand players' skies. Study log lines made
