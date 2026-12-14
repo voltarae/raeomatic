@@ -3887,8 +3887,7 @@ function pocketOpen(tab){
       if (a === "tab") return tabTo(b.dataset.t);
       if (a === "key"){
         const k = b.dataset.k, keep = `[data-k="${k}"]`;
-        if (k === "up" || k === "dn"){ const sc = box.querySelector(".pk-scr"), by = Math.round(sc.clientHeight * .7) * (k === "dn" ? 1 : -1);
-          try { sc.scrollBy({top:by, behavior:"smooth"}); } catch(err){ sc.scrollTop += by; } return; }
+        if (k === "up" || k === "dn"){ const sc = box.querySelector(".pk-scr"); sc.scrollTop += Math.round(sc.clientHeight * .7) * (k === "dn" ? 1 : -1); return; }
         if (k === "prev" || k === "nxt") return tabTo(pkStep(k === "nxt" ? 1 : -1), keep);
         if (k === "esc"){ if (pkTab === "home") return closeSheet(); return tabTo("home"); }
         const en = pkEnter(box);
