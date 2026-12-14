@@ -478,10 +478,10 @@ button.sq{min-width:44px;padding-inline:.4rem}
 .pk-fab .pk-dot{top:2px;right:4px}
 body.paged .pk-fab{display:none}
 .wrap{padding-bottom:5.5rem}
-.pk-wrap{position:relative;width:min(100%,380px);margin:0 auto .5rem;padding-top:18px;--pk-h:clamp(160px,calc(100vh - 600px),300px)}
+.pk-wrap{position:relative;width:min(100%,380px);margin:0 auto .3rem;padding-top:14px}
 .pk-nub{position:absolute;top:0;left:50%;width:42px;height:34px;margin-left:-21px;border-radius:21px 21px 9px 9px;background:linear-gradient(160deg,#fff3a8,#f6c35a);box-shadow:0 0 0 3px #111,inset 3px 3px 0 rgba(255,255,255,.6)}
 .pk-nub::after{content:"";position:absolute;left:12px;top:8px;width:18px;height:12px;border-radius:6px;background:#fff;box-shadow:inset 2px 2px 0 rgba(0,0,0,.4),0 0 0 3px #111}
-.pk-device{position:relative;margin-top:12px;padding:2.4rem 1.2rem 1.6rem;border-radius:46% 46% 44% 44% / 30% 30% 26% 26%;color:#111;
+.pk-device{position:relative;margin-top:10px;padding:2rem 1.1rem 1.3rem;border-radius:46% 46% 44% 44% / 30% 30% 26% 26%;color:#111;
   box-shadow:0 0 0 4px #111,8px 10px 0 4px rgba(0,0,0,.22),inset 9px 11px 0 rgba(255,255,255,.32),inset -10px -14px 0 rgba(0,0,0,.28)}
 .pk-device::before{content:"";position:absolute;inset:11px;border-radius:inherit;border:3px solid rgba(255,255,255,.3);pointer-events:none}
 .s-clear{background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.65),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.45),rgba(167,123,216,.55) 45%,rgba(70,40,110,.75)),linear-gradient(160deg,#c9b2ea,#5d3f8c)}
@@ -498,11 +498,12 @@ body.paged .pk-fab{display:none}
 .pk-mi:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 5px #111}
 .pk-i{width:22px;height:22px;flex:none}
 .pk-dot{position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:#e0453a;box-shadow:0 0 0 2px #fff}
-.pk-scr{height:var(--pk-h);overflow:auto;overflow-x:hidden;overscroll-behavior:contain;overflow-wrap:anywhere;padding-right:2px;font:400 14.5px/1.4 'Courier Prime','Courier New',monospace}
+.pk-scr{height:var(--pk-h,220px);max-width:100%;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;overflow-wrap:anywhere;padding-right:2px;font:400 14.5px/1.4 'Courier Prime','Courier New',monospace}
 .pk-scr:focus-visible{outline:3px solid #1f2618;outline-offset:2px}
 .pk-meter>span{min-width:0}
 .pk-scr h4{margin:.3rem 0 .35rem;font:400 22px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.05em;border-bottom:2px solid #1f2618}
 .pk-scr p{margin:.25rem 0}
+.pk-scr *{max-width:100%;box-sizing:border-box}
 .pk-pet{text-align:center}
 .pk-bot svg{display:block;margin:0 auto;width:112px;height:auto}
 .pk-name{font:400 22px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.06em}
@@ -515,10 +516,10 @@ body.paged .pk-fab{display:none}
 .pk-list{list-style:none;margin:.3rem 0;padding:0}
 .pk-card{background:rgba(255,255,255,.55);border:2px solid #1f2618;border-radius:6px;padding:.4rem .5rem;margin:.35rem 0}
 .pk-card.first{border-left:6px solid #139a93}
-.pk-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px dashed #1f2618;padding:.3rem 0}
+.pk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.2rem .5rem;border-bottom:1px dashed #1f2618;padding:.3rem 0}
 .pk-row span{display:inline-flex;align-items:center;gap:.3rem}
 .pk-row.got>span:first-child{font-weight:700}
-.pk-btn{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin:.25rem .25rem .1rem 0;padding:.4rem .65rem;background:#fff;color:#1f2618;border:2px solid #1f2618;border-radius:6px;box-shadow:none;font:700 14px/1.1 'Courier Prime',monospace;cursor:pointer}
+.pk-btn{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;white-space:normal;text-align:left;margin:.25rem .25rem .1rem 0;padding:.4rem .65rem;background:#fff;color:#1f2618;border:2px solid #1f2618;border-radius:6px;box-shadow:none;font:700 14px/1.1 'Courier Prime',monospace;cursor:pointer}
 .pk-btn.pri{background:#1f2618;color:#fff}
 .pk-btn:hover,.pk-btn:focus-visible{background:#f6c35a;color:#111}
 .pk-btn[aria-pressed="true"]{background:#139a93;color:#fff}
@@ -528,21 +529,39 @@ body.paged .pk-fab{display:none}
 .pk-seg button{flex:1;min-height:44px;background:#fff;color:#1f2618;border:0;border-radius:0;box-shadow:none;font:400 17px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em;cursor:pointer}
 .pk-seg button+button{border-left:2px solid #1f2618}
 .pk-seg button[aria-pressed="true"]{background:#1f2618;color:#fff}
-.pk-line{height:2.9em;margin:.5rem 0 0;font:700 13px/1.35 'Courier Prime',monospace;overflow:hidden}
-.pk-msg{height:100%;margin:0;background:#1f2618;color:#e5ecc8;padding:.25rem .5rem;border-radius:4px;overflow:hidden}
+.pk-line{display:flex;align-items:center;height:3.1em;margin:6px 0 0;padding:0 .5rem;background:#1f2618;color:#e5ecc8;font:700 12px/1.3 'Courier Prime',monospace;border-radius:4px;overflow:hidden}
+.pk-line>p{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .pk-msg:empty{display:none}
 .pk-msg:not(:empty)+.pk-hint{display:none}
-.pk-hint{margin:0;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;text-shadow:0 1px 0 #111,0 0 3px #111}
-.pk-keys{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:.8rem;margin:.8rem 0 0}
-.pk-keys>span{display:grid;justify-items:center;gap:.25rem}
-.pk-key svg{width:20px;height:20px;color:#5a3d0a}
-.pk-bm{margin:0;font-size:.9rem}
-.pk-keys small{font:400 13px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.12em;background:#fff;color:#111;padding:3px 6px 1px;border-radius:5px;box-shadow:0 0 0 2px #111;margin-top:6px}
-.pk-key{display:grid;place-items:center;width:48px;height:48px;min-height:0;border-radius:50%;padding:0;border:3px solid #111;cursor:pointer;
-  background:radial-gradient(circle at 34% 28%,#fffdf0 0 14%,#fff2b8 34%,#ffe38a 62%,#eec65a);
-  box-shadow:inset 0 3px 0 rgba(255,255,255,.85),inset -4px -6px 0 rgba(176,124,20,.32),0 5px 0 #c9a13e,0 8px 0 #111;transition:transform .06s,box-shadow .06s}
-.pk-key:active{transform:translateY(5px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 1px 0 #c9a13e,0 3px 0 #111}
-.pk-key:focus-visible{outline:4px solid #fff;outline-offset:4px;box-shadow:0 0 0 8px #111}
+.pk-hint{opacity:.85}
+/* the keys: a name printed on the shell above each, and a round key sitting in its own well */
+.pk-keys{display:grid;grid-template-columns:repeat(4,minmax(0,60px));justify-content:center;gap:.6rem;margin:.75rem 0 0}
+.pk-kc{display:grid;justify-items:center;gap:5px;min-width:0}
+.pk-kc small{font:400 13px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.12em;background:#111;color:#fff;padding:3px 6px 1px;border-radius:4px;white-space:nowrap}
+.pk-well{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2b2b2b,#060606 70%);
+  box-shadow:inset 0 3px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.45),0 -1px 0 rgba(0,0,0,.35)}
+.pk-key svg{width:18px;height:18px;color:#5a3d0a;stroke-width:2.6;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+.pk-dock{display:flex;justify-content:center;gap:.4rem;width:min(100%,380px);margin:.5rem auto 0}
+.pk-dk{flex:1;min-width:0;display:grid;justify-items:center;gap:2px;min-height:48px;padding:.4rem .2rem;background:#fff;color:#111;border:2px solid #111;border-radius:10px;
+  box-shadow:0 3px 0 #111;font:700 12px/1.15 'Courier Prime',monospace;text-align:center;text-decoration:none;cursor:pointer}
+.pk-dk:hover,.pk-dk:focus-visible{background:#f6c35a;color:#111}
+.pk-dk:focus-visible{outline:3px solid #111;outline-offset:2px}
+.pk-dk .pk-i{width:22px;height:22px}
+#sheet h3.pk-h{margin:0;font-size:1.6rem}
+/* a short window: no ring or name plate, slimmer keys and links */
+.pk-tight .pk-wrap{padding-top:0}
+.pk-tight .pk-nub,.pk-tight .pk-brand{display:none}
+.pk-tight .pk-device{margin-top:0;padding:1rem .8rem .7rem}
+.pk-tight .pk-keys{margin-top:.45rem}
+.pk-tight .pk-well{width:48px;height:48px}
+.pk-tight .pk-key{width:40px;height:40px}
+.pk-tight .pk-dock{margin-top:.35rem}
+.pk-tight .pk-dk{display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:44px;padding:.2rem}
+.pk-key{display:grid;place-items:center;width:46px;height:46px;min-height:0;border-radius:50%;padding:0;border:2px solid #111;cursor:pointer;transform:translateY(-3px);
+  background:radial-gradient(circle at 36% 26%,#fff 0 9%,#fff6cf 18%,#ffe38a 52%,#e9b63e 78%,#b9851c);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.9),inset 0 -4px 5px rgba(120,80,0,.45),0 3px 0 #8f6512,0 5px 4px rgba(0,0,0,.55);transition:transform .06s,box-shadow .06s}
+.pk-key:active{transform:translateY(0);box-shadow:inset 0 2px 3px rgba(120,80,0,.5),inset 0 -1px 2px rgba(255,255,255,.4),0 0 0 #8f6512,0 1px 1px rgba(0,0,0,.5)}
+.pk-key:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.pk-key{transition:none}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
@@ -3704,6 +3723,7 @@ const pkIcon = {
   mis:'<path d="M5 4h11l-1.5 4L16 12H5"/><path d="M5 4v17"/>',
   gear:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',
   prev:'<path d="M15 5l-7 7 7 7"/>', nxt:'<path d="M9 5l7 7-7 7"/>', ent:'<path d="M19 5v6a3 3 0 0 1-3 3H6"/><path d="M10 10l-4 4 4 4"/>', esc:'<path d="M6 6l12 12M18 6 6 18"/>',
+  book:'<path d="M6 3h12v18l-6-4-6 4z"/>', about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
   ok:'<path d="M5 12l5 5 9-10"/>', lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
 };
 const pkSvg = k => `<svg class="pk-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${pkIcon[k]}</svg>`;
@@ -3725,7 +3745,30 @@ function pocketAsked(){
   if (!m) return null;
   return PK_TABS.some(x => x[0] === m[1]) ? m[1] : "home";
 }
-const pkUrl = () => history.replaceState(null, "", location.pathname + location.search + "#pocket" + (pkTab === "home" ? "" : "-" + pkTab));
+const pkHref = () => location.pathname + location.search + "#pocket" + (pkTab === "home" ? "" : "-" + pkTab);
+const pkUrl = () => history.replaceState(null, "", pkHref());
+// The screen takes the height left in the window, so the keychain and its links fit with nothing to scroll but the
+// screen: tried at its tallest, then made shorter by what spills over. Only the frame around it counts, so every
+// screen comes out the same height.
+function pkFit(){
+  const box = $("#pk"), dock = box && box.querySelector(".pk-dock"); if (!dock) return;
+  const h = () => { box.style.setProperty("--pk-h", "300px"); return 300 - Math.max(0, dock.getBoundingClientRect().bottom + scrollY + 10 - innerHeight); };
+  box.classList.remove("pk-tight");
+  let got = h();
+  if (got < 150){ box.classList.add("pk-tight"); got = h(); }   // a short window: a slimmer keychain leaves the screen more room
+  box.style.setProperty("--pk-h", Math.max(90, got) + "px");
+}
+addEventListener("resize", pkFit);
+// Bookmark: share the page's address (on a phone or iPad, Add Bookmark is in that sheet), or copy it
+function pkBook(a, say){
+  const url = a.href;
+  if (navigator.share) return navigator.share({title:`Pocket ${ON()}`, url}).then(() => say("Saved! Pick Add Bookmark there to keep me close."), () => {});
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(url).then(() => say("Link copied. Save it as a bookmark."), () => { location.href = url; });
+  location.href = url;
+}
+// On Pocket Starla's page the keys work even when nothing in it has the focus
+let pkKeys = null;
+document.addEventListener("keydown", e => { if (pkKeys && $("#pk") && (e.target === document.body || e.target === document.documentElement)) pkKeys(e); }, true);
 function pkMeter(label, val, max, shown){
   return `<div class="pk-meter"><span id="pkm-${label.replace(/\W/g, "")}">${label}</span><span class="pk-bar" role="meter" aria-labelledby="pkm-${label.replace(/\W/g, "")}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${val}" aria-valuetext="${esc(shown)}"><i style="width:${max ? Math.min(100, val/max*100) : 100}%"></i></span><span class="num">${esc(shown)}</span></div>`;
 }
@@ -3769,14 +3812,19 @@ function pocketHTML(){
       <div class="pk-bezel"><div class="pk-lcd">
         <div class="pk-menu" role="toolbar" aria-label="Pocket menu">${PK_TABS.map(([k, n]) => `<button class="pk-mi${k === pkTab ? " sel" : ""}" data-pk="tab" data-t="${k}" aria-label="${n}${k === "mis" && ready ? `, ${ready} ready` : ""}"${k === pkTab ? ' aria-current="page"' : ""} tabindex="${k === pkTab ? 0 : -1}">${pkSvg(k)}${k === "mis" && ready ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}</button>`).join("")}</div>
         <section class="pk-scr" tabindex="0" aria-label="${pkName(pkTab)}, screen ${PK_TABS.findIndex(x => x[0] === pkTab) + 1} of ${PK_TABS.length}">${pkScreen(r)}</section>
+        <div class="pk-line"><p class="pk-msg" role="status">${esc(pkSay)}</p><p class="pk-hint" aria-hidden="true"></p></div>
       </div></div>
-      <div class="pk-line"><p class="pk-msg" role="status">${esc(pkSay)}</p><p class="pk-hint" aria-hidden="true"></p></div>
       <div class="pk-keys" role="group" aria-label="Keychain buttons">
-        ${[["prev", `Left: ${pkName(pkStep(-1))}`, "Left"], ["nxt", `Right: ${pkName(pkStep(1))}`, "Right"], ["ent", "Enter", "Enter"],
-          ["esc", pkTab === "home" ? `Escape: close Pocket ${ON()}` : `Escape: back to ${ON()}'s home screen`, "Esc"]]
-          .map(([k, label, small]) => `<span><button class="pk-key" data-pk="key" data-k="${k}" aria-label="${esc(label)}">${pkSvg(k)}</button><small aria-hidden="true">${small}</small></span>`).join("")}
+        ${[["prev", `Left: ${pkName(pkStep(-1))}`, "Left", "ArrowLeft"], ["nxt", `Right: ${pkName(pkStep(1))}`, "Right", "ArrowRight"], ["ent", "Enter", "Enter", "Enter"],
+          ["esc", pkTab === "home" ? `Escape: close Pocket ${ON()}` : "Escape: back to the menu", "Esc", "Escape"]]
+          .map(([k, label, small, kb]) => `<span class="pk-kc"><small aria-hidden="true">${small}</small><span class="pk-well"><button class="pk-key" data-pk="key" data-k="${k}" aria-label="${esc(label)}" aria-keyshortcuts="${kb}">${pkSvg(k)}</button></span></span>`).join("")}
       </div>
-    </div></div>`;
+    </div></div>
+    <nav class="pk-dock" aria-label="Pocket ${esc(ON())} links">
+      <a class="pk-dk" href="${esc(pkHref())}" data-pk="book">${pkSvg("book")}<span>Bookmark</span></a>
+      <button class="pk-dk" data-pk="home">${pkSvg("home")}<span>Starmatic home</span></button>
+      <button class="pk-dk" data-pk="about">${pkSvg("about")}<span>About ${esc(ON())}</span></button>
+    </nav>`;
 }
 function pkClaim(id){
   const t = todayISO(), p = pocket(), m = PK_MIS.find(x => x.id === id);
@@ -3801,26 +3849,29 @@ function pkGo(to){
 }
 function pocketOpen(tab){
   pkTab = PK_TABS.some(x => x[0] === tab) ? tab : "home"; pkSay = "";
-  openSheet(`<p class="kick">Your keychain pet</p><h3>Pocket ${esc(ON())}</h3><p class="pk-bm">Bookmark this page to open Pocket ${esc(ON())} right away.</p><div id="pk">${pocketHTML()}</div>`, card => {
+  openSheet(`<h3 class="pk-h">Pocket ${esc(ON())}</h3><div id="pk">${pocketHTML()}</div>`, card => {
     const box = card.querySelector("#pk");
     const label = () => { const e = pkEnter(box), k = box.querySelector('[data-k="ent"]'), h = box.querySelector(".pk-hint");
       if (k) k.setAttribute("aria-label", "Enter: " + e.t); if (h) h.textContent = "Enter: " + e.t; };
     const draw = keep => {
       const top = keep === ".pk-scr" ? 0 : null;
-      box.innerHTML = pocketHTML(); pkFab(); label(); pkUrl();
+      box.innerHTML = pocketHTML(); pkFab(); label(); pkUrl(); pkFit();
       const f = keep && box.querySelector(keep); if (f) f.focus({preventScroll:true});
       if (top !== null) box.querySelector(".pk-scr").scrollTop = 0;
     };
     const tabTo = (k, keep) => { pkTab = k; pkSay = ""; draw(keep || `.pk-mi[data-t="${k}"]`); };
-    label(); pkUrl();
+    label(); pkUrl(); pkFit();
     box.addEventListener("click", e => {
       const b = e.target.closest("[data-pk]"); if (!b) return;
       const a = b.dataset.pk;
+      if (a === "book"){ e.preventDefault(); return pkBook(b, m => { pkSay = m; draw('[data-pk="book"]'); }); }
+      if (a === "home"){ closeSheet(); view = "sky"; render(); return scrollTo({top:0}); }
+      if (a === "about"){ closeSheet(); view = "orbit"; render(); return scrollTo({top:0}); }
       if (a === "tab") return tabTo(b.dataset.t);
       if (a === "key"){
         const k = b.dataset.k, keep = `[data-k="${k}"]`;
         if (k === "prev" || k === "nxt") return tabTo(pkStep(k === "nxt" ? 1 : -1), keep);
-        if (k === "esc"){ if (pkTab === "home") return closeSheet(); return tabTo("home", keep); }
+        if (k === "esc"){ if (pkTab === "home") return closeSheet(); return tabTo("home"); }
         const en = pkEnter(box);
         if (en.el){ const what = en.el.dataset.pk; en.el.click(); if (what !== "go"){ const f = box.querySelector(keep); if (f) f.focus({preventScroll:true}); } return; }
         const tips = orbTips(compute()); pkSay = pkText(tips[++orbTalkI % tips.length].html); return draw(keep);
@@ -3831,18 +3882,25 @@ function pocketOpen(tab){
         pkSay = S.orbit.wear.includes(id) ? ORB_GEAR.find(g => g.id === id).say : "Back to my everyday look."; persist(); return draw(`[data-g="${id}"]`); }
       if (a === "shell"){ pocket().shell = b.dataset.s; pkSay = `New ${PK_SHELLS.find(s => s[0] === b.dataset.s)[1].toLowerCase()} shell!`; persist(); return draw(`[data-s="${b.dataset.s}"]`); }
     });
-    // Left and Right change the screen anywhere on the keychain; Home and End jump along the menu; Escape comes home first.
-    box.addEventListener("keydown", e => {
-      if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
-      const mi = e.target.closest && e.target.closest(".pk-mi");
-      if (e.key === "Escape" && pkTab !== "home"){ e.preventDefault(); e.stopPropagation(); return tabTo("home", mi ? null : ".pk-scr"); }
-      const d = e.key === "ArrowRight" || (mi && e.key === "ArrowDown") ? 1 : e.key === "ArrowLeft" || (mi && e.key === "ArrowUp") ? -1 : 0;
+    // Left and Right change the screen, Up and Down scroll it, Home and End jump along the menu. Escape goes back
+    // to the menu on the home screen; from there, it closes. They work anywhere on the page while it's open.
+    const keys = e => {
+      if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || "") || e.altKey || e.ctrlKey || e.metaKey) return;
+      const mi = e.target.closest && e.target.closest(".pk-mi"), sc = box.querySelector(".pk-scr"), loose = e.target === document.body || e.target === document.documentElement;
+      if (/^(ArrowDown|ArrowUp|PageDown|PageUp)$/.test(e.key) && sc){
+        e.preventDefault(); const by = /Page/.test(e.key) ? Math.round(sc.clientHeight * .85) : 40;
+        sc.scrollTop += /Down/.test(e.key) ? by : -by; return;
+      }
+      if (e.key === "Escape" && (pkTab !== "home" || !mi)){ e.preventDefault(); e.stopPropagation(); return tabTo("home"); }
+      if (e.key === "Enter" && loose){ e.preventDefault(); return box.querySelector('[data-k="ent"]').click(); }
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       const to = d ? pkStep(d) : mi && e.key === "Home" ? PK_TABS[0][0] : mi && e.key === "End" ? PK_TABS[PK_TABS.length - 1][0] : null;
       if (!to) return;
-      e.preventDefault();
-      const key = e.target.closest(".pk-key");
+      e.preventDefault(); e.stopPropagation();
+      const key = e.target.closest && e.target.closest(".pk-key");
       tabTo(to, mi ? null : key ? `[data-k="${key.dataset.k}"]` : ".pk-scr");
-    });
+    };
+    card.addEventListener("keydown", keys); pkKeys = keys;
   });
 }
 // The round button in the corner of every page, with a red dot when a mission is ready to claim.

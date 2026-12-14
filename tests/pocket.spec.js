@@ -30,11 +30,38 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
       const r = e => e.getBoundingClientRect(), d = r(document.querySelector(".pk-device")), sc = document.querySelector(".pk-scr");
       const inside = [...document.querySelectorAll(".pk-key, .pk-keys small, .pk-menu, .pk-line, .pk-brand")].every(e => { const b = r(e); return b.left >= d.left - 1 && b.right <= d.right + 1 && b.top >= d.top - 1 && b.bottom <= d.bottom + 1; });
       const keys = [...document.querySelectorAll(".pk-key")].map(r), apart = keys.every((a, i) => keys.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1));
-      return { scr: Math.round(r(sc).height), dev: Math.round(d.height), inside, apart, wide: sc.scrollWidth <= sc.clientWidth + 1, fits: d.bottom <= innerHeight, page: document.documentElement.scrollWidth <= innerWidth };
+      // each key's name sits above it; the screen, its line, the keys and the links under the keychain never overlap
+      const above = [...document.querySelectorAll(".pk-kc")].every(c => r(c.querySelector("small")).bottom <= r(c.querySelector(".pk-key")).top + 1);
+      const parts = [".pk-scr", ".pk-line", ".pk-keys", ".pk-dock"].map(q => r(document.querySelector(q)));
+      const stacked = parts.every((a, i) => i === 0 || parts[i - 1].bottom <= a.top + 1);
+      const dock = r(document.querySelector(".pk-dock"));
+      return { scr: Math.round(r(sc).height), dev: Math.round(d.height), inside, apart, above, stacked, wide: sc.scrollWidth <= sc.clientWidth + 1,
+        fits: dock.bottom + scrollY <= innerHeight, page: document.documentElement.scrollWidth <= innerWidth };
     }));
   }
   expect(new Set(sizes.map(x => x.scr + "/" + x.dev)).size, JSON.stringify(sizes)).toBe(1);
-  expect(sizes.every(x => x.inside && x.apart && x.wide && x.fits && x.page), JSON.stringify(sizes)).toBe(true);
+  expect(sizes.every(x => x.inside && x.apart && x.above && x.stacked && x.wide && x.fits && x.page), JSON.stringify(sizes)).toBe(true);
+  expect(await page.locator(".pk-dock .pk-dk").evaluateAll(a => a.map(x => x.textContent.trim()))).toEqual(["Bookmark", "Starmatic home", "About Starla"]);
+  // a short window (an iPad on its side, a phone with its bars): it still fits, one screen size, and Up and Down scroll the screen
+  for (const vp of [{ width: 1024, height: 640 }, { width: 390, height: 667 }]){
+    await page.setViewportSize(vp);
+    const fit = [];
+    for (const t of ["home", "gear"]){
+      await page.locator(`.pk-mi[data-t="${t}"]`).click();
+      fit.push(await page.evaluate(() => ({ scr: Math.round(document.querySelector(".pk-scr").getBoundingClientRect().height),
+        fits: document.querySelector(".pk-dock").getBoundingClientRect().bottom + scrollY <= innerHeight, page: document.documentElement.scrollWidth <= innerWidth })));
+    }
+    expect(fit.every(x => x.fits && x.page && x.scr === fit[0].scr), JSON.stringify(vp) + " " + JSON.stringify(fit)).toBe(true);
+  }
+  await page.locator(".pk-scr").focus();
+  const tall = await page.evaluate(() => { const sc = document.querySelector(".pk-scr"); return sc.scrollHeight > sc.clientHeight + 10; });
+  await page.keyboard.press("ArrowDown"); await page.keyboard.press("ArrowDown");
+  const down = await page.evaluate(() => document.querySelector(".pk-scr").scrollTop);
+  await page.keyboard.press("ArrowUp");
+  const up = await page.evaluate(() => document.querySelector(".pk-scr").scrollTop);
+  expect(tall && down > 0 && up < down, JSON.stringify({ tall, down, up })).toBe(true);
+  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "gear");
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('.pk-mi[data-t="home"]').click();
 
   // the menu is a toolbar: arrow keys move through it
@@ -82,9 +109,10 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("goal-galaxy-v1")).orbit.pocket);
   expect([saved.shell, saved.cl.length]).toEqual(["night", 4]);
 
-  // Escape goes home, then closes and leaves the address as it was; it all comes back after a reload
+  // Escape goes back to the menu on home, then closes and leaves the address as it was; it all comes back after a reload
   await page.locator('[data-k="esc"]').click();
   await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "home");
+  await expect(page.locator(".pk-mi.sel")).toBeFocused();
   await page.locator('[data-k="esc"]').click();
   await expect(page.locator("#sheet")).toBeHidden();
   expect(new URL(page.url()).hash).toBe("");
@@ -114,7 +142,7 @@ test("A bookmark opens Pocket Starla on its screen, and the keyboard keys work l
   await page.goto("./#pocket-gear");
   await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
   await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "gear");
-  await expect(page.locator(".pk-bm")).toContainText("Bookmark this page");
+  await expect(page.locator('.pk-dock [data-pk="book"]')).toHaveAttribute("href", /#pocket-gear$/);
   // Enter on Gear tries the next shell; Right wraps round to Home
   await page.locator('[data-k="ent"]').click();
   await expect(page.locator(".pk-msg")).toContainText("shell!");
@@ -130,7 +158,14 @@ test("A bookmark opens Pocket Starla on its screen, and the keyboard keys work l
   await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "gear");
   await page.keyboard.press("Escape");
   await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "home");
+  await expect(page.locator(".pk-mi.sel")).toBeFocused();
   await expect(page.locator("#sheet")).toBeVisible();
+  // About Starla opens her page; the pocket comes back from the corner
+  await page.locator('.pk-dock [data-pk="about"]').click();
+  await expect(page.locator("#sheet")).toBeHidden();
+  await expect(page.locator('.views [data-view="orbit"]')).toHaveAttribute("aria-current", /page|true/);
+  await page.locator("#pocket-fab").click();
+  await page.locator(".pk-mi.sel").focus();
   await page.keyboard.press("Escape");
   await expect(page.locator("#sheet")).toBeHidden();
   expect(new URL(page.url()).hash).toBe("");
