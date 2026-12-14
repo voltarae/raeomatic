@@ -950,7 +950,7 @@ function normalize(d){
     color: COLORS.find(c => c[0] === g.color) ? g.color : COLORS[i % COLORS.length][0],
     target: Math.min(100, Math.max(1, +g.target||50)),
     after: g.after && typeof g.after.id === "string" ? {id:g.after.id, level:Math.min(100, Math.max(1, +g.after.level||10))} : null,
-    ...galDates(g),
+    ...galDates(g), ...galGroup(g),
     outcomes: (Array.isArray(g.outcomes) ? g.outcomes : []).filter(o => o && o.text).map(o => ({id: typeof o.id==="string"&&o.id ? o.id : newId(), text:String(o.text), mastered:!!o.mastered, from: o.from ? String(o.from) : null}))}));
   s.courses = (Array.isArray(d.courses) ? d.courses : []).map(raw => { try { return courseFrom(raw); } catch(e){ return null; } }).filter(Boolean);
   s.study = (Array.isArray(d.study) ? d.study : []).filter(e => e && e.title).map(e => ({id: typeof e.id==="string"&&e.id ? e.id : newId(), title:String(e.title),
@@ -965,6 +965,18 @@ function normalize(d){
 // A galaxy can have dates (a unit that runs Jan 6 to Jan 24). Both are optional; a galaxy without them has no keys for them.
 const isoDay = d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
 function galDates(g){ const o = {}; if (isoDay(g.start)) o.start = g.start; if (isoDay(g.end) && !(o.start && g.end < o.start)) o.end = g.end; return o; }
+// A galaxy can belong to a constellation (a group, like "Film" or "Fashion") so a big sky can be looked at one part at a time.
+// It's optional; a galaxy without one has no key for it.
+function galGroup(g){ const t = typeof g.group === "string" ? g.group.trim().replace(/\s+/g, " ").slice(0, 60) : ""; return t ? {group:t} : {}; }
+const VIEW_KEY = "goal-galaxy-view-group";
+const skyGroups = () => [...new Set(S.galaxies.map(g => g.group).filter(Boolean))];
+function viewGroup(){ const gs = skyGroups(); if (gs.length < 2) return ""; let v = ""; try { v = localStorage.getItem(VIEW_KEY) || ""; } catch(e){} return gs.includes(v) ? v : ""; }
+const shownGalaxies = () => { const v = viewGroup(); return v ? S.galaxies.filter(g => g.group === v) : S.galaxies; };
+function groupChips(){
+  const gs = skyGroups(); if (gs.length < 2) return "";
+  const v = viewGroup();
+  return `<div class="bar-row group-chips" role="group" aria-label="Show one constellation">${["", ...gs].map(n => `<button class="tab" data-vgroup="${esc(n)}" aria-pressed="${n === v}">${n ? esc(n) : "All"}</button>`).join("")}</div>`;
+}
 const dateRange = g => g.start && g.end ? `${fmtDate(g.start)} – ${fmtDate(g.end)}` : g.start ? `from ${fmtDate(g.start)}` : g.end ? `until ${fmtDate(g.end)}` : "";
 function courseFrom(raw){
   const c = fromJSON(raw);
@@ -1086,13 +1098,14 @@ function skyView(r){
     ${orbCard(r)}
     <section class="box">
       <div class="box-head"><h3><span class="e">🌌</span>Your sky</h3><span class="sub">Tap a galaxy. A dashed line with 🔓 means: reach that level here to open the galaxy above.</span></div>
+      ${groupChips()}
       <div class="sky">${skySVG(r)}</div>
       ${r.loose ? `<p class="warn">${r.loose} XP from your classes isn't lighting anything yet. Open <a href="#" data-view="classes">Classes</a> and connect each class to its galaxies.</p>` : ""}
     </section>
     <section class="box">
       <div class="box-head"><h3><span class="e">🪐</span>Galaxies</h3>
         <div class="bar-row"><button class="tab" data-act="new-galaxy">＋ Galaxy</button><button class="tab" data-act="add-study">＋ Log study</button></div></div>
-      <div class="gal-list">${S.galaxies.map(g => galCard(g, r)).join("")}</div>
+      <div class="gal-list">${shownGalaxies().map(g => galCard(g, r)).join("")}</div>
     </section>
     <section class="box">
       <div class="box-head"><h3><span class="e">🧭</span>How it plays</h3></div>
@@ -1137,21 +1150,22 @@ function galCard(g, r){
 }
 // Constellation map: galaxies with nothing before them sit at the bottom; each galaxy they open sits
 // a row higher; the goal shines at the top.
-function depths(){
-  const byId = Object.fromEntries(S.galaxies.map(g => [g.id, g])), depth = {};
+function depths(list = S.galaxies){
+  const byId = Object.fromEntries(list.map(g => [g.id, g])), depth = {};
   const d = (g, seen) => { if (depth[g.id] != null) return depth[g.id]; if (seen.has(g.id)) return 0; seen.add(g.id);
     const p = g.after && byId[g.after.id]; return depth[g.id] = p ? d(p, seen) + 1 : 0; };
-  S.galaxies.forEach(g => d(g, new Set()));
+  list.forEach(g => d(g, new Set()));
   return depth;
 }
 function skySVG(r){
-  const depth = depths();
-  const rows = []; S.galaxies.forEach(g => (rows[depth[g.id]] ??= []).push(g));
-  const W = 1000, rowH = 210, H = 230 + rows.length*rowH, pos = {};
+  const list = shownGalaxies(), depth = depths(list), view = viewGroup();
+  const rows = []; list.forEach(g => (rows[depth[g.id]] ??= []).push(g));
+  // a wide row gets a wider sky, so the galaxies don't sit on top of each other
+  const W = Math.max(1000, 250*Math.max(...rows.map(x => x.length)) + 100), rowH = 210, H = 230 + rows.length*rowH, pos = {};
   rows.forEach((row, ri) => row.forEach((g, i) => { pos[g.id] = [W*(i+1)/(row.length+1) + (ri%2 ? 30 : -30)*(row.length>1?1:0), H - 120 - ri*rowH]; }));
   const goalAt = [W/2, 92];
-  const opens = new Set(S.galaxies.filter(g => g.after).map(g => g.after.id));
-  const lines = S.galaxies.map(g => {
+  const opens = new Set(list.filter(g => g.after && pos[g.after.id]).map(g => g.after.id));
+  const lines = list.map(g => {
     const [x,y] = pos[g.id];
     if (g.after && pos[g.after.id]){ const [px,py] = pos[g.after.id], mx = (x+px)/2, my = (y+py)/2;
       const y1 = py - 58, y2 = y + 116, lx = px + (x-px)*.3, ly = y1 + (y2-y1)*.3;
@@ -1159,11 +1173,11 @@ function skySVG(r){
         <rect x="${lx-28}" y="${ly-13}" width="56" height="20" fill="#0b2725" stroke="#9eddd8" stroke-width="1"/>
         <text x="${lx}" y="${ly+2}" text-anchor="middle" font-size="13" font-weight="700" fill="#9eddd8">🔓 ${g.after.level}</text>`; }
     return "";
-  }).join("") + S.galaxies.filter(g => !opens.has(g.id)).map(g => { const [x,y] = pos[g.id];
+  }).join("") + list.filter(g => !opens.has(g.id)).map(g => { const [x,y] = pos[g.id];
     return `<line x1="${x}" y1="${y-40}" x2="${goalAt[0]}" y2="${goalAt[1]+30}" stroke="#ffffff" stroke-width="1.2" opacity=".18"/>`; }).join("");
-  const gal = S.galaxies.map(g => galaxySVG(g, r.gx[g.id], pos[g.id])).join("");
+  const gal = list.map(g => galaxySVG(g, r.gx[g.id], pos[g.id])).join("");
   const lit = r.goalPct >= 99.95;
-  return `<svg viewBox="0 0 ${W} ${H}" font-family="'Courier Prime','Courier New',monospace" role="img" aria-label="Your sky: ${S.galaxies.length} galaxies on the way to ${esc(S.goal.title||"your goal")}">
+  return `<svg viewBox="0 0 ${W} ${H}" font-family="'Courier Prime','Courier New',monospace" role="img" aria-label="Your sky: ${list.length} galaxies${view ? ` in ${esc(view)}` : ""} on the way to ${esc(S.goal.title||"your goal")}">
     <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#9eddd8" stop-opacity=".18"/><stop offset="1" stop-color="#9eddd8" stop-opacity="0"/></radialGradient></defs>
     ${bgStars(W, H)}
     ${lines}
@@ -1257,6 +1271,7 @@ function galaxyEdit(g){
     <div class="row"><label>Opens after<select id="g-after"><option value="">Open from the start</option>${others.map(o => `<option value="${esc(o.id)}" ${g.after&&g.after.id===o.id?"selected":""}>${esc(o.emoji)} ${esc(o.name)}</option>`).join("")}</select></label>
       <label>…reaches level<input id="g-alv" inputmode="numeric" value="${g.after ? g.after.level : 10}"></label></div>
     <div class="row"><label>Starts (optional)<input id="g-start" type="date" value="${esc(g.start||"")}"></label><label>Ends (optional)<input id="g-end" type="date" value="${esc(g.end||"")}"></label></div>
+    <label>Constellation (optional, to group galaxies like “Film” or “Fashion”)<input id="g-group" list="g-groups" maxlength="60" value="${esc(g.group||"")}" placeholder="Film"><datalist id="g-groups">${skyGroups().map(n => `<option value="${esc(n)}">`).join("")}</datalist></label>
     <label>Stars: the learning outcomes, one per line (“Light a scene with three-point lighting”)
       <textarea id="g-out" rows="6">${esc(g.outcomes.map(o => o.text).join("\n"))}</textarea></label>
     <div id="g-err" class="err" role="alert"></div>
@@ -1287,6 +1302,7 @@ function galaxyEdit(g){
       S.study.forEach(e => { if (gone.has(e.outcome)) e.outcome = null; });
       Object.assign(g, {name, emoji: $("#g-emoji").value.trim() || "✨", target: tg, color: $("#g-color").value, after: aid ? {id:aid, level:alv} : null, outcomes: outs});
       delete g.start; delete g.end; Object.assign(g, galDates({start:gs, end:ge}));
+      delete g.group; Object.assign(g, galGroup({group:$("#g-group").value}));
       if (isNew) S.galaxies.push(g);
       closeSheet(); commit(); toast(isNew ? `🌌 ${name} is in your sky` : "Galaxy saved");
     };
@@ -1766,6 +1782,7 @@ function mergeSky(inc){
     if (!mine){ mine = {...g, after:null, outcomes:[]}; S.galaxies.push(mine); fresh.push([mine, g]); n.galaxies++; }
     gmap[g.id] = mine.id;
     if (!mine.start && !mine.end && (g.start || g.end)){ Object.assign(mine, galDates(g)); n.dates++; }
+    if (!mine.group && g.group) Object.assign(mine, galGroup(g));
     for (const o of g.outcomes){
       let have = mine.outcomes.find(x => x.id === o.id) || mine.outcomes.find(x => same(x.text, o.text));
       if (!have){ have = {...o, id: ids.has(o.id) ? newId() : o.id}; mine.outcomes.push(have); ids.add(have.id); n.stars++; }
@@ -2593,7 +2610,7 @@ function readConstellation(d){
 // A Constellation as a sky, ready for openSky() or mergeSky().
 function cstSky(c){
   const gid = id => `cst-${c.id}-${id}`;
-  const galaxies = c.galaxies.map((g, i) => ({id:gid(g.id), name:g.name, emoji:g.emoji, color:g.color || COLORS[i % COLORS.length][0], target:g.target,
+  const galaxies = c.galaxies.map((g, i) => ({id:gid(g.id), name:g.name, emoji:g.emoji, color:g.color || COLORS[i % COLORS.length][0], target:g.target, group:c.title,
     after:g.after ? {id:gid(g.after.galaxy), level:g.after.level} : null,
     outcomes:g.stars.map(t => ({id:`${gid(g.id)}-${hash36(t.toLowerCase())}`, text:t, mastered:false, from:null}))}));
   const snacks = c.snacks.map(s => ({...s, id:`cst-${c.id}-s-${hash36(s.type + "|" + s.title.toLowerCase())}`, galaxy:gid(s.galaxy)}));
@@ -2910,7 +2927,7 @@ function orbitFrom(o){
     streak:Math.max(0, +o.streak||0), best:Math.max(0, +o.best||0),
     daily:{last: d.test(o.daily?.last||"") ? o.daily.last : null, days:Math.max(0, +o.daily?.days||0)}};
 }
-const SNACK_TYPES = ["fact","term","list","steps","picture","formula","person","date"];
+const SNACK_TYPES = ["fact","term","list","steps","picture","formula","person","date","think"];
 const okImg = s => typeof s === "string" && s.length < 600000 && /^data:image\/(png|jpeg|webp|gif|svg\+xml)[;,]/.test(s);
 function snackFrom(x){
   if (!x || !SNACK_TYPES.includes(x.type) || !String(x.title||"").trim()) return null;
@@ -2919,7 +2936,8 @@ function snackFrom(x){
   if (x.type === "list" || x.type === "steps"){ s.items = (Array.isArray(x.items) ? x.items : []).map(i => String(i).trim()).filter(Boolean); if (s.items.length < 2) return null; }
   else if (x.type === "date"){ if (!/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")) return null; s.date = x.date; }
   else if (x.type === "picture"){ if (!okImg(x.img)) return null; s.img = x.img; s.body = String(x.body||""); }
-  else { s.body = String(x.body||"").trim(); if (!s.body) return null; if (x.type === "formula") s.note = String(x.note||""); }
+  else { s.body = String(x.body||"").trim(); if (!s.body) return null; if (x.type === "formula") s.note = String(x.note||"");
+    if (x.type === "think" && String(x.note||"").trim()) s.note = String(x.note).trim(); }
   return s;
 }
 const daysBetween = (a, b) => Math.round((new Date(b+"T12:00:00") - new Date(a+"T12:00:00")) / DAY);
@@ -3022,6 +3040,7 @@ const SNACK = {
   picture:{name:"Pixel Pizza", what:"A picture", spr:["kkkkkkkkkkkk","kooooooooook",".kyRyyyyRyk.",".kyyyyyyyyk.","..kyyRyyyk..","..kyyyyyyk..","...kyyRyk...","...kyyyyk...","....kyyk....","....kyyk....",".....kk.....","............"]},
   formula:{name:"Quark Cracker", what:"A formula", spr:["............",".kkkkkkkkkk.",".kyyyyyyyyk.",".kynyynyynk.",".kyyyyyyyyk.",".kyyyyyyyyk.",".kynyynyynk.",".kyyyyyyyyk.",".kyyyyyyyyk.",".kynyynyynk.",".kkkkkkkkkk.","............"]},
   person:{name:"Hero Sandwich", what:"An important person", spr:["............","............","...kkkkkk...","..koYooYok..",".kooooooook.","kGGGGGGGGGGk","kRRRRRRRRRRk","knnnnnnnnnnk",".kooooooook.","..kkkkkkkk..","............","............"]},
+  think:{name:"Comet Cocoa", what:"A question to think through", spr:["..l..l..l...","...l..l..l..","............","kkkkkkkkkk..","kcccccccckk.","knnnnnnnnk.k","knnnnnnnnk.k","knnnnnnnnkk.","knnnnnnnnk..",".knnnnnnk...","..kkkkkk....","............"]},
   date:{name:"Countdown Cupcake", what:"A date or milestone", spr:[".....yy.....",".....RR.....","....kRRk....","..kkMMMMkk..",".kMMwMMMwMk.",".kMMMMMMMMk.",".kkkkkkkkkk.","..kolololk..","..kolololk..","...kololk...","...kkkkkk...","............"]},
 };
 const ORB_ICON = {
@@ -3198,6 +3217,7 @@ const FORM = {
   picture:{t:"What it shows", tp:"A waveform monitor", b:"Notes (optional)", bp:"What to look for in it", h:"Starla shows you the picture and asks what it is.", pic:true},
   formula:{t:"Name", tp:"Depth of field rule of thumb", b:"Formula, then what it means on a second line", bp:"Shutter = 1 ÷ (2 × frame rate)\nThe 180° shutter rule", h:"Starla asks you to pick the right formula for the name."},
   person:{t:"Name", tp:"Roger Deakins", b:"Who they are and why they matter", bp:"Cinematographer of Blade Runner 2049 and 1917", h:"Starla describes the person and you name them."},
+  think:{t:"Question", tp:"What makes a shot feel lonely?", b:"A way to think about it", bp:"Empty space around the person, a long lens, quiet sound…", h:"Starla asks the question and gives you room to think, then shows a way to think about it. There's no wrong answer."},
   date:{t:"What happened", tp:"The first color feature film", h:"Starla asks when it happened, or has you put milestones in order.", date:true},
 };
 function feedHTML(){
@@ -3276,6 +3296,7 @@ function snackBody(s){
   if (s.type === "date") return esc(fmtLong(s.date));
   if (s.type === "formula") return `<span class="orb-mono">${esc(s.body)}</span>${s.note ? `<br>${esc(s.note)}` : ""}`;
   if (s.type === "picture") return `<img src="${esc(s.img)}" alt="${esc(s.title)}">${esc(s.body)}`;
+  if (s.type === "think") return `${esc(s.body)}${s.note ? `<br><small>${esc(s.note)}</small>` : ""}`;
   return esc(s.body);
 }
 function pantryHTML(){
@@ -3395,7 +3416,20 @@ function ask(){
     shown = choose(s, Q, head, `One point is missing from <b>${esc(s.title)}</b>. Which one?`, ans, pool, {extra:lis, after:() => { Q.querySelector(".orb-gap").textContent = ans; }});
     if (!shown){ selfGrade(s, Q, head, `What's missing from <b>${esc(s.title)}</b>?${lis}`, ans); return; }
   } else if (s.type === "steps"){ inOrder(s, Q, head, `Tap the steps of <b>${esc(s.title)}</b> in order.`, s.items); shown = true; }
+  else if (s.type === "think"){ thinkIt(s, Q, head); return; }
   if (!shown) selfGrade(s, Q, head, Qs[s.type] + (s.type === "picture" ? pic : ""), s.type === "person" || s.type === "picture" ? s.title : s.type === "date" ? fmtLong(s.date) : s.body);
+}
+// A question to think through: there is no right answer to pick. You think (the box is only for you and is never saved),
+// then Starla shows a way to think about it and you say whether you'd got there.
+function thinkIt(s, Q, head){
+  Q.innerHTML = `${head}<div class="qq">${esc(s.title)}</div>
+    <label>Think it through (only for you, not saved)<textarea id="orb-think" rows="3" placeholder="Jot what comes to mind"></textarea></label>
+    <div class="actions" style="justify-content:flex-start"><button class="fill" id="orb-reveal">Show a way to think about it</button></div><p class="orb-fb" aria-live="polite"></p>`;
+  $("#orb-reveal").onclick = () => {
+    Q.querySelector(".actions").innerHTML = `<p class="orb-way" style="flex-basis:100%;margin:0">${esc(s.body)}</p>${s.note ? `<p class="sub" style="flex-basis:100%;margin:0">${esc(s.note)}</p>` : ""}<button class="teal" id="orb-knew">I'd thought of that</button><button class="plain" id="orb-not">New to me</button>`;
+    $("#orb-knew").onclick = () => result(s, true, Q);
+    $("#orb-not").onclick = () => result(s, false, Q, `A good one to sit with. ${ON()} will bring it back soon.`);
+  };
 }
 // With too few snacks of a kind for choices, Starla shows the answer and you say whether you knew it.
 function selfGrade(s, Q, head, q, answer){
@@ -3494,6 +3528,7 @@ document.addEventListener("click", e => {
   if (b.dataset.close) return closeSheet();
   if (b.dataset.course){ activeCourse = b.dataset.course; render(); return; }
   if (b.dataset.filter){ filter = b.dataset.filter; render(); return; }
+  if ("vgroup" in b.dataset){ try { localStorage.setItem(VIEW_KEY, b.dataset.vgroup); } catch(e){} render(); return; }
   if (b.dataset.goal){ target = +b.dataset.goal; render(); return; }
   if (b.dataset.q){ const q = cur().quests.find(x => x.id === b.dataset.q); if (q) questSheet(q, false); return; }
   if (b.dataset.study){ const s = S.study.find(x => x.id === b.dataset.study); if (s) studySheet(s, false); return; }

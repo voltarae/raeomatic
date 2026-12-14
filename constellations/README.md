@@ -43,7 +43,7 @@ Start from [`_template.json`](_template.json) if you'd rather write one by hand.
 | `emoji`, `color`, `tags` | For the cartridge on the shelf. Colors: Teal, Blue, Pink, Violet, Orange, Green. Up to 8 tags. |
 | `goal` | `{"title": …, "why": …}`: what someone becomes or can do by the end. |
 | `galaxies` | 1 to 30 skills, in the order to learn them. Each has an `id`, `name`, `emoji`, `color`, `target` level (1 to 100), `after` (`null`, or `{"galaxy": "<id>", "level": 5}` to open once another galaxy reaches a level) and 1 to 40 `stars`. |
-| `snacks` | Optional, up to 300. Each has a `galaxy` id, a `type` and a `title`. `fact`, `term`, `formula` and `person` have a `body`; `list` and `steps` have 2 to 20 `items`; `date` has a `date` like `1969-07-20`. Any snack may have a `note`. |
+| `snacks` | Optional, up to 300. Each has a `galaxy` id, a `type` and a `title`. `fact`, `term`, `formula`, `person` and `think` (a question to think through, with a way to think about it as its `body`) have a `body`; `list` and `steps` have 2 to 20 `items`; `date` has a `date` like `1969-07-20`. Any snack may have a `note`. |
 
 Write stars as things you can be seen doing: "Light a face with one lamp", not "Understand lighting". Keep facts
 true and say where they come from in a snack's `note` when it helps.

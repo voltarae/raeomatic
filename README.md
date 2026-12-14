@@ -25,7 +25,7 @@ Starla is a little pixel-art space robot who lives in your sky, and she's your g
 
 Each step has a button that does it (opens the quest, logs study on that star, starts the quiz), and a step goes away by itself once it's done. On the Sky tab, her card shows the step to do now; **What else?** goes through the rest. She also helps you remember what you learn.
 
-- **Feed her snacks.** A snack is a short note of something you learned, filed under a galaxy: a fact, a term, a list of key points, steps in order, a picture, a formula, an important person, or a date. Paste bulleted or numbered notes and she picks the right kind.
+- **Feed her snacks.** A snack is a short note of something you learned, filed under a galaxy: a fact, a term, a list of key points, steps in order, a picture, a formula, an important person, a date, or a question to think through (she asks it, gives you room to think, then shows a way to think about it). Paste bulleted or numbered notes and she picks the right kind.
 - **She quizzes you.** Pick the answer, name the picture or the person, fill in a missing point, tap steps or dates into order. She brings back what you miss sooner.
 - **Daily quiz.** Five questions a day, from what you know least, with a day streak.
 - **Starla Tutor XP.** Each right answer gives 5 XP to the snack's galaxy, up to 50 a day including a 10 XP bonus for the daily quiz. It shows in the study log as its own kind, next to self-study and workshops.
