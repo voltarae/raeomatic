@@ -995,9 +995,10 @@ test("a big sky can be moved around by dragging, swiping or the arrow keys, and 
   const first = await size();
   expect(first.sw).toBeGreaterThan(first.cw);                                  // wider than the box: there is somewhere to go
   // a mouse drag moves the sky and doesn't open the galaxy it started on
+  await box.scrollIntoViewIfNeeded();
   const r = await box.boundingBox();
-  await page.mouse.move(r.x + r.width / 2, r.y + 150); await page.mouse.down();
-  await page.mouse.move(r.x + r.width / 2 - 200, r.y + 150, { steps: 8 }); await page.mouse.up();
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down();
+  await page.mouse.move(r.x + r.width / 2 - 200, r.y + r.height / 2, { steps: 8 }); await page.mouse.up();
   expect((await size()).left).toBeGreaterThan(first.left);
   await expect(page.locator("#sheet")).toBeHidden();
   // the arrow keys move it too
