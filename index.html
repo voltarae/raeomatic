@@ -1801,23 +1801,46 @@ function friendly(d){
   const snacks = (Array.isArray(d.snacks) ? d.snacks : []).filter(Boolean).map(x => ({...x, galaxy: gid(x.galaxy) || x.galaxy}));
   return {...d, goal, galaxies:gals, courses, snacks};
 }
+// An updated sky file can swap out what an earlier copy of it gave you: "retire" lists the ids of stars, quests and
+// snacks it no longer has, and "renames" a galaxy it named ({id, from, to}). See mergeSky for what stays.
+function swapsFrom(d, sky){
+  const retire = (Array.isArray(d.retire) ? d.retire : []).filter(x => typeof x === "string" && x).slice(0, 500);
+  const renames = (Array.isArray(d.renames) ? d.renames : []).filter(r => r && typeof r.id === "string" && typeof r.from === "string" && typeof r.to === "string" && r.to.trim())
+    .slice(0, 100).map(r => ({id:r.id, from:r.from, to:r.to.trim().slice(0, 80)}));
+  if (retire.length) sky.retire = retire;
+  if (renames.length) sky.renames = renames;
+  return sky;
+}
 function readIncoming(text){
   text = String(text || "").trim();
   if (!text) throw new Error("Paste a file, an AI's answer or a filled-in worksheet first.");
   const data = jsonIn(text) || readWorksheet(text);
   if (!data) throw new Error("That isn't a Starmatic file or worksheet. Paste the whole thing, starting with { or GOAL:");
   if (data.starmaticConstellation) return {sky: cstSky(readConstellation(data))};             // a shared Constellation
-  if (data.goalGalaxy || data.goal || Array.isArray(data.galaxies)) return {sky: normalize({...friendly(data), example:false})};
+  if (data.goalGalaxy || data.goal || Array.isArray(data.galaxies)) return {sky: swapsFrom(data, normalize({...friendly(data), example:false}))};
   const list = Array.isArray(data.courses) ? data.courses : Array.isArray(data.classes) ? data.classes : [data];       // Syllabus Quest file, or one class
   const courses = list.map(raw => { try { return courseFrom(raw); } catch(e){ return null; } }).filter(Boolean);
   if (!courses.length) throw new Error("No sky or classes were found in that.");
   return {courses};
 }
-// Add a sky to the one you have. Nothing of yours is changed or removed:
+// Add a sky to the one you have. Nothing of yours is changed or removed, apart from the swaps an updated file asks for (below):
 // a galaxy or class you already have (same id, or same galaxy name) only gains what it's missing:
 // stars, quests, and due dates for quests that have none.
 function mergeSky(inc){
-  const n = {galaxies:0, stars:0, classes:0, quests:0, dates:0, study:0, snacks:0}, gmap = {}, omap = {}, fresh = [];
+  const n = {galaxies:0, stars:0, classes:0, quests:0, dates:0, study:0, snacks:0, swapped:0}, gmap = {}, omap = {}, fresh = [];
+  // Swaps from an updated file. Only what the file itself gave and nobody has worked on goes: a mastered star or a
+  // scored quest stays, and a galaxy keeps a name you gave it (it's renamed only while it still has the file's old name).
+  for (const r of inc.renames || []){ const g = S.galaxies.find(x => x.id === r.id); if (g && same(g.name, r.from) && !same(g.name, r.to)){ g.name = r.to; n.swapped++; } }
+  const gone = new Set(inc.retire || []);
+  if (gone.size){
+    const out = new Set();
+    for (const g of S.galaxies) g.outcomes = g.outcomes.filter(o => gone.has(o.id) && !o.mastered ? (out.add(o.id), false) : true);
+    for (const c of S.courses) c.quests = c.quests.filter(q => gone.has(q.id) && q.score == null ? (n.swapped++, false) : true);
+    S.snacks = S.snacks.filter(x => gone.has(x.id) ? (n.swapped++, false) : true);
+    n.swapped += out.size;
+    for (const c of S.courses) for (const q of c.quests) if (out.has(q.outcome)) q.outcome = null;
+    for (const e of S.study) if (out.has(e.outcome)) e.outcome = null;
+  }
   const ids = new Set(S.galaxies.flatMap(g => g.outcomes.map(o => o.id)));
   if (!S.goal.title && inc.goal.title) S.goal = {...inc.goal};
   for (const g of inc.galaxies){
@@ -1859,7 +1882,7 @@ function mergeSky(inc){
 function mergeCount(inc){ const keep = S; S = JSON.parse(JSON.stringify(S)); try { return mergeSky(inc); } finally { S = keep; } }
 function tally(n){
   const w = (k, one, many) => n[k] ? `${n[k]} ${n[k] === 1 ? one : many}` : "";
-  return [w("galaxies","galaxy","galaxies"), w("stars","star","stars"), w("classes","class","classes"), w("quests","quest","quests"), w("dates","due date","due dates"), w("study","study log entry","study log entries"), w("snacks","snack for Starla","snacks for Starla")].filter(Boolean).join(", ");
+  return [w("galaxies","galaxy","galaxies"), w("stars","star","stars"), w("classes","class","classes"), w("quests","quest","quests"), w("dates","due date","due dates"), w("study","study log entry","study log entries"), w("snacks","snack for Starla","snacks for Starla"), w("swapped","swap of an old item for its update","swaps of old items for their updates")].filter(Boolean).join(", ");
 }
 function addClasses(add){
   ensureOwn(() => {
@@ -1867,7 +1890,7 @@ function addClasses(add){
     view = "classes"; closeSheet(); commit(); toast(`${add.length === 1 ? "Class" : add.length + " classes"} added. Connect ${add.length === 1 ? "it" : "them"} to your galaxies.`);
   });
 }
-function openSky(sky){ S = sky; before = snapshot(); activeCourse = null; view = "sky"; persist(); closeSheet(); render(); toast("🌌 Sky opened"); }
+function openSky(sky){ delete sky.retire; delete sky.renames; S = sky; before = snapshot(); activeCourse = null; view = "sky"; persist(); closeSheet(); render(); toast("🌌 Sky opened"); }
 // "Add to my sky": the first tap says what would be added, the second adds it.
 function addToSky(btn, text, say){
   let inc; try { inc = readIncoming(text); } catch(err){ return say(err.message, true); }
@@ -1876,7 +1899,8 @@ function addToSky(btn, text, say){
   if (btn.dataset.armed){ safeCopy("Before Add to my sky"); const n = mergeSky(inc.sky); view = "sky"; closeSheet(); commit(); return toast(`🌌 Added ${tally(n)}`); }
   const n = mergeCount(inc.sky), t = tally(n);
   if (!t) return say("Your sky already has everything in this. Nothing to add.", true);
-  say(`This adds ${t} to your sky. Nothing you have is removed or overwritten.`, false);
+  say(n.swapped ? `This adds ${t} to your sky. The swapped items are ones this file gave you before and has since updated; anything you've worked on stays.`
+    : `This adds ${t} to your sky. Nothing you have is removed or overwritten.`, false);
   btn.dataset.armed = "1"; btn.textContent = "Tap again to add";
 }
 function disarm(btn, label){ delete btn.dataset.armed; btn.textContent = label; }

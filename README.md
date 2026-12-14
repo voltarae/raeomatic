@@ -61,6 +61,8 @@ Open **Build** in the game (it was called Guide). You don't have to type a sky i
 
 If you already have a sky, **Add to my sky** (in Build and in Save) tells you what a file would add, then adds it. Nothing you have is removed or overwritten: a galaxy or class you already have only gains the stars and quests it's missing, and due dates for quests that have none, so adding the same file twice changes nothing. **Open this file** replaces your sky instead.
 
+An updated sky file can also swap out what an earlier copy of it gave you. Its `"retire"` list names the ids of stars, quests and snacks it no longer has, and `"renames"` (`[{"id", "from", "to"}]`) renames a galaxy that still has the old name. A mastered star, a scored quest and a galaxy you renamed yourself always stay, and Add to my sky says how many swaps it makes before you tap again.
+
 ## Constellations: learning maps to share
 
 A Constellation is someone's map of a goal: its galaxies in the order to learn them, their stars, and snacks for

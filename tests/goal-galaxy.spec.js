@@ -1022,3 +1022,34 @@ test("a big sky can be moved around by dragging, swiping or the arrow keys, and 
   await expect(page.locator(".sheet-card")).toBeVisible();
   expect(errs).toEqual([]);
 });
+
+test("an updated sky file swaps out what it gave before, but keeps anything worked on and a galaxy you renamed", async ({ page }) => {
+  const errs = errorsOf(page);
+  const OLD = { goalGalaxy: 1, v: 1, goal: { title: "DIT" }, study: [],
+    galaxies: [{ id: "f-films", name: "Debut Film", target: 40, outcomes: [{ id: "s-old", text: "Shoot the big short" }, { id: "s-done", text: "Write the big short" }, { id: "s-keep", text: "Run a mini festival" }] },
+               { id: "f-mine", name: "My Own Name", target: 40, outcomes: [] }],
+    courses: [{ id: "c-q1", name: "Q1", galaxies: ["f-films"], categories: [], quests: [
+      { id: "q-old", title: "Shoot the big short", category: "", points: 50, outcome: "s-old" },
+      { id: "q-scored", title: "Write the big short", category: "", points: 50, outcome: "s-done" }] }],
+    snacks: [{ id: "k-old", type: "think", galaxy: "f-films", title: "What is the big short about?", body: "One line." }] };
+  await plant(page, OLD);
+  await page.evaluate(() => { S.galaxies[0].outcomes[1].mastered = true; S.courses[0].quests[1].score = 50; persist(); });
+  const NEW = { goalGalaxy: 1, goal: { title: "DIT" }, study: [],
+    galaxies: [{ id: "f-films", name: "Small Films", target: 40, outcomes: [{ id: "s-new", text: "Shoot a small film a month" }, { id: "s-keep", text: "Run a mini festival" }] },
+               { id: "f-mine", name: "Their Name", target: 40, outcomes: [] }],
+    courses: [{ id: "c-q1", name: "Q1", galaxies: ["f-films"], quests: [{ id: "q-new", title: "Shoot your first small film", points: 50, star: "Shoot a small film a month" }] }],
+    snacks: [{ id: "k-new", type: "think", galaxy: "f-films", title: "What will you try in your next short?", body: "Pick one thing." }],
+    retire: ["s-old", "s-done", "q-old", "q-scored", "k-old"],
+    renames: [{ id: "f-films", from: "Debut Film", to: "Small Films" }, { id: "f-mine", from: "Their Old Name", to: "Their Name" }] };
+  const n = await page.evaluate(t => mergeSky(readIncoming(t).sky), JSON.stringify(NEW));
+  expect(n.swapped).toBe(4);                                                   // a rename, an unworked star, an unscored quest, a snack
+  const now = await sky(page);
+  expect(now.galaxies.map(g => g.name)).toEqual(["Small Films", "My Own Name"]);
+  expect(now.galaxies[0].stars).toEqual(["Write the big short ✓", "Run a mini festival", "Shoot a small film a month"]);
+  expect(now.classes[0].quests.map(q => q.title)).toEqual(["Write the big short", "Shoot your first small film"]);
+  expect(now.classes[0].quests[1].star).toBe("Shoot a small film a month");
+  expect(await page.evaluate(() => S.snacks.map(x => x.id))).toEqual(["k-new"]);
+  // the same file again changes nothing more, and a file without swaps still says nothing is removed
+  expect((await page.evaluate(t => mergeSky(readIncoming(t).sky), JSON.stringify(NEW))).swapped).toBe(0);
+  expect(errs).toEqual([]);
+});
