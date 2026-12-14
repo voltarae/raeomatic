@@ -48,7 +48,8 @@ It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain th
   Missions are checked from the sky itself (`PK_MIS`); claims go through `orbGain()`. It keeps `S.orbit.pocket`
   (`shell, d, cl, base, days, last`, cleaned by `pocketFrom()` in `orbitFrom()`). The screen scrolls inside and its height (`--pk-h`)
   comes from `pkFit()`: what's left in the window, the same on every tab (a slimmer `pk-tight` keychain in short windows).
-  Keys are Left/Right/Enter/Escape (`data-k`), named above each; Up/Down scroll the screen; Escape goes back to the menu on
+  Keys (`data-k`): a cross pad `.pk-pad` (up/prev/nxt/dn round a round ent) and esc in its well, each group named above;
+  Up/Down scroll the screen (pad buttons and arrow keys), Left/Right change the tab; Escape goes back to the menu on
   Home and from there closes; the keys work page-wide while it's open (`pkKeys`). Enter's job per screen is `pkEnter()`.
   Under the keychain `.pk-dock` has Bookmark (`pkBook`: share sheet or copied link), Starmatic home and About Starla. `#pocket` or
   `#pocket-<tab>` opens it (`pocketAsked()` at start and on hashchange); the hash follows the tab and `closeSheet()` drops it.
