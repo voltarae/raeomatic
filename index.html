@@ -481,7 +481,7 @@ body.paged .pk-fab{display:none}
 .pk-wrap{position:relative;width:min(100%,380px);margin:0 auto .3rem;padding-top:14px}
 .pk-nub{position:absolute;top:0;left:50%;width:42px;height:34px;margin-left:-21px;border-radius:21px 21px 9px 9px;background:linear-gradient(160deg,#fff3a8,#f6c35a);box-shadow:0 0 0 3px #111,inset 3px 3px 0 rgba(255,255,255,.6)}
 .pk-nub::after{content:"";position:absolute;left:12px;top:8px;width:18px;height:12px;border-radius:6px;background:#fff;box-shadow:inset 2px 2px 0 rgba(0,0,0,.4),0 0 0 3px #111}
-.pk-device{position:relative;margin-top:10px;padding:2rem 1.1rem 1.3rem;border-radius:46% 46% 44% 44% / 30% 30% 26% 26%;color:#111;
+.pk-device{position:relative;margin-top:10px;padding:2rem 1.1rem 2.4rem;border-radius:46% 46% 44% 44% / 30% 30% 26% 26%;color:#111;
   box-shadow:0 0 0 4px #111,8px 10px 0 4px rgba(0,0,0,.22),inset 9px 11px 0 rgba(255,255,255,.32),inset -10px -14px 0 rgba(0,0,0,.28)}
 .pk-device::before{content:"";position:absolute;inset:11px;border-radius:inherit;border:3px solid rgba(255,255,255,.3);pointer-events:none}
 .s-clear{background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.65),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.45),rgba(167,123,216,.55) 45%,rgba(70,40,110,.75)),linear-gradient(160deg,#c9b2ea,#5d3f8c)}
@@ -541,12 +541,24 @@ body.paged .pk-fab{display:none}
 .pk-well{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2b2b2b,#060606 70%);
   box-shadow:inset 0 3px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.45),0 -1px 0 rgba(0,0,0,.35)}
 .pk-key svg{width:18px;height:18px;color:#5a3d0a;stroke-width:2.6;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
-.pk-dock{display:flex;justify-content:center;gap:.4rem;width:min(100%,380px);margin:.5rem auto 0}
-.pk-dk{flex:1;min-width:0;display:grid;justify-items:center;gap:2px;min-height:48px;padding:.4rem .2rem;background:#fff;color:#111;border:2px solid #111;border-radius:10px;
-  box-shadow:0 3px 0 #111;font:700 12px/1.15 'Courier Prime',monospace;text-align:center;text-decoration:none;cursor:pointer}
-.pk-dk:hover,.pk-dk:focus-visible{background:#f6c35a;color:#111}
-.pk-dk:focus-visible{outline:3px solid #111;outline-offset:2px}
-.pk-dk .pk-i{width:22px;height:22px}
+/* the links sit on the shell under the keys: small rubber buttons, each with its name printed under it */
+.pk-dock{display:flex;justify-content:center;align-items:flex-start;gap:.5rem;margin:.75rem auto 0}
+.pk-dk{display:grid;justify-items:center;gap:4px;min-width:58px;min-height:0;padding:2px;background:none;border:0;border-radius:8px;box-shadow:none;color:#fff;text-decoration:none;cursor:pointer}
+.pk-pill{display:grid;place-items:center;width:46px;height:28px;border-radius:14px;border:2px solid #111;color:#111;
+  background:linear-gradient(180deg,#f4f4f4,#c9c9c9);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 3px rgba(0,0,0,.25),0 3px 0 #111;transition:transform .06s,box-shadow .06s}
+.pk-dk:active .pk-pill{transform:translateY(2px);box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 #111}
+.pk-dk:hover .pk-pill,.pk-dk:focus-visible .pk-pill{background:#f6c35a}
+.pk-dk:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 6px #111}
+.pk-dk .pk-i{width:18px;height:18px}
+.pk-dk small{font:400 12px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.08em;background:#111;color:#fff;padding:3px 5px 1px;border-radius:4px;white-space:nowrap}
+/* more below: a soft fade at the foot of the screen and a little "More" tag, gone at the bottom */
+.pk-sw{position:relative}
+.pk-sw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(rgba(196,207,161,0),#c4cfa1 85%);opacity:0;pointer-events:none;transition:opacity .15s}
+.pk-more{position:absolute;right:4px;bottom:2px;z-index:1;display:inline-flex;align-items:center;gap:2px;padding:2px 4px 1px 7px;background:#1f2618;color:#e5ecc8;border-radius:10px;
+  font:400 13px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.08em;opacity:0;pointer-events:none;cursor:pointer;transition:opacity .15s}
+.pk-more .pk-i{width:14px;height:14px}
+.pk-sw.more::after,.pk-sw.more .pk-more{opacity:1}
+.pk-sw.more .pk-more{pointer-events:auto}
 #sheet h3.pk-h{margin:0;font-size:1.6rem}
 /* a short window: no ring or name plate, slimmer keys and links */
 .pk-tight .pk-wrap{padding-top:0}
@@ -556,8 +568,9 @@ body.paged .pk-fab{display:none}
 .pk-tight .pk-well{width:48px;height:48px}
 .pk-tight .pk-keys{--dp:32px}
 .pk-tight .pk-key{width:40px;height:40px}
-.pk-tight .pk-dock{margin-top:.35rem}
-.pk-tight .pk-dk{display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:44px;padding:.2rem}
+.pk-tight .pk-dock{margin-top:.45rem}
+.pk-tight .pk-device{padding-bottom:1.5rem}
+.pk-tight .pk-pill{height:24px}
 .pk-key{display:grid;place-items:center;width:46px;height:46px;min-height:0;border-radius:50%;padding:0;border:2px solid #111;cursor:pointer;transform:translateY(-3px);
   background:radial-gradient(circle at 36% 26%,#fff 0 9%,#fff6cf 18%,#ffe38a 52%,#e9b63e 78%,#b9851c);
   box-shadow:inset 0 2px 1px rgba(255,255,255,.9),inset 0 -4px 5px rgba(120,80,0,.45),0 3px 0 #8f6512,0 5px 4px rgba(0,0,0,.55);transition:transform .06s,box-shadow .06s}
@@ -3767,12 +3780,18 @@ const pkUrl = () => history.replaceState(null, "", pkHref());
 // screen: tried at its tallest, then made shorter by what spills over. Only the frame around it counts, so every
 // screen comes out the same height.
 function pkFit(){
-  const box = $("#pk"), dock = box && box.querySelector(".pk-dock"); if (!dock) return;
-  const h = () => { box.style.setProperty("--pk-h", "300px"); return 300 - Math.max(0, dock.getBoundingClientRect().bottom + scrollY + 10 - innerHeight); };
+  const box = $("#pk"), dev = box && box.querySelector(".pk-device"); if (!dev) return;
+  const h = () => { box.style.setProperty("--pk-h", "300px"); return 300 - Math.max(0, dev.getBoundingClientRect().bottom + scrollY + 16 - innerHeight); };
   box.classList.remove("pk-tight");
   let got = h();
   if (got < 150){ box.classList.add("pk-tight"); got = h(); }   // a short window: a slimmer keychain leaves the screen more room
   box.style.setProperty("--pk-h", Math.max(72, got) + "px");
+  pkMore(box);
+}
+// "More" shows while there's more of the screen below; tapping it does what Down does
+function pkMore(box){
+  const sw = box && box.querySelector(".pk-sw"), sc = sw && sw.querySelector(".pk-scr"); if (!sc) return;
+  sw.classList.toggle("more", sc.scrollTop + sc.clientHeight < sc.scrollHeight - 4);
 }
 addEventListener("resize", pkFit);
 // Bookmark: share the page's address (on a phone or iPad, Add Bookmark is in that sheet), or copy it
@@ -3827,7 +3846,7 @@ function pocketHTML(){
       <p class="pk-brand" aria-hidden="true">POCKET ${esc(ON()).toUpperCase()} · LV ${lv}</p>
       <div class="pk-bezel"><div class="pk-lcd">
         <div class="pk-menu" role="toolbar" aria-label="Pocket menu">${PK_TABS.map(([k, n]) => `<button class="pk-mi${k === pkTab ? " sel" : ""}" data-pk="tab" data-t="${k}" aria-label="${n}${k === "mis" && ready ? `, ${ready} ready` : ""}"${k === pkTab ? ' aria-current="page"' : ""} tabindex="${k === pkTab ? 0 : -1}">${pkSvg(k)}${k === "mis" && ready ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}</button>`).join("")}</div>
-        <section class="pk-scr" tabindex="0" aria-label="${pkName(pkTab)}, screen ${PK_TABS.findIndex(x => x[0] === pkTab) + 1} of ${PK_TABS.length}">${pkScreen(r)}</section>
+        <div class="pk-sw"><section class="pk-scr" tabindex="0" aria-label="${pkName(pkTab)}, screen ${PK_TABS.findIndex(x => x[0] === pkTab) + 1} of ${PK_TABS.length}">${pkScreen(r)}</section><span class="pk-more" aria-hidden="true">More${pkSvg("dn")}</span></div>
         <div class="pk-line"><p class="pk-msg" role="status">${esc(pkSay)}</p><p class="pk-hint" aria-hidden="true"></p></div>
       </div></div>
       <div class="pk-keys" role="group" aria-label="Keychain buttons">
@@ -3836,12 +3855,12 @@ function pocketHTML(){
           return `<span class="pk-kc"><small aria-hidden="true">Move · Enter</small><span class="pk-pad">${b("up", "Up: scroll up", "ArrowUp", "pk-dp")}${b("prev", `Left: ${pkName(pkStep(-1))}`, "ArrowLeft", "pk-dp")}${b("ent", "Enter", "Enter", "pk-ent")}${b("nxt", `Right: ${pkName(pkStep(1))}`, "ArrowRight", "pk-dp")}${b("dn", "Down: scroll down", "ArrowDown", "pk-dp")}</span></span>
             <span class="pk-kc"><small aria-hidden="true">Esc</small><span class="pk-well">${b("esc", pkTab === "home" ? `Escape: close Pocket ${ON()}` : "Escape: back to the menu", "Escape")}</span></span>`; })()}
       </div>
-    </div></div>
-    <nav class="pk-dock" aria-label="Pocket ${esc(ON())} links">
-      <a class="pk-dk" href="${esc(pkHref())}" data-pk="book">${pkSvg("book")}<span>Bookmark</span></a>
-      <button class="pk-dk" data-pk="home">${pkSvg("home")}<span>Starmatic home</span></button>
-      <button class="pk-dk" data-pk="about">${pkSvg("about")}<span>About ${esc(ON())}</span></button>
-    </nav>`;
+      <nav class="pk-dock" aria-label="Pocket ${esc(ON())} links">
+        <a class="pk-dk" href="${esc(pkHref())}" data-pk="book"><span class="pk-pill">${pkSvg("book")}</span><small>Bookmark</small></a>
+        <button class="pk-dk" data-pk="home" aria-label="Starmatic home"><span class="pk-pill">${pkSvg("home")}</span><small>Home</small></button>
+        <button class="pk-dk" data-pk="about" aria-label="About ${esc(ON())}"><span class="pk-pill">${pkSvg("about")}</span><small>About</small></button>
+      </nav>
+    </div></div>`;
 }
 function pkClaim(id){
   const t = todayISO(), p = pocket(), m = PK_MIS.find(x => x.id === id);
@@ -3878,7 +3897,9 @@ function pocketOpen(tab){
     };
     const tabTo = (k, keep) => { pkTab = k; pkSay = ""; draw(keep || `.pk-mi[data-t="${k}"]`); };
     label(); pkUrl(); pkFit();
+    box.addEventListener("scroll", () => pkMore(box), true);
     box.addEventListener("click", e => {
+      if (e.target.closest(".pk-more")) return box.querySelector('[data-k="dn"]').click();
       const b = e.target.closest("[data-pk]"); if (!b) return;
       const a = b.dataset.pk;
       if (a === "book"){ e.preventDefault(); return pkBook(b, m => { pkSay = m; draw('[data-pk="book"]'); }); }

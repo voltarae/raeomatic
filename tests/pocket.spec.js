@@ -33,16 +33,27 @@ const keyAudit = ([p, root, attr]) => {
     const cs = getComputedStyle(e);
     if (e.scrollWidth > e.clientWidth + 1 && cs.overflowX !== 'visible' && e !== scr && !e.classList.contains(p + '-line')) spill.push(name(e) + ' cut ' + e.scrollWidth + '>' + e.clientWidth);
   }
+  // the links sit on the keychain itself: every corner of each one is inside the shell's rounded outline
+  const rad = (v, w, h) => { const [a, b = a] = v.split(' '), f = (x, d) => x.endsWith('%') ? parseFloat(x) / 100 * d : parseFloat(x); return [f(a, w), f(b, h)]; };
+  const dcs = getComputedStyle(dev);
+  const inShell = (x, y) => x >= dr.left - 1 && x <= dr.right + 1 && y >= dr.top - 1 && y <= dr.bottom + 1 &&
+    [['borderTopLeftRadius', dr.left, dr.top, 1, 1], ['borderTopRightRadius', dr.right, dr.top, -1, 1], ['borderBottomLeftRadius', dr.left, dr.bottom, 1, -1], ['borderBottomRightRadius', dr.right, dr.bottom, -1, -1]]
+      .every(([k, x0, y0, sx, sy]) => { const [rx, ry] = rad(dcs[k], dr.width, dr.height), ox = x0 + sx * rx, oy = y0 + sy * ry;
+        return !((x - ox) * sx < 0 && (y - oy) * sy < 0) || ((x - ox) / rx) ** 2 + ((y - oy) / ry) ** 2 <= 1.02; });
+  const off = [...document.querySelectorAll(root + ' .' + p + '-dk')].filter(shown).filter((e) => { const r = R(e);
+    return ![[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom]].every(([x, y]) => inShell(x, y)); })
+    .map((e) => name(e) + ' ' + [Math.round(R(e).left - dr.left), Math.round(dr.bottom - R(e).bottom), Math.round(R(e).width)].join(','));
   const box = (r) => [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(',');
   const map = { win: innerWidth + 'x' + innerHeight, device: box(dr), screen: box(sr), line: box(R(q('line'))), pad: box(pad), enter: box(E),
     esc: box(key('esc')), dock: box(R(q('dock'))), tight: dev.closest('.' + p + '-tight') ? 1 : 0 };
-  return { cross, small, spill: spill.slice(0, 12), map };
+  return { cross, small, spill: spill.slice(0, 12), off, map };
 };
 const audit = async (page, at) => Object.assign({ at }, await page.evaluate(keyAudit, ["pk", "#sheet", "k"]));
 const lookOk = (ls, where) => {
   expect(ls.every(x => x.cross), where + " cross " + JSON.stringify(ls.map(x => x.map))).toBe(true);
   expect(ls.flatMap(x => x.small.map(s => x.at + ": " + s)), where + " big enough to tap").toEqual([]);
   expect(ls.flatMap(x => x.spill.map(s => x.at + ": " + s)), where + " no words spill out").toEqual([]);
+  expect(ls.flatMap(x => x.off.map(s => x.at + ": " + s)), where + " the links are on the keychain").toEqual([]);
 };
 
 test("Pocket Starla opens from the corner, and her missions come from real learning", async ({ page }) => {
@@ -65,7 +76,7 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
     await page.locator(`.pk-mi[data-t="${t}"]`).click();
     sizes.push(await page.evaluate(() => {
       const r = e => e.getBoundingClientRect(), d = r(document.querySelector(".pk-device")), sc = document.querySelector(".pk-scr");
-      const inside = [...document.querySelectorAll(".pk-key, .pk-keys small, .pk-menu, .pk-line, .pk-brand")].every(e => { const b = r(e); return b.left >= d.left - 1 && b.right <= d.right + 1 && b.top >= d.top - 1 && b.bottom <= d.bottom + 1; });
+      const inside = [...document.querySelectorAll(".pk-key, .pk-keys small, .pk-menu, .pk-line, .pk-brand, .pk-dk")].every(e => { const b = r(e); return b.left >= d.left - 1 && b.right <= d.right + 1 && b.top >= d.top - 1 && b.bottom <= d.bottom + 1; });
       const keys = [...document.querySelectorAll(".pk-key")].map(r), apart = keys.every((a, i) => keys.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1));
       // each key's name sits above it; the screen, its line, the keys and the links under the keychain never overlap
       const above = [...document.querySelectorAll(".pk-kc")].every(c => [...c.querySelectorAll(".pk-key")].every(k => r(c.querySelector("small")).bottom <= r(k).top + 1));
@@ -80,7 +91,7 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
   lookOk(looks, "390x844");
   expect(new Set(sizes.map(x => x.scr + "/" + x.dev)).size, JSON.stringify(sizes)).toBe(1);
   expect(sizes.every(x => x.inside && x.apart && x.above && x.stacked && x.wide && x.fits && x.page), JSON.stringify(sizes)).toBe(true);
-  expect(await page.locator(".pk-dock .pk-dk").evaluateAll(a => a.map(x => x.textContent.trim()))).toEqual(["Bookmark", "Starmatic home", "About Starla"]);
+  expect(await page.locator(".pk-device .pk-dock .pk-dk").evaluateAll(a => a.map(x => x.getAttribute("aria-label") || x.textContent.trim()))).toEqual(["Bookmark", "Starmatic home", "About Starla"]);
   // a short window (an iPad on its side, a phone with its bars): it still fits, one screen size, and Up and Down scroll the screen
   for (const vp of [{ width: 1024, height: 640 }, { width: 390, height: 667 }]){
     await page.setViewportSize(vp);
@@ -105,6 +116,11 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
   const padDown = await page.evaluate(() => document.querySelector(".pk-scr").scrollTop);
   expect(padDown, JSON.stringify({ up, padDown })).toBeGreaterThan(up);
   await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "gear");
+  // "More" shows while there's more below, and goes at the bottom of the screen
+  await page.evaluate(() => { const sc = document.querySelector(".pk-scr"); sc.scrollTop = 0; sc.dispatchEvent(new Event("scroll")); });
+  await expect(page.locator(".pk-sw")).toHaveClass(/\bmore\b/);
+  await page.evaluate(() => { const sc = document.querySelector(".pk-scr"); sc.scrollTop = sc.scrollHeight; sc.dispatchEvent(new Event("scroll")); });
+  await expect(page.locator(".pk-sw")).not.toHaveClass(/\bmore\b/);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('.pk-mi[data-t="home"]').click();
 

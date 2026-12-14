@@ -51,7 +51,7 @@ It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain th
   Keys (`data-k`): a cross pad `.pk-pad` (up/prev/nxt/dn round a round ent) and esc in its well, each group named above;
   Up/Down scroll the screen (pad buttons and arrow keys), Left/Right change the tab; Escape goes back to the menu on
   Home and from there closes; the keys work page-wide while it's open (`pkKeys`). Enter's job per screen is `pkEnter()`.
-  Under the keychain `.pk-dock` has Bookmark (`pkBook`: share sheet or copied link), Starmatic home and About Starla. `#pocket` or
+  On the keychain under the keys, `.pk-dock` has three small rubber buttons printed Bookmark (`pkBook`: share sheet or copied link), Home (Starmatic home) and About (About Starla). When the screen has more below, a fade and a "More" tag show at its foot (`pkMore`); tapping the tag does what Down does. `#pocket` or
   `#pocket-<tab>` opens it (`pocketAsked()` at start and on hashchange); the hash follows the tab and `closeSheet()` drops it.
   Test: `tests/pocket.spec.js`.
 - The star bot was called Orbit until December 2026. Inside the code and in sky files she is still `orbit`
