@@ -481,7 +481,7 @@ body.paged .pk-fab{display:none}
 .pk-wrap{position:relative;width:min(100%,380px);margin:0 auto .3rem;padding-top:14px}
 .pk-nub{position:absolute;top:0;left:50%;width:42px;height:34px;margin-left:-21px;border-radius:21px 21px 9px 9px;background:linear-gradient(160deg,#fff3a8,#f6c35a);box-shadow:0 0 0 3px #111,inset 3px 3px 0 rgba(255,255,255,.6)}
 .pk-nub::after{content:"";position:absolute;left:12px;top:8px;width:18px;height:12px;border-radius:6px;background:#fff;box-shadow:inset 2px 2px 0 rgba(0,0,0,.4),0 0 0 3px #111}
-.pk-device{position:relative;margin-top:10px;padding:2rem 1.1rem 2.4rem;border-radius:46% 46% 44% 44% / 30% 30% 26% 26%;color:#111;
+.pk-device{position:relative;margin-top:10px;padding:2rem 1.1rem 1.3rem;border-radius:46% 46% 44% 44% / 30% 30% 26% 26%;color:#111;
   box-shadow:0 0 0 4px #111,8px 10px 0 4px rgba(0,0,0,.22),inset 9px 11px 0 rgba(255,255,255,.32),inset -10px -14px 0 rgba(0,0,0,.28)}
 .pk-device::before{content:"";position:absolute;inset:11px;border-radius:inherit;border:3px solid rgba(255,255,255,.3);pointer-events:none}
 .s-clear{background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.65),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.45),rgba(167,123,216,.55) 45%,rgba(70,40,110,.75)),linear-gradient(160deg,#c9b2ea,#5d3f8c)}
@@ -504,12 +504,14 @@ body.paged .pk-fab{display:none}
 .pk-scr h4{margin:.3rem 0 .35rem;font:400 22px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.05em;border-bottom:2px solid #1f2618}
 .pk-scr p{margin:.25rem 0}
 .pk-scr *{max-width:100%;box-sizing:border-box}
-.pk-pet{text-align:center}
-.pk-bot svg{display:block;margin:0 auto;width:112px;height:auto}
+.pk-pet{display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem}
+.pk-pet>div{flex:1;min-width:0}
+.pk-bot{flex:none}
+.pk-bot svg{display:block;width:78px;height:auto}
 .pk-name{font:400 22px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.06em}
 .pk-name b{font-weight:400;background:#1f2618;color:#c4cfa1;padding:1px 5px;border-radius:4px}
 .pk-say{background:#fff;border:2px solid #1f2618;border-radius:8px;padding:.35rem .5rem;font-weight:700;text-align:center}
-.pk-meter{display:grid;grid-template-columns:3rem 1fr auto;gap:.4rem;align-items:center;margin:.3rem 0;font-weight:700;font-size:13px}
+.pk-meter{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;gap:.4rem;align-items:center;margin:.3rem 0;font-weight:700;font-size:13px}
 .pk-bar{height:12px;border:2px solid #1f2618;background:#e5ecc8}
 .pk-bar i{display:block;height:100%;background:#1f2618}
 .pk-small{font-size:13px}
@@ -535,22 +537,21 @@ body.paged .pk-fab{display:none}
 .pk-msg:not(:empty)+.pk-hint{display:none}
 .pk-hint{opacity:.85}
 /* the keys: a name printed on the shell above each, and a round key sitting in its own well */
-.pk-keys{--dp:38px;display:flex;justify-content:center;align-items:center;gap:1.4rem;margin:.7rem 0 0}
-.pk-kc{display:grid;justify-items:center;gap:5px;min-width:0}
-.pk-kc small{font:400 13px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.12em;background:#111;color:#fff;padding:3px 6px 1px;border-radius:4px;white-space:nowrap}
+.pk-keys{--dp:38px;display:flex;justify-content:center;align-items:center;gap:1rem;margin:.6rem 0 0}
+.pk-kc{display:flex;align-items:center;gap:6px;min-width:0}
+.pk-kr{flex-direction:row-reverse}
+.pk-kc small{font:400 13px/1.15 'Bebas Neue',Impact,sans-serif;letter-spacing:.12em;background:#111;color:#fff;padding:3px 5px 1px;border-radius:4px;white-space:nowrap;text-align:right}
+.pk-kr small{text-align:left}
 .pk-well{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2b2b2b,#060606 70%);
   box-shadow:inset 0 3px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.45),0 -1px 0 rgba(0,0,0,.35)}
 .pk-key svg{width:18px;height:18px;color:#5a3d0a;stroke-width:2.6;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
-/* the links sit on the shell under the keys: small rubber buttons, each with its name printed under it */
-.pk-dock{display:flex;justify-content:center;align-items:flex-start;gap:.5rem;margin:.75rem auto 0}
-.pk-dk{display:grid;justify-items:center;gap:4px;min-width:58px;min-height:0;padding:2px;background:none;border:0;border-radius:8px;box-shadow:none;color:#fff;text-decoration:none;cursor:pointer}
-.pk-pill{display:grid;place-items:center;width:46px;height:28px;border-radius:14px;border:2px solid #111;color:#111;
-  background:linear-gradient(180deg,#f4f4f4,#c9c9c9);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 3px rgba(0,0,0,.25),0 3px 0 #111;transition:transform .06s,box-shadow .06s}
-.pk-dk:active .pk-pill{transform:translateY(2px);box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 #111}
-.pk-dk:hover .pk-pill,.pk-dk:focus-visible .pk-pill{background:#f6c35a}
-.pk-dk:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 6px #111}
+/* the links: a slim footer under the keychain, each with its icon beside its name */
+.pk-dock{display:flex;justify-content:center;gap:.4rem;width:min(100%,380px);margin:.45rem auto 0;padding-top:.45rem;border-top:2px solid #111}
+.pk-dk{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:36px;padding:.2rem .3rem;background:#fff;color:#111;border:2px solid #111;border-radius:8px;
+  box-shadow:0 2px 0 #111;font:700 13px/1.1 'Courier Prime',monospace;text-decoration:none;cursor:pointer}
+.pk-dk:hover,.pk-dk:focus-visible{background:#f6c35a;color:#111}
+.pk-dk:focus-visible{outline:3px solid #111;outline-offset:2px}
 .pk-dk .pk-i{width:18px;height:18px}
-.pk-dk small{font:400 12px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.08em;background:#111;color:#fff;padding:3px 5px 1px;border-radius:4px;white-space:nowrap}
 /* more below: a soft fade at the foot of the screen and a little "More" tag, gone at the bottom */
 .pk-sw{position:relative}
 .pk-sw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(rgba(196,207,161,0),#c4cfa1 85%);opacity:0;pointer-events:none;transition:opacity .15s}
@@ -568,9 +569,7 @@ body.paged .pk-fab{display:none}
 .pk-tight .pk-well{width:48px;height:48px}
 .pk-tight .pk-keys{--dp:32px}
 .pk-tight .pk-key{width:40px;height:40px}
-.pk-tight .pk-dock{margin-top:.45rem}
-.pk-tight .pk-device{padding-bottom:1.5rem}
-.pk-tight .pk-pill{height:24px}
+.pk-tight .pk-dock{margin-top:.3rem;padding-top:.3rem}
 .pk-key{display:grid;place-items:center;width:46px;height:46px;min-height:0;border-radius:50%;padding:0;border:2px solid #111;cursor:pointer;transform:translateY(-3px);
   background:radial-gradient(circle at 36% 26%,#fff 0 9%,#fff6cf 18%,#ffe38a 52%,#e9b63e 78%,#b9851c);
   box-shadow:inset 0 2px 1px rgba(255,255,255,.9),inset 0 -4px 5px rgba(120,80,0,.45),0 3px 0 #8f6512,0 5px 4px rgba(0,0,0,.55);transition:transform .06s,box-shadow .06s}
@@ -3780,8 +3779,8 @@ const pkUrl = () => history.replaceState(null, "", pkHref());
 // screen: tried at its tallest, then made shorter by what spills over. Only the frame around it counts, so every
 // screen comes out the same height.
 function pkFit(){
-  const box = $("#pk"), dev = box && box.querySelector(".pk-device"); if (!dev) return;
-  const h = () => { box.style.setProperty("--pk-h", "300px"); return 300 - Math.max(0, dev.getBoundingClientRect().bottom + scrollY + 16 - innerHeight); };
+  const box = $("#pk"), dock = box && box.querySelector(".pk-dock"); if (!dock) return;
+  const h = () => { box.style.setProperty("--pk-h", "300px"); return 300 - Math.max(0, dock.getBoundingClientRect().bottom + scrollY + 10 - innerHeight); };
   box.classList.remove("pk-tight");
   let got = h();
   if (got < 150){ box.classList.add("pk-tight"); got = h(); }   // a short window: a slimmer keychain leaves the screen more room
@@ -3833,9 +3832,9 @@ function pkScreen(r){
   const lv = orbLevel(o.xp), lo = ORB_LEVELS[lv-1], hi = ORB_LEVELS[lv] ?? lo, fuel = orbFuel(), tip = orbTips(r)[0];
   const face = pkSay ? "stars" : fuel < 30 ? "hungry" : tip.face;
   return `<div class="pk-pet"><span class="pk-bot" role="img" aria-label="${name}, a pixel-art space robot">${orbSVG({face, pose:"wave", gear:o.wear})}</span>
-      <p class="pk-name">${name} <b>LV ${lv}</b></p></div>
+      <div><p class="pk-name">${name} <b>LV ${lv}</b></p>
     ${pkMeter("Fuel", fuel, 100, fuel + "%")}
-    ${pkMeter("XP", hi > lo ? o.xp - lo : 1, hi > lo ? hi - lo : 1, hi > lo ? `${o.xp} / ${hi}` : `${o.xp}, max`)}
+    ${pkMeter("XP", hi > lo ? o.xp - lo : 1, hi > lo ? hi - lo : 1, hi > lo ? `${o.xp} / ${hi}` : `${o.xp}, max`)}</div></div>
     <p class="pk-say">${pkText(tip.html)}</p>
     <p class="pk-small">Day streak ${o.daily.days} · ${p.cl.length} of ${PK_MIS.length} missions</p>`;
 }
@@ -3852,15 +3851,15 @@ function pocketHTML(){
       <div class="pk-keys" role="group" aria-label="Keychain buttons">
         ${(() => { const b = (k, label, kb, cls) => `<button class="pk-key${cls ? " " + cls : ""}" data-pk="key" data-k="${k}" aria-label="${esc(label)}" aria-keyshortcuts="${kb}">${pkSvg(k)}</button>`;
           // a cross pad (Up and Down scroll, Left and Right change the screen) round Enter, and Esc beside it
-          return `<span class="pk-kc"><small aria-hidden="true">Move · Enter</small><span class="pk-pad">${b("up", "Up: scroll up", "ArrowUp", "pk-dp")}${b("prev", `Left: ${pkName(pkStep(-1))}`, "ArrowLeft", "pk-dp")}${b("ent", "Enter", "Enter", "pk-ent")}${b("nxt", `Right: ${pkName(pkStep(1))}`, "ArrowRight", "pk-dp")}${b("dn", "Down: scroll down", "ArrowDown", "pk-dp")}</span></span>
-            <span class="pk-kc"><small aria-hidden="true">Esc</small><span class="pk-well">${b("esc", pkTab === "home" ? `Escape: close Pocket ${ON()}` : "Escape: back to the menu", "Escape")}</span></span>`; })()}
+          return `<span class="pk-kc"><small aria-hidden="true">Move<br>Enter</small><span class="pk-pad">${b("up", "Up: scroll up", "ArrowUp", "pk-dp")}${b("prev", `Left: ${pkName(pkStep(-1))}`, "ArrowLeft", "pk-dp")}${b("ent", "Enter", "Enter", "pk-ent")}${b("nxt", `Right: ${pkName(pkStep(1))}`, "ArrowRight", "pk-dp")}${b("dn", "Down: scroll down", "ArrowDown", "pk-dp")}</span></span>
+            <span class="pk-kc pk-kr"><small aria-hidden="true">Esc</small><span class="pk-well">${b("esc", pkTab === "home" ? `Escape: close Pocket ${ON()}` : "Escape: back to the menu", "Escape")}</span></span>`; })()}
       </div>
-      <nav class="pk-dock" aria-label="Pocket ${esc(ON())} links">
-        <a class="pk-dk" href="${esc(pkHref())}" data-pk="book"><span class="pk-pill">${pkSvg("book")}</span><small>Bookmark</small></a>
-        <button class="pk-dk" data-pk="home" aria-label="Starmatic home"><span class="pk-pill">${pkSvg("home")}</span><small>Home</small></button>
-        <button class="pk-dk" data-pk="about" aria-label="About ${esc(ON())}"><span class="pk-pill">${pkSvg("about")}</span><small>About</small></button>
-      </nav>
-    </div></div>`;
+    </div></div>
+    <nav class="pk-dock" aria-label="Pocket ${esc(ON())} links">
+      <a class="pk-dk" href="${esc(pkHref())}" data-pk="book">${pkSvg("book")}<span>Bookmark</span></a>
+      <button class="pk-dk" data-pk="home" aria-label="Starmatic home">${pkSvg("home")}<span>Home</span></button>
+      <button class="pk-dk" data-pk="about" aria-label="About ${esc(ON())}">${pkSvg("about")}<span>About</span></button>
+    </nav>`;
 }
 function pkClaim(id){
   const t = todayISO(), p = pocket(), m = PK_MIS.find(x => x.id === id);
