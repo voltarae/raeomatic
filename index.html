@@ -469,23 +469,26 @@ button.sq{min-width:44px;padding-inline:.4rem}
 .cst-stars,.cst-steps{margin:.4rem 0 0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.25rem}
 /* Pocket Starla: the keychain device */
 .pk-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:64px;height:72px;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer}
-.pk-fab-egg{display:grid;place-items:center;width:100%;height:100%;border-radius:46% 46% 44% 44% / 34% 34% 28% 28%;box-shadow:0 0 0 3px var(--ink),4px 5px 0 3px rgba(0,0,0,.25),inset 4px 5px 0 rgba(255,255,255,.35)}
-.pk-fab-egg svg{width:42px;height:auto}
+.pk-fab-egg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;border-radius:46% 46% 44% 44% / 34% 34% 28% 28%;box-shadow:0 0 0 3px var(--ink),4px 5px 0 3px rgba(0,0,0,.25),inset 4px 5px 0 rgba(255,255,255,.35)}
+.pk-fab-lcd{display:grid;place-items:center;width:40px;height:31px;margin-top:6px;overflow:hidden;background:#c4cfa1;border-radius:7px;box-shadow:0 0 0 2.5px #111,inset 2px 2px 0 rgba(0,0,0,.25)}
+.pk-fab-lcd svg{width:34px;height:auto;margin-top:7px}
+.pk-fab-keys{display:flex;gap:4px}
+.pk-fab-keys i{width:7px;height:7px;border-radius:50%;background:#ffe38a;box-shadow:0 0 0 1.5px #111}
 .pk-fab:focus-visible{outline:4px solid var(--teal);outline-offset:4px}
 .pk-fab .pk-dot{top:2px;right:4px}
 body.paged .pk-fab{display:none}
 .wrap{padding-bottom:5.5rem}
-.pk-wrap{position:relative;width:min(100%,380px);margin:.4rem auto 1rem;padding-top:22px}
-.pk-nub{position:absolute;top:0;left:50%;width:42px;height:40px;margin-left:-21px;border-radius:21px 21px 9px 9px;background:linear-gradient(160deg,#fff3a8,#f6c35a);box-shadow:0 0 0 3px #111,inset 3px 3px 0 rgba(255,255,255,.6)}
+.pk-wrap{position:relative;width:min(100%,380px);margin:0 auto .5rem;padding-top:18px;--pk-h:clamp(160px,calc(100vh - 520px),300px)}
+.pk-nub{position:absolute;top:0;left:50%;width:42px;height:34px;margin-left:-21px;border-radius:21px 21px 9px 9px;background:linear-gradient(160deg,#fff3a8,#f6c35a);box-shadow:0 0 0 3px #111,inset 3px 3px 0 rgba(255,255,255,.6)}
 .pk-nub::after{content:"";position:absolute;left:12px;top:8px;width:18px;height:12px;border-radius:6px;background:#fff;box-shadow:inset 2px 2px 0 rgba(0,0,0,.4),0 0 0 3px #111}
-.pk-device{position:relative;margin-top:12px;padding:3rem 1.3rem 2.2rem;border-radius:46% 46% 44% 44% / 30% 30% 26% 26%;color:#111;
+.pk-device{position:relative;margin-top:12px;padding:2.4rem 1.2rem 1.6rem;border-radius:46% 46% 44% 44% / 30% 30% 26% 26%;color:#111;
   box-shadow:0 0 0 4px #111,8px 10px 0 4px rgba(0,0,0,.22),inset 9px 11px 0 rgba(255,255,255,.32),inset -10px -14px 0 rgba(0,0,0,.28)}
 .pk-device::before{content:"";position:absolute;inset:11px;border-radius:inherit;border:3px solid rgba(255,255,255,.3);pointer-events:none}
 .s-clear{background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.65),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.45),rgba(167,123,216,.55) 45%,rgba(70,40,110,.75)),linear-gradient(160deg,#c9b2ea,#5d3f8c)}
 .s-night{background:radial-gradient(circle at 20% 30%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 72% 18%,#fff3a8 0 2px,transparent 2.5px),radial-gradient(circle at 84% 64%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 30% 80%,#9eddd8 0 1.5px,transparent 2px),radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.35),transparent 70%),linear-gradient(150deg,#1c4a6e,#0b2725 50%,#050d0c)}
 .s-teal{background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.6),transparent 70%),linear-gradient(150deg,#d6f1ee,#139a93 42%,#0b5d59)}
 .s-pink{background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.7),transparent 70%),linear-gradient(150deg,#ffe0ef,#ff7fc0 42%,#c2457f)}
-.pk-brand{position:relative;width:max-content;max-width:100%;margin:0 auto .7rem;padding:4px 10px 2px;background:#111;color:#f6c35a;font:400 16px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.14em;border-radius:8px}
+.pk-brand{position:relative;width:max-content;max-width:100%;margin:0 auto .55rem;padding:4px 10px 2px;background:#111;color:#f6c35a;font:400 16px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.14em;border-radius:8px}
 .pk-bezel{position:relative;background:linear-gradient(160deg,#fffdf3,#e6e0cc);border-radius:30px;padding:9px;box-shadow:0 0 0 2px #111,inset 3px 3px 0 #fff,inset -4px -5px 0 #bdb59a}
 .pk-lcd{position:relative;background:#c4cfa1;color:#1f2618;border-radius:22px;padding:8px 10px 10px;box-shadow:inset 3px 3px 0 rgba(0,0,0,.3),0 0 0 3px #111}
 .pk-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;border-bottom:2px solid #1f2618;padding-bottom:6px;margin-bottom:6px}
@@ -495,7 +498,9 @@ body.paged .pk-fab{display:none}
 .pk-mi:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 5px #111}
 .pk-i{width:22px;height:22px;flex:none}
 .pk-dot{position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:#e0453a;box-shadow:0 0 0 2px #fff}
-.pk-scr{min-height:15rem;font:400 14.5px/1.4 'Courier Prime','Courier New',monospace}
+.pk-scr{height:var(--pk-h);overflow:auto;overflow-x:hidden;overscroll-behavior:contain;overflow-wrap:anywhere;padding-right:2px;font:400 14.5px/1.4 'Courier Prime','Courier New',monospace}
+.pk-scr:focus-visible{outline:3px solid #1f2618;outline-offset:2px}
+.pk-meter>span{min-width:0}
 .pk-scr h4{margin:.3rem 0 .35rem;font:400 22px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.05em;border-bottom:2px solid #1f2618}
 .pk-scr p{margin:.25rem 0}
 .pk-pet{text-align:center}
@@ -523,13 +528,17 @@ body.paged .pk-fab{display:none}
 .pk-seg button{flex:1;min-height:44px;background:#fff;color:#1f2618;border:0;border-radius:0;box-shadow:none;font:400 17px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em;cursor:pointer}
 .pk-seg button+button{border-left:2px solid #1f2618}
 .pk-seg button[aria-pressed="true"]{background:#1f2618;color:#fff}
-.pk-msg{margin:.5rem 0 0;background:#1f2618;color:#e5ecc8;font:700 13.5px/1.35 'Courier Prime',monospace;padding:.35rem .5rem;border-radius:4px}
+.pk-line{height:2.9em;margin:.5rem 0 0;font:700 13px/1.35 'Courier Prime',monospace;overflow:hidden}
+.pk-msg{height:100%;margin:0;background:#1f2618;color:#e5ecc8;padding:.25rem .5rem;border-radius:4px;overflow:hidden}
 .pk-msg:empty{display:none}
-.pk-keys{display:flex;justify-content:center;gap:1.1rem;margin:1rem 0 0}
-.pk-keys>span{display:grid;justify-items:center;gap:.3rem}
-.pk-keys>span.mid{transform:translateY(10px)}
+.pk-msg:not(:empty)+.pk-hint{display:none}
+.pk-hint{margin:0;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;text-shadow:0 1px 0 #111,0 0 3px #111}
+.pk-keys{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:.8rem;margin:.8rem 0 0}
+.pk-keys>span{display:grid;justify-items:center;gap:.25rem}
+.pk-key svg{width:20px;height:20px;color:#5a3d0a}
+.pk-bm{margin:0;font-size:.9rem}
 .pk-keys small{font:400 13px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.12em;background:#fff;color:#111;padding:3px 6px 1px;border-radius:5px;box-shadow:0 0 0 2px #111;margin-top:6px}
-.pk-key{width:50px;height:50px;min-height:0;border-radius:50%;padding:0;border:3px solid #111;cursor:pointer;
+.pk-key{display:grid;place-items:center;width:48px;height:48px;min-height:0;border-radius:50%;padding:0;border:3px solid #111;cursor:pointer;
   background:radial-gradient(circle at 34% 28%,#fffdf0 0 14%,#fff2b8 34%,#ffe38a 62%,#eec65a);
   box-shadow:inset 0 3px 0 rgba(255,255,255,.85),inset -4px -6px 0 rgba(176,124,20,.32),0 5px 0 #c9a13e,0 8px 0 #111;transition:transform .06s,box-shadow .06s}
 .pk-key:active{transform:translateY(5px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 1px 0 #c9a13e,0 3px 0 #111}
@@ -855,6 +864,7 @@ function openSheet(html, mount){
 function closeSheet(){
   const sh = $("#sheet"); if (sh.hidden) return;
   sh.hidden = true; sh.innerHTML = ""; document.body.classList.remove("paged");
+  if (/^#pocket(-\w+)?$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   const from = sheetFrom; sheetFrom = null;
   if (from){ scrollTo(0, from.y); if (from.el && from.el.isConnected && from.el !== document.body) from.el.focus({preventScroll:true}); }
 }
@@ -3693,10 +3703,29 @@ const pkIcon = {
   now:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
   mis:'<path d="M5 4h11l-1.5 4L16 12H5"/><path d="M5 4v17"/>',
   gear:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',
+  prev:'<path d="M15 5l-7 7 7 7"/>', nxt:'<path d="M9 5l7 7-7 7"/>', ent:'<path d="M19 5v6a3 3 0 0 1-3 3H6"/><path d="M10 10l-4 4 4 4"/>', esc:'<path d="M6 6l12 12M18 6 6 18"/>',
   ok:'<path d="M5 12l5 5 9-10"/>', lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
 };
 const pkSvg = k => `<svg class="pk-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${pkIcon[k]}</svg>`;
 const pkText = h => String(h).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const pkName = k => (PK_TABS.find(x => x[0] === k) || PK_TABS[0])[1];
+const pkStep = d => { const i = PK_TABS.findIndex(x => x[0] === pkTab); return PK_TABS[(i + d + PK_TABS.length) % PK_TABS.length][0]; };
+// What Enter does on each screen, and the words it says it with.
+function pkEnter(box){
+  const q = sel => box.querySelector(".pk-scr " + sel);
+  if (pkTab === "home") return {t:"Hear a tip", tip:true};
+  if (pkTab === "mis"){ const c = q('[data-pk="claim"]'); if (c) return {t:"Claim this mission", el:c}; const g = q('[data-pk="go"]'); return g ? {t:g.textContent.trim(), el:g} : {t:"Hear a tip", tip:true}; }
+  if (pkTab === "now"){ const g = q('[data-pk="go"]'); return g ? {t:g.textContent.trim(), el:g} : {t:"Hear a tip", tip:true}; }
+  const k = PK_SHELLS.map(x => x[0]), n = k[(k.indexOf(pocket().shell) + 1) % k.length];
+  return {t:"Try the next shell", el:q(`[data-pk="shell"][data-s="${n}"]`)};
+}
+// A bookmark to #pocket or #pocket-<screen> opens Pocket Starla on that screen.
+function pocketAsked(){
+  const m = location.hash.match(/^#pocket(?:-(\w+))?$/);
+  if (!m) return null;
+  return PK_TABS.some(x => x[0] === m[1]) ? m[1] : "home";
+}
+const pkUrl = () => history.replaceState(null, "", location.pathname + location.search + "#pocket" + (pkTab === "home" ? "" : "-" + pkTab));
 function pkMeter(label, val, max, shown){
   return `<div class="pk-meter"><span id="pkm-${label.replace(/\W/g, "")}">${label}</span><span class="pk-bar" role="meter" aria-labelledby="pkm-${label.replace(/\W/g, "")}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${val}" aria-valuetext="${esc(shown)}"><i style="width:${max ? Math.min(100, val/max*100) : 100}%"></i></span><span class="num">${esc(shown)}</span></div>`;
 }
@@ -3739,13 +3768,13 @@ function pocketHTML(){
       <p class="pk-brand" aria-hidden="true">POCKET ${esc(ON()).toUpperCase()} · LV ${lv}</p>
       <div class="pk-bezel"><div class="pk-lcd">
         <div class="pk-menu" role="toolbar" aria-label="Pocket menu">${PK_TABS.map(([k, n]) => `<button class="pk-mi${k === pkTab ? " sel" : ""}" data-pk="tab" data-t="${k}" aria-label="${n}${k === "mis" && ready ? `, ${ready} ready` : ""}"${k === pkTab ? ' aria-current="page"' : ""} tabindex="${k === pkTab ? 0 : -1}">${pkSvg(k)}${k === "mis" && ready ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}</button>`).join("")}</div>
-        <section class="pk-scr" aria-label="${PK_TABS.find(x => x[0] === pkTab)[1]}">${pkScreen(r)}</section>
+        <section class="pk-scr" tabindex="0" aria-label="${pkName(pkTab)}, screen ${PK_TABS.findIndex(x => x[0] === pkTab) + 1} of ${PK_TABS.length}">${pkScreen(r)}</section>
       </div></div>
-      <p class="pk-msg" role="status">${esc(pkSay)}</p>
-      <div class="pk-keys">
-        <span><button class="pk-key" data-pk="sel" aria-label="Select: next screen"></button><small aria-hidden="true">Select</small></span>
-        <span class="mid"><button class="pk-key" data-pk="ok" aria-label="OK: do the main thing on this screen"></button><small aria-hidden="true">OK</small></span>
-        <span><button class="pk-key" data-pk="back" aria-label="Back: home screen, or close"></button><small aria-hidden="true">Back</small></span>
+      <div class="pk-line"><p class="pk-msg" role="status">${esc(pkSay)}</p><p class="pk-hint" aria-hidden="true"></p></div>
+      <div class="pk-keys" role="group" aria-label="Keychain buttons">
+        ${[["prev", `Left: ${pkName(pkStep(-1))}`, "Left"], ["nxt", `Right: ${pkName(pkStep(1))}`, "Right"], ["ent", "Enter", "Enter"],
+          ["esc", pkTab === "home" ? `Escape: close Pocket ${ON()}` : `Escape: back to ${ON()}'s home screen`, "Esc"]]
+          .map(([k, label, small]) => `<span><button class="pk-key" data-pk="key" data-k="${k}" aria-label="${esc(label)}">${pkSvg(k)}</button><small aria-hidden="true">${small}</small></span>`).join("")}
       </div>
     </div></div>`;
 }
@@ -3770,25 +3799,31 @@ function pkGo(to){
   if (to === "star"){ const f = guidePlan(compute()).focus; if (f) return openGalaxy(f.id); view = "classes"; render(); return scrollTo({top:0}); }
   guideGo(to);
 }
-function pocketOpen(){
-  pkTab = "home"; pkSay = "";
-  openSheet(`<p class="kick">Your keychain pet</p><h3>Pocket ${esc(ON())}</h3><div id="pk">${pocketHTML()}</div>`, card => {
+function pocketOpen(tab){
+  pkTab = PK_TABS.some(x => x[0] === tab) ? tab : "home"; pkSay = "";
+  openSheet(`<p class="kick">Your keychain pet</p><h3>Pocket ${esc(ON())}</h3><p class="pk-bm">Bookmark this page to open Pocket ${esc(ON())} right away.</p><div id="pk">${pocketHTML()}</div>`, card => {
     const box = card.querySelector("#pk");
+    const label = () => { const e = pkEnter(box), k = box.querySelector('[data-k="ent"]'), h = box.querySelector(".pk-hint");
+      if (k) k.setAttribute("aria-label", "Enter: " + e.t); if (h) h.textContent = "Enter: " + e.t; };
     const draw = keep => {
-      box.innerHTML = pocketHTML(); pkFab();
-      const f = keep && box.querySelector(keep); if (f) f.focus();
+      const top = keep === ".pk-scr" ? 0 : null;
+      box.innerHTML = pocketHTML(); pkFab(); label(); pkUrl();
+      const f = keep && box.querySelector(keep); if (f) f.focus({preventScroll:true});
+      if (top !== null) box.querySelector(".pk-scr").scrollTop = 0;
     };
-    const tabTo = k => { pkTab = k; pkSay = ""; draw(`.pk-mi[data-t="${k}"]`); };
+    const tabTo = (k, keep) => { pkTab = k; pkSay = ""; draw(keep || `.pk-mi[data-t="${k}"]`); };
+    label(); pkUrl();
     box.addEventListener("click", e => {
       const b = e.target.closest("[data-pk]"); if (!b) return;
-      const a = b.dataset.pk, i = PK_TABS.findIndex(x => x[0] === pkTab);
+      const a = b.dataset.pk;
       if (a === "tab") return tabTo(b.dataset.t);
-      if (a === "sel"){ pkTab = PK_TABS[(i + 1) % PK_TABS.length][0]; pkSay = ""; return draw('[data-pk="sel"]'); }
-      if (a === "back"){ if (pkTab === "home") return closeSheet(); pkTab = "home"; pkSay = ""; return draw('[data-pk="back"]'); }
-      if (a === "ok"){
-        const first = box.querySelector('.pk-scr [data-pk="claim"]') || box.querySelector('.pk-scr [data-pk="go"]');
-        if (first) return first.click();
-        const tips = orbTips(compute()); pkSay = pkText(tips[++orbTalkI % tips.length].html); return draw('[data-pk="ok"]');
+      if (a === "key"){
+        const k = b.dataset.k, keep = `[data-k="${k}"]`;
+        if (k === "prev" || k === "nxt") return tabTo(pkStep(k === "nxt" ? 1 : -1), keep);
+        if (k === "esc"){ if (pkTab === "home") return closeSheet(); return tabTo("home", keep); }
+        const en = pkEnter(box);
+        if (en.el){ const what = en.el.dataset.pk; en.el.click(); if (what !== "go"){ const f = box.querySelector(keep); if (f) f.focus({preventScroll:true}); } return; }
+        const tips = orbTips(compute()); pkSay = pkText(tips[++orbTalkI % tips.length].html); return draw(keep);
       }
       if (a === "claim"){ pkClaim(b.dataset.m); return draw(pkTab === "mis" ? '.pk-mi[data-t="mis"]' : null); }
       if (a === "go") return pkGo(b.dataset.to);
@@ -3796,21 +3831,27 @@ function pocketOpen(){
         pkSay = S.orbit.wear.includes(id) ? ORB_GEAR.find(g => g.id === id).say : "Back to my everyday look."; persist(); return draw(`[data-g="${id}"]`); }
       if (a === "shell"){ pocket().shell = b.dataset.s; pkSay = `New ${PK_SHELLS.find(s => s[0] === b.dataset.s)[1].toLowerCase()} shell!`; persist(); return draw(`[data-s="${b.dataset.s}"]`); }
     });
+    // Left and Right change the screen anywhere on the keychain; Home and End jump along the menu; Escape comes home first.
     box.addEventListener("keydown", e => {
-      const mi = e.target.closest && e.target.closest(".pk-mi"); if (!mi) return;
-      const items = [...box.querySelectorAll(".pk-mi")], i = items.indexOf(mi);
-      const j = e.key === "ArrowRight" || e.key === "ArrowDown" ? (i + 1) % items.length : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (i + items.length - 1) % items.length : e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : -1;
-      if (j < 0) return; e.preventDefault(); tabTo(items[j].dataset.t);
+      if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+      const mi = e.target.closest && e.target.closest(".pk-mi");
+      if (e.key === "Escape" && pkTab !== "home"){ e.preventDefault(); e.stopPropagation(); return tabTo("home", mi ? null : ".pk-scr"); }
+      const d = e.key === "ArrowRight" || (mi && e.key === "ArrowDown") ? 1 : e.key === "ArrowLeft" || (mi && e.key === "ArrowUp") ? -1 : 0;
+      const to = d ? pkStep(d) : mi && e.key === "Home" ? PK_TABS[0][0] : mi && e.key === "End" ? PK_TABS[PK_TABS.length - 1][0] : null;
+      if (!to) return;
+      e.preventDefault();
+      const key = e.target.closest(".pk-key");
+      tabTo(to, mi ? null : key ? `[data-k="${key.dataset.k}"]` : ".pk-scr");
     });
   });
 }
 // The round button in the corner of every page, with a red dot when a mission is ready to claim.
 function pkFab(){
   let b = $("#pocket-fab");
-  if (!b){ b = document.createElement("button"); b.id = "pocket-fab"; b.className = "pk-fab"; b.onclick = pocketOpen; document.body.appendChild(b); }
+  if (!b){ b = document.createElement("button"); b.id = "pocket-fab"; b.className = "pk-fab"; b.onclick = () => pocketOpen(); document.body.appendChild(b); }
   const n = S ? pkReady().length : 0, name = ON();
   b.setAttribute("aria-label", `Pocket ${name}${n ? `, ${n} mission${n === 1 ? "" : "s"} ready` : ""}`);
-  b.innerHTML = `<span class="pk-fab-egg s-${pocket().shell}" aria-hidden="true">${orbSVG({face: n ? "wow" : "happy", gear:S.orbit.wear})}</span>${n ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}`;
+  b.innerHTML = `<span class="pk-fab-egg s-${pocket().shell}" aria-hidden="true"><span class="pk-fab-lcd">${orbSVG({face: n ? "wow" : "happy", gear:S.orbit.wear})}</span><span class="pk-fab-keys"><i></i><i></i><i></i><i></i></span></span>${n ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}`;
 }
 
 // ---------------- Taps ----------------
@@ -3874,7 +3915,10 @@ let bannerT; function banner(big, small){ const b = $("#banner"); b.innerHTML = 
   else if (asked){ acctPatch({sky:asked, rev:-1}); acctConnect(); }   // not connected here yet: connect, then open that sky
   else acctCheck();
   if (cst && !back && !asked) cstOpenAsked(cst);
+  const pk = pocketAsked();                          // a bookmark: #pocket or #pocket-<screen>
+  if (pk && !cst && $("#sheet").hidden) pocketOpen(pk);
 })();
+addEventListener("hashchange", () => { const pk = pocketAsked(); if (pk && $("#sheet").hidden) pocketOpen(pk); });
 // Losing and finding the connection. The sky is saved on this device either way.
 addEventListener("offline", () => { render(); toast("📴 Offline. Everything still saves on this device."); });
 addEventListener("online", () => { render(); if (acctSet() && acctToken() && !acctClash){ acctCheck(); if (acctPending()) toast("☁️ Back online. Sending your changes to your Starmatic account."); } });

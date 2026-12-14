@@ -17,9 +17,25 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
   await fab.click();
   await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
   await expect(page.locator(".pk-mi")).toHaveCount(4);
-  await expect(page.locator(".pk-key")).toHaveCount(3);
+  await expect(page.locator(".pk-key")).toHaveCount(4);
+  expect(await page.locator(".pk-key").evaluateAll(a => a.map(k => k.getAttribute("aria-label").split(":")[0]))).toEqual(["Left", "Right", "Enter", "Escape"]);
   await expect(page.locator('.pk-scr [role="meter"]')).toHaveCount(2);
   await expect(page.locator(".pk-brand")).toContainText("LV 1");
+
+  // one screen size on every screen, and the keychain fits inside the window with its keys side by side
+  const sizes = [];
+  for (const t of ["home", "now", "mis", "gear"]){
+    await page.locator(`.pk-mi[data-t="${t}"]`).click();
+    sizes.push(await page.evaluate(() => {
+      const r = e => e.getBoundingClientRect(), d = r(document.querySelector(".pk-device")), sc = document.querySelector(".pk-scr");
+      const inside = [...document.querySelectorAll(".pk-key, .pk-keys small, .pk-menu, .pk-line, .pk-brand")].every(e => { const b = r(e); return b.left >= d.left - 1 && b.right <= d.right + 1 && b.top >= d.top - 1 && b.bottom <= d.bottom + 1; });
+      const keys = [...document.querySelectorAll(".pk-key")].map(r), apart = keys.every((a, i) => keys.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1));
+      return { scr: Math.round(r(sc).height), dev: Math.round(d.height), inside, apart, wide: sc.scrollWidth <= sc.clientWidth + 1, fits: d.bottom <= innerHeight, page: document.documentElement.scrollWidth <= innerWidth };
+    }));
+  }
+  expect(new Set(sizes.map(x => x.scr + "/" + x.dev)).size, JSON.stringify(sizes)).toBe(1);
+  expect(sizes.every(x => x.inside && x.apart && x.wide && x.fits && x.page), JSON.stringify(sizes)).toBe(true);
+  await page.locator('.pk-mi[data-t="home"]').click();
 
   // the menu is a toolbar: arrow keys move through it
   await page.locator(".pk-mi.sel").focus();
@@ -28,8 +44,9 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
   await expect(page.locator(".pk-mi.sel")).toBeFocused();
   await expect(page.locator(".pk-scr .pk-card").first()).toContainText("Light a face");
 
-  // Select goes to Missions; nothing is ready before any work
-  await page.locator('[data-pk="sel"]').click();
+  // Right goes on to Missions, and the address follows so the screen can be bookmarked; nothing is ready before any work
+  await page.locator('[data-k="nxt"]').click();
+  await expect(page).toHaveURL(/#pocket-mis$/);
   await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "mis");
   await expect(page.locator('.pk-scr [data-pk="claim"]')).toHaveCount(0);
 
@@ -41,9 +58,11 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
   await expect(page.locator('.pk-mi[data-t="mis"]')).toHaveAttribute("aria-label", "Missions, 2 ready");
   await expect(page.locator('.pk-scr [data-pk="claim"]')).toHaveCount(2);
 
-  // OK claims the first one that's ready
+  // Enter claims the first one that's ready
+  await expect(page.locator('[data-k="ent"]')).toHaveAttribute("aria-label", "Enter: Claim this mission");
+  await expect(page.locator(".pk-hint")).toHaveText("Enter: Claim this mission");
   const before = await xp(page);
-  await page.locator('[data-pk="ok"]').click();
+  await page.locator('[data-k="ent"]').click();
   expect(await xp(page)).toBe(before + 15);
   await expect(page.locator(".pk-msg")).toContainText("Mission claimed!");
 
@@ -63,11 +82,12 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("goal-galaxy-v1")).orbit.pocket);
   expect([saved.shell, saved.cl.length]).toEqual(["night", 4]);
 
-  // Back goes home, then closes; it all comes back after a reload
-  await page.locator('[data-pk="back"]').click();
+  // Escape goes home, then closes and leaves the address as it was; it all comes back after a reload
+  await page.locator('[data-k="esc"]').click();
   await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "home");
-  await page.locator('[data-pk="back"]').click();
+  await page.locator('[data-k="esc"]').click();
   await expect(page.locator("#sheet")).toBeHidden();
+  expect(new URL(page.url()).hash).toBe("");
   await page.reload();
   expect(await page.evaluate(() => [S.orbit.pocket.shell, S.orbit.pocket.cl.length])).toEqual(["night", 4]);
   expect(errs).toEqual([]);
@@ -83,5 +103,36 @@ test("A step in the pocket takes you there, and the Starla tab opens the pocket 
   await page.locator('.pk-scr [data-pk="go"][data-to="feed"]').click();
   await expect(page.locator("#sheet")).toBeHidden();
   await expect(page.locator('[data-orbtab="feed"]')).toHaveAttribute("aria-selected", "true");
+  expect(errs).toEqual([]);
+});
+
+test("A bookmark opens Pocket Starla on its screen, and the keyboard keys work like the keychain's", async ({ page }) => {
+  const errs = errorsOf(page);
+  await plant(page, SKY);
+  // the corner button shows her on a little screen
+  await expect(page.locator("#pocket-fab .pk-fab-lcd svg")).toHaveCount(1);
+  await page.goto("./#pocket-gear");
+  await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
+  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "gear");
+  await expect(page.locator(".pk-bm")).toContainText("Bookmark this page");
+  // Enter on Gear tries the next shell; Right wraps round to Home
+  await page.locator('[data-k="ent"]').click();
+  await expect(page.locator(".pk-msg")).toContainText("shell!");
+  await page.locator(".pk-scr").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "home");
+  await expect(page).toHaveURL(/#pocket$/);
+  // Enter on Home gives a tip, Left goes back to Gear, Escape comes home and then closes
+  await page.locator('[data-k="ent"]').click();
+  await expect(page.locator(".pk-msg")).not.toBeEmpty();
+  await page.locator(".pk-scr").focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "gear");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "home");
+  await expect(page.locator("#sheet")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#sheet")).toBeHidden();
+  expect(new URL(page.url()).hash).toBe("");
   expect(errs).toEqual([]);
 });
