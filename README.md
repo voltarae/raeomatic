@@ -9,6 +9,7 @@ Starmatic was called Goal Galaxy. Goal Galaxy (and Syllabus Quest) files open in
 ## How it plays
 
 - **Goal**: what you're working toward. It shines at the top of your sky.
+- **Moving around**: a big sky scrolls inside its box. Swipe it, drag it with a mouse, or tap it and use the arrow keys. **＋** and **－** zoom (or pinch a trackpad, or press + and −), and **Whole sky** fits all of it in view. Your zoom is kept on that device.
 - **Galaxies**: the skills your goal needs (Camera, Lighting, Color…), each with a target level from 1 to 100. A galaxy can open only after another reaches a level, so learning in one area unlocks the next.
 - **Stars**: the learning outcomes in a galaxy. They glow as XP reaches them; tap *I've got this* when you've mastered one.
 - **Classes** (the old *Syllabus Quest*): paste a syllabus and every assignment, quiz and exam becomes a quest, and its learning outcomes become stars. A class at 100% earns 1,000 XP, shared by the galaxies it feeds.

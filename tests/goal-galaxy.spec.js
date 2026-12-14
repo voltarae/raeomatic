@@ -981,3 +981,44 @@ test("constellations: Add to my sky fills in a missing group and never changes o
   await plant(page, six);
   expect(await page.locator(".sky svg").getAttribute("viewBox")).toBe("0 0 1600 440");
 });
+
+test("a big sky can be moved around by dragging, swiping or the arrow keys, and zoomed in, out and to the whole sky; the zoom is kept", async ({ page }) => {
+  const errs = errorsOf(page);
+  await page.setViewportSize({ width: 800, height: 700 });
+  const wide = { goalGalaxy: 1, v: 1, goal: { title: "DIT" }, courses: [], study: [],
+    galaxies: Array.from({ length: 6 }, (_, i) => ({ id: "r" + i, name: "Root " + i, target: 20, outcomes: [{ id: "o" + i, text: "Star " + i }] })) };
+  await plant(page, wide);
+  const box = page.locator(".sky");
+  await expect(box).toHaveAttribute("tabindex", "0");
+  await expect(box).toHaveAttribute("aria-label", /arrow keys/);
+  const size = () => box.evaluate(b => ({ sw: b.scrollWidth, cw: b.clientWidth, left: b.scrollLeft, svg: b.querySelector("svg").getBoundingClientRect().width, z: +b.dataset.zoom }));
+  const first = await size();
+  expect(first.sw).toBeGreaterThan(first.cw);                                  // wider than the box: there is somewhere to go
+  // a mouse drag moves the sky and doesn't open the galaxy it started on
+  await box.scrollIntoViewIfNeeded();
+  const r = await box.boundingBox();
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down();
+  await page.mouse.move(r.x + r.width / 2 - 200, r.y + r.height / 2, { steps: 8 }); await page.mouse.up();
+  expect((await size()).left).toBeGreaterThan(first.left);
+  await expect(page.locator("#sheet")).toBeHidden();
+  // the arrow keys move it too
+  await box.focus(); const before = (await size()).left;
+  await page.keyboard.press("ArrowLeft");
+  await expect.poll(async () => (await size()).left).toBeLessThan(before);
+  // zoom in, then the whole sky fits in the box
+  await page.locator('[data-zoom="in"]').click();
+  expect((await size()).z).toBeGreaterThan(first.z);
+  expect((await size()).svg).toBeGreaterThan(first.svg);
+  await expect(page.locator('[data-zoom="in"]')).toHaveCSS("min-height", "44px");
+  await page.locator('[data-zoom="fit"]').click();
+  const fit = await size();
+  expect(fit.svg).toBeLessThanOrEqual(fit.cw + 1);
+  await page.locator('[data-zoom="out"]').click();
+  expect((await size()).z).toBeCloseTo(fit.z, 2);                            // no smaller than the whole sky
+  // the zoom stays after a redraw and a reload, and a tap still opens a galaxy
+  await page.reload();
+  expect((await size()).z).toBeCloseTo(fit.z, 2);
+  await page.locator(".sky [data-g]").first().click();
+  await expect(page.locator(".sheet-card")).toBeVisible();
+  expect(errs).toEqual([]);
+});

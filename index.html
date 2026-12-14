@@ -247,8 +247,11 @@ details summary{cursor:pointer;font-weight:700}
 .meter.ink{border-color:var(--ink)}
 .lvl{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
 .lvl .n{font-family:var(--head);font-size:clamp(3.4rem,12vw,5rem);line-height:.85}
-.sky{background:var(--night);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--teal);overflow-x:auto;position:relative}
-.sky svg{display:block;width:100%;min-width:640px;height:auto}
+.sky{background:var(--night);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--teal);overflow:auto;max-height:78vh;position:relative;cursor:grab;user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
+.sky.dragging{cursor:grabbing}
+.sky:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.sky svg{display:block;width:100%;height:auto}
+.sky-zoom .tab{min-width:44px;min-height:44px}
 .sky [data-g]{cursor:pointer}
 .sky [data-g]:focus-visible{outline:none}
 .sky [data-g]:focus-visible .ring{stroke:#fff;stroke-width:3}
@@ -1082,7 +1085,7 @@ function render(daily){
   const r = compute();
   $("#game").innerHTML = view === "classes" ? classesView(r) : view === "study" ? studyView(r) : view === "orbit" ? orbitView(r) : skyView(r);
   if (view === "orbit") orbitMount(daily);
-  const sky = $(".sky"); if (sky) sky.scrollLeft = (sky.scrollWidth - sky.clientWidth) / 2;     // phones: start centered on the goal
+  skyMount();
 }
 
 // ---------------- The sky ----------------
@@ -1099,7 +1102,8 @@ function skyView(r){
     <section class="box">
       <div class="box-head"><h3><span class="e">🌌</span>Your sky</h3><span class="sub">Tap a galaxy. A dashed line with 🔓 means: reach that level here to open the galaxy above.</span></div>
       ${groupChips()}
-      <div class="sky">${skySVG(r)}</div>
+      <div class="bar-row sky-zoom"><button class="tab" data-zoom="out" aria-label="Zoom out">－</button><button class="tab" data-zoom="in" aria-label="Zoom in">＋</button><button class="tab" data-zoom="fit">Whole sky</button><span class="sub">Drag or scroll to move around.</span></div>
+      <div class="sky" tabindex="0" aria-label="Your sky. Use the arrow keys to move around, and + or − to zoom.">${skySVG(r)}</div>
       ${r.loose ? `<p class="warn">${r.loose} XP from your classes isn't lighting anything yet. Open <a href="#" data-view="classes">Classes</a> and connect each class to its galaxies.</p>` : ""}
     </section>
     <section class="box">
@@ -1186,6 +1190,45 @@ function skySVG(r){
     <text x="${goalAt[0]}" y="${goalAt[1]+64}" text-anchor="middle" fill="#9eddd8" font-size="14">${r.goalPct.toFixed(0)}% LIT</text>
     ${gal}
   </svg>`;
+}
+// ---- Moving around a big sky: scroll, swipe or drag to move; the buttons, + and − keys or a trackpad pinch to zoom ----
+// Zoom 1 draws a galaxy the size it is in a 1000-wide sky; the choice is kept on the device (goal-galaxy-sky-zoom).
+const ZOOM_KEY = "goal-galaxy-sky-zoom", ZOOM_MAX = 3;
+let skyAt = null;                                       // where the sky was looked at (its middle, as fractions), kept across redraws
+const skyBox = svg => [+svg.viewBox.baseVal.width || 1000, +svg.viewBox.baseVal.height || 1000];
+function zoomMin(sky, svg){ const [W, H] = skyBox(svg), cw = sky.clientWidth || 1, ch = Math.max(200, innerHeight * .78);
+  return Math.min(1000 / W, 1000 / W * (ch * W) / (cw * H)); }          // the whole sky fits in the box
+function zoomNow(sky, svg){ let z = 0; try { z = +localStorage.getItem(ZOOM_KEY); } catch(e){}
+  if (!z) z = Math.max(1, 640 / (sky.clientWidth || 640));               // a phone starts at the size the sky always had
+  return Math.min(ZOOM_MAX, Math.max(zoomMin(sky, svg), z)); }
+function skyMiddle(sky){ return {x:(sky.scrollLeft + sky.clientWidth/2) / sky.scrollWidth, y:(sky.scrollTop + sky.clientHeight/2) / sky.scrollHeight}; }
+function skyLook(sky, at){ sky.scrollLeft = at.x*sky.scrollWidth - sky.clientWidth/2; sky.scrollTop = at.y*sky.scrollHeight - sky.clientHeight/2; }
+function skyZoom(sky, z){
+  const svg = sky.querySelector("svg"); if (!svg) return;
+  z = Math.min(ZOOM_MAX, Math.max(zoomMin(sky, svg), z));
+  const at = skyMiddle(sky);
+  svg.style.width = `${(100 * z * skyBox(svg)[0] / 1000).toFixed(2)}%`; sky.dataset.zoom = z.toFixed(3);
+  try { localStorage.setItem(ZOOM_KEY, String(z)); } catch(e){}
+  skyLook(sky, at); skyAt = skyMiddle(sky);
+}
+function skyZoomBy(how){ const sky = $(".sky"), svg = sky && sky.querySelector("svg"); if (!svg) return;
+  skyZoom(sky, how === "fit" ? 0 : zoomNow(sky, svg) * (how === "in" ? 1.5 : 1/1.5)); }
+function skyMount(){
+  const sky = $(".sky"), svg = sky && sky.querySelector("svg"); if (!svg) return;
+  const z = zoomNow(sky, svg);
+  svg.style.width = `${(100 * z * skyBox(svg)[0] / 1000).toFixed(2)}%`; sky.dataset.zoom = z.toFixed(3);
+  if (skyAt) skyLook(sky, skyAt); else { sky.scrollLeft = (sky.scrollWidth - sky.clientWidth) / 2; sky.scrollTop = 0; }   // first look: centered on the goal
+  sky.onscroll = () => { skyAt = skyMiddle(sky); };
+  // a mouse drags the sky around (fingers already swipe it); a drag isn't a tap on a galaxy
+  let drag = null, moved = false;
+  sky.onpointerdown = e => { if (e.pointerType !== "mouse" || e.button) return; drag = {x:e.clientX, y:e.clientY, l:sky.scrollLeft, t:sky.scrollTop}; moved = false; };
+  sky.onpointermove = e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!moved && Math.abs(dx) + Math.abs(dy) > 5){ moved = true; sky.classList.add("dragging"); }
+    if (moved){ sky.scrollLeft = drag.l - dx; sky.scrollTop = drag.t - dy; } };
+  sky.onpointerup = sky.onpointerleave = () => { drag = null; sky.classList.remove("dragging"); };
+  sky.addEventListener("click", e => { if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  sky.onkeydown = e => { const k = {"+":"in", "=":"in", "-":"out", "_":"out", "0":"fit"}[e.key]; if (k){ e.preventDefault(); skyZoomBy(k); } };
+  sky.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); skyZoom(sky, zoomNow(sky, svg) * (e.deltaY < 0 ? 1.12 : 1/1.12)); }, {passive:false});
 }
 function bgStars(W, H){
   let seed = 7, out = ""; const rnd = () => (seed = (seed*9301 + 49297) % 233280) / 233280;
@@ -3528,7 +3571,8 @@ document.addEventListener("click", e => {
   if (b.dataset.close) return closeSheet();
   if (b.dataset.course){ activeCourse = b.dataset.course; render(); return; }
   if (b.dataset.filter){ filter = b.dataset.filter; render(); return; }
-  if ("vgroup" in b.dataset){ try { localStorage.setItem(VIEW_KEY, b.dataset.vgroup); } catch(e){} render(); return; }
+  if ("vgroup" in b.dataset){ try { localStorage.setItem(VIEW_KEY, b.dataset.vgroup); } catch(e){} skyAt = null; render(); return; }
+  if (b.dataset.zoom){ skyZoomBy(b.dataset.zoom); return; }
   if (b.dataset.goal){ target = +b.dataset.goal; render(); return; }
   if (b.dataset.q){ const q = cur().quests.find(x => x.id === b.dataset.q); if (q) questSheet(q, false); return; }
   if (b.dataset.study){ const s = S.study.find(x => x.id === b.dataset.study); if (s) studySheet(s, false); return; }
