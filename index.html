@@ -467,6 +467,75 @@ button.sq{min-width:44px;padding-inline:.4rem}
 .cst-pick{border:2px solid var(--rule);padding:.6rem .8rem;margin:0;display:flex;flex-direction:column;gap:.3rem}
 .cst-pick legend{font-weight:700;padding:0 .3rem}
 .cst-stars,.cst-steps{margin:.4rem 0 0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.25rem}
+/* Pocket Starla: the keychain device */
+.pk-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:64px;height:72px;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer}
+.pk-fab-egg{display:grid;place-items:center;width:100%;height:100%;border-radius:46% 46% 44% 44% / 34% 34% 28% 28%;box-shadow:0 0 0 3px var(--ink),4px 5px 0 3px rgba(0,0,0,.25),inset 4px 5px 0 rgba(255,255,255,.35)}
+.pk-fab-egg svg{width:42px;height:auto}
+.pk-fab:focus-visible{outline:4px solid var(--teal);outline-offset:4px}
+.pk-fab .pk-dot{top:2px;right:4px}
+body.paged .pk-fab{display:none}
+.wrap{padding-bottom:5.5rem}
+.pk-wrap{position:relative;width:min(100%,380px);margin:.4rem auto 1rem;padding-top:22px}
+.pk-nub{position:absolute;top:0;left:50%;width:42px;height:40px;margin-left:-21px;border-radius:21px 21px 9px 9px;background:linear-gradient(160deg,#fff3a8,#f6c35a);box-shadow:0 0 0 3px #111,inset 3px 3px 0 rgba(255,255,255,.6)}
+.pk-nub::after{content:"";position:absolute;left:12px;top:8px;width:18px;height:12px;border-radius:6px;background:#fff;box-shadow:inset 2px 2px 0 rgba(0,0,0,.4),0 0 0 3px #111}
+.pk-device{position:relative;margin-top:12px;padding:3rem 1.3rem 2.2rem;border-radius:46% 46% 44% 44% / 30% 30% 26% 26%;color:#111;
+  box-shadow:0 0 0 4px #111,8px 10px 0 4px rgba(0,0,0,.22),inset 9px 11px 0 rgba(255,255,255,.32),inset -10px -14px 0 rgba(0,0,0,.28)}
+.pk-device::before{content:"";position:absolute;inset:11px;border-radius:inherit;border:3px solid rgba(255,255,255,.3);pointer-events:none}
+.s-clear{background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.65),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.45),rgba(167,123,216,.55) 45%,rgba(70,40,110,.75)),linear-gradient(160deg,#c9b2ea,#5d3f8c)}
+.s-night{background:radial-gradient(circle at 20% 30%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 72% 18%,#fff3a8 0 2px,transparent 2.5px),radial-gradient(circle at 84% 64%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 30% 80%,#9eddd8 0 1.5px,transparent 2px),radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.35),transparent 70%),linear-gradient(150deg,#1c4a6e,#0b2725 50%,#050d0c)}
+.s-teal{background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.6),transparent 70%),linear-gradient(150deg,#d6f1ee,#139a93 42%,#0b5d59)}
+.s-pink{background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.7),transparent 70%),linear-gradient(150deg,#ffe0ef,#ff7fc0 42%,#c2457f)}
+.pk-brand{position:relative;width:max-content;max-width:100%;margin:0 auto .7rem;padding:4px 10px 2px;background:#111;color:#f6c35a;font:400 16px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.14em;border-radius:8px}
+.pk-bezel{position:relative;background:linear-gradient(160deg,#fffdf3,#e6e0cc);border-radius:30px;padding:9px;box-shadow:0 0 0 2px #111,inset 3px 3px 0 #fff,inset -4px -5px 0 #bdb59a}
+.pk-lcd{position:relative;background:#c4cfa1;color:#1f2618;border-radius:22px;padding:8px 10px 10px;box-shadow:inset 3px 3px 0 rgba(0,0,0,.3),0 0 0 3px #111}
+.pk-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;border-bottom:2px solid #1f2618;padding-bottom:6px;margin-bottom:6px}
+.pk-mi{position:relative;display:grid;place-items:center;height:44px;min-height:0;padding:0;border:2px solid transparent;border-radius:6px;background:transparent;color:#1f2618;box-shadow:none;cursor:pointer}
+.pk-mi:hover{border-color:#1f2618}
+.pk-mi.sel{background:#1f2618;color:#c4cfa1}
+.pk-mi:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 5px #111}
+.pk-i{width:22px;height:22px;flex:none}
+.pk-dot{position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:#e0453a;box-shadow:0 0 0 2px #fff}
+.pk-scr{min-height:15rem;font:400 14.5px/1.4 'Courier Prime','Courier New',monospace}
+.pk-scr h4{margin:.3rem 0 .35rem;font:400 22px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.05em;border-bottom:2px solid #1f2618}
+.pk-scr p{margin:.25rem 0}
+.pk-pet{text-align:center}
+.pk-bot svg{display:block;margin:0 auto;width:112px;height:auto}
+.pk-name{font:400 22px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.06em}
+.pk-name b{font-weight:400;background:#1f2618;color:#c4cfa1;padding:1px 5px;border-radius:4px}
+.pk-say{background:#fff;border:2px solid #1f2618;border-radius:8px;padding:.35rem .5rem;font-weight:700;text-align:center}
+.pk-meter{display:grid;grid-template-columns:3rem 1fr auto;gap:.4rem;align-items:center;margin:.3rem 0;font-weight:700;font-size:13px}
+.pk-bar{height:12px;border:2px solid #1f2618;background:#e5ecc8}
+.pk-bar i{display:block;height:100%;background:#1f2618}
+.pk-small{font-size:13px}
+.pk-list{list-style:none;margin:.3rem 0;padding:0}
+.pk-card{background:rgba(255,255,255,.55);border:2px solid #1f2618;border-radius:6px;padding:.4rem .5rem;margin:.35rem 0}
+.pk-card.first{border-left:6px solid #139a93}
+.pk-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px dashed #1f2618;padding:.3rem 0}
+.pk-row span{display:inline-flex;align-items:center;gap:.3rem}
+.pk-row.got>span:first-child{font-weight:700}
+.pk-btn{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin:.25rem .25rem .1rem 0;padding:.4rem .65rem;background:#fff;color:#1f2618;border:2px solid #1f2618;border-radius:6px;box-shadow:none;font:700 14px/1.1 'Courier Prime',monospace;cursor:pointer}
+.pk-btn.pri{background:#1f2618;color:#fff}
+.pk-btn:hover,.pk-btn:focus-visible{background:#f6c35a;color:#111}
+.pk-btn[aria-pressed="true"]{background:#139a93;color:#fff}
+.pk-gear{list-style:none;margin:.2rem 0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem .2rem}
+.pk-lock{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:0 .4rem;opacity:.8;font-size:13px}
+.pk-seg{display:flex;flex-wrap:wrap;border:2px solid #1f2618;border-radius:6px;overflow:hidden}
+.pk-seg button{flex:1;min-height:44px;background:#fff;color:#1f2618;border:0;border-radius:0;box-shadow:none;font:400 17px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em;cursor:pointer}
+.pk-seg button+button{border-left:2px solid #1f2618}
+.pk-seg button[aria-pressed="true"]{background:#1f2618;color:#fff}
+.pk-msg{margin:.5rem 0 0;background:#1f2618;color:#e5ecc8;font:700 13.5px/1.35 'Courier Prime',monospace;padding:.35rem .5rem;border-radius:4px}
+.pk-msg:empty{display:none}
+.pk-keys{display:flex;justify-content:center;gap:1.1rem;margin:1rem 0 0}
+.pk-keys>span{display:grid;justify-items:center;gap:.3rem}
+.pk-keys>span.mid{transform:translateY(10px)}
+.pk-keys small{font:400 13px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.12em;background:#fff;color:#111;padding:3px 6px 1px;border-radius:5px;box-shadow:0 0 0 2px #111;margin-top:6px}
+.pk-key{width:50px;height:50px;min-height:0;border-radius:50%;padding:0;border:3px solid #111;cursor:pointer;
+  background:radial-gradient(circle at 34% 28%,#fffdf0 0 14%,#fff2b8 34%,#ffe38a 62%,#eec65a);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.85),inset -4px -6px 0 rgba(176,124,20,.32),0 5px 0 #c9a13e,0 8px 0 #111;transition:transform .06s,box-shadow .06s}
+.pk-key:active{transform:translateY(5px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 1px 0 #c9a13e,0 3px 0 #111}
+.pk-key:focus-visible{outline:4px solid #fff;outline-offset:4px;box-shadow:0 0 0 8px #111}
+@media (prefers-reduced-motion:reduce){.pk-key{transition:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -1086,6 +1155,7 @@ function render(daily){
   $("#game").innerHTML = view === "classes" ? classesView(r) : view === "study" ? studyView(r) : view === "orbit" ? orbitView(r) : skyView(r);
   if (view === "orbit") orbitMount(daily);
   skyMount();
+  pkFab();
 }
 
 // ---------------- The sky ----------------
@@ -2992,7 +3062,8 @@ function orbitFrom(o){
   return {...(orbName(o.name) ? {name:orbName(o.name)} : {}), ...(typeof o.focus === "string" && o.focus ? {focus:o.focus.slice(0, 64)} : {}), xp:Math.max(0, Math.round(+o.xp||0)), fuel:Math.min(100, Math.max(0, Math.round(+o.fuel||0))), at: d.test(o.at||"") ? o.at : b.at,
     wear:(Array.isArray(o.wear) ? o.wear : []).filter(id => ORB_GEAR.some(g => g.id === id)),
     streak:Math.max(0, +o.streak||0), best:Math.max(0, +o.best||0),
-    daily:{last: d.test(o.daily?.last||"") ? o.daily.last : null, days:Math.max(0, +o.daily?.days||0)}};
+    daily:{last: d.test(o.daily?.last||"") ? o.daily.last : null, days:Math.max(0, +o.daily?.days||0)},
+    ...(pocketFrom(o.pocket) ? {pocket:pocketFrom(o.pocket)} : {})};
 }
 const SNACK_TYPES = ["fact","term","list","steps","picture","formula","person","date","think"];
 const okImg = s => typeof s === "string" && s.length < 600000 && /^data:image\/(png|jpeg|webp|gif|svg\+xml)[;,]/.test(s);
@@ -3267,7 +3338,7 @@ function orbitView(r){
       <div class="orb-botbox"><div id="orb-bot" class="orb-bot" role="img" aria-label="${esc(ON())}, a pixel-art space robot with a screen face and a star on her antenna">${orbSVG({face:tip.face, pose:"wave", gear:S.orbit.wear})}</div>
         <div class="orb-bubble" id="orb-say"><div>${tip.html}</div>${tip.btn && !(tip.btn[0] === "feed" && orbTab === "feed") ? goBtn(tip.btn) : ""}</div></div>
       <div class="orb-side"><div id="orb-stats" style="display:flex;flex-direction:column;gap:.7rem">${orbStatsHTML()}</div>
-        <div class="orb-acts"><button class="gold" data-orb="daily">${done ? "Daily quiz ✓" : "Daily quiz"}</button><button data-orb="talk">What else?</button></div></div>
+        <div class="orb-acts"><button class="gold" data-orb="daily">${done ? "Daily quiz ✓" : "Daily quiz"}</button><button data-orb="talk">What else?</button><button data-orb="pocket">Pocket ${esc(ON())}</button></div></div>
       <div class="orb-crumbs" id="orb-crumbs"></div>
     </section>
     <div class="orb-tabs" role="tablist">${tabs.map(([k,n,spr]) => `<button class="tab" role="tab" data-orbtab="${k}" aria-selected="${k===orbTab}" aria-controls="orb-panel">${gridSVG(spr)}${n}</button>`).join("")}</div>
@@ -3580,7 +3651,167 @@ document.addEventListener("click", e => {
   else if (a === "daily") orbGo("quiz", true);
   else if (a === "feed") orbGo("feed");
   else if (a === "name") orbNameSheet();
+  else if (a === "pocket") pocketOpen();
 });
+
+// ---- Pocket Starla: your star bot on a keychain ----
+// A little device that opens from the round button in the corner, on every page. It shows how she's doing,
+// the one step she'd do next (from guidePlan), and four daily missions made of real learning: the daily quiz,
+// logging study, feeding her a snack, and lighting a star or turning in a quest. Claiming a mission charges her
+// up (bot XP and fuel through orbGain); all four in a day is a supernova day. What she keeps is in S.orbit.pocket
+// ({shell, d, cl, base, days, last}), so it rides along with the sky into backups and your Starmatic account.
+const PK_SHELLS = [["clear","Clear"],["night","Night"],["teal","Teal"],["pink","Pink"]];
+const PK_TABS = [["home","Home"],["now","Now"],["mis","Missions"],["gear","Gear"]];
+const PK_MIS = [
+  {id:"quiz", name:"Do the daily quiz", go:"daily", btn:"Start quiz", ok:t => S.orbit.daily.last === t},
+  {id:"study", name:"Log some study", go:"study", btn:"Log study", ok:t => S.study.some(e => e.kind !== "tutor" && e.date === t)},
+  {id:"snack", name:"Feed me a snack", go:"feed", btn:"Feed me", ok:t => S.snacks.some(s => s.made === t)},
+  {id:"star", name:"Light a star or turn in a quest", go:"star", btn:"Show me", ok:() => pkWins() > pocket().base},
+];
+const PK_XP = 15, PK_FUEL = 15, PK_ALL_XP = 40;
+// Stars lit plus quests turned in: when this goes up during the day, the fourth mission is done.
+const pkWins = () => S.galaxies.reduce((n, g) => n + g.outcomes.filter(o => o.mastered).length, 0) + S.courses.reduce((n, c) => n + c.quests.filter(q => q.done).length, 0);
+function pocketFrom(p){
+  if (!p || typeof p !== "object") return null;
+  const d = /^\d{4}-\d{2}-\d{2}$/;
+  return {shell: PK_SHELLS.some(s => s[0] === p.shell) ? p.shell : "clear", d: d.test(p.d||"") ? p.d : null,
+    cl: (Array.isArray(p.cl) ? p.cl : []).filter(id => PK_MIS.some(m => m.id === id)), base: Math.max(0, Math.round(+p.base||0)),
+    days: Math.max(0, Math.round(+p.days||0)), last: d.test(p.last||"") ? p.last : null};
+}
+// Today's page of the pocket: a new day starts with nothing claimed and remembers how many stars and quests there were.
+function pocket(){
+  const t = todayISO(), o = S.orbit;
+  if (!o.pocket) o.pocket = pocketFrom({});
+  const p = o.pocket;
+  if (p.d !== t){ p.d = t; p.cl = []; p.base = pkWins(); }
+  return p;
+}
+const pkReady = () => { const t = todayISO(), p = pocket(); return PK_MIS.filter(m => m.ok(t) && !p.cl.includes(m.id)); };
+let pkTab = "home", pkSay = "";
+const pkIcon = {
+  home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  now:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  mis:'<path d="M5 4h11l-1.5 4L16 12H5"/><path d="M5 4v17"/>',
+  gear:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',
+  ok:'<path d="M5 12l5 5 9-10"/>', lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+};
+const pkSvg = k => `<svg class="pk-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${pkIcon[k]}</svg>`;
+const pkText = h => String(h).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+function pkMeter(label, val, max, shown){
+  return `<div class="pk-meter"><span id="pkm-${label.replace(/\W/g, "")}">${label}</span><span class="pk-bar" role="meter" aria-labelledby="pkm-${label.replace(/\W/g, "")}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${val}" aria-valuetext="${esc(shown)}"><i style="width:${max ? Math.min(100, val/max*100) : 100}%"></i></span><span class="num">${esc(shown)}</span></div>`;
+}
+function pkScreen(r){
+  const o = S.orbit, p = pocket(), t = todayISO(), name = esc(ON());
+  if (pkTab === "now"){
+    const P = guidePlan(r), steps = P.top.slice(0, 3);
+    return `<h4>What's next</h4><ol class="pk-list">${steps.map((x, i) => `<li class="pk-card${i === 0 ? " first" : ""}"><p>${x.html}</p>${x.go ? `<button class="pk-btn${i === 0 ? " pri" : ""}" data-pk="go" data-to="${esc(x.go[0])}">${esc(x.go[1])}</button>` : ""}</li>`).join("")}</ol>
+      ${P.next[0] ? `<p class="pk-small"><b>Coming up:</b> ${pkText(P.next[0].html)}</p>` : ""}`;
+  }
+  if (pkTab === "mis"){
+    const ready = pkReady(), all = p.cl.length === PK_MIS.length;
+    return `<h4>Today's missions</h4><p class="pk-small">${all ? `Supernova day! All four done.` : `Claim each one for +${PK_XP} XP and fuel. All four is a supernova day.`}</p>
+      <ul class="pk-list">${PK_MIS.map(m => { const done = m.ok(t), got = p.cl.includes(m.id);
+        return `<li class="pk-row${got ? " got" : ""}"><span>${got ? pkSvg("ok") : ""}${esc(m.name)}</span>${got ? `<span class="pk-small">Claimed</span>`
+          : done ? `<button class="pk-btn pri" data-pk="claim" data-m="${m.id}">Claim +${PK_XP}</button>` : `<button class="pk-btn" data-pk="go" data-to="${m.go}">${esc(m.btn)}</button>`}</li>`; }).join("")}</ul>
+      <p class="pk-small">Supernova days in a row: <b>${p.last && daysBetween(p.last, t) <= 1 ? p.days : 0}</b></p>
+      ${ready.length ? `<p class="sr-only">${ready.length} ready to claim</p>` : ""}`;
+  }
+  if (pkTab === "gear"){
+    const lv = orbLevel(o.xp);
+    return `<h4>Wardrobe</h4><ul class="pk-gear">${ORB_GEAR.map(g => lv >= g.lv
+      ? `<li><button class="pk-btn" data-pk="wear" data-g="${g.id}" aria-pressed="${o.wear.includes(g.id)}">${esc(g.name)}</button></li>`
+      : `<li class="pk-lock">${pkSvg("lock")}${esc(g.name)}, level ${g.lv}</li>`).join("")}</ul>
+      <h4 id="pk-shell-h">Shell</h4><div class="pk-seg" role="group" aria-labelledby="pk-shell-h">${PK_SHELLS.map(([k, n]) => `<button data-pk="shell" data-s="${k}" aria-pressed="${p.shell === k}">${n}</button>`).join("")}</div>`;
+  }
+  const lv = orbLevel(o.xp), lo = ORB_LEVELS[lv-1], hi = ORB_LEVELS[lv] ?? lo, fuel = orbFuel(), tip = orbTips(r)[0];
+  const face = pkSay ? "stars" : fuel < 30 ? "hungry" : tip.face;
+  return `<div class="pk-pet"><span class="pk-bot" role="img" aria-label="${name}, a pixel-art space robot">${orbSVG({face, pose:"wave", gear:o.wear})}</span>
+      <p class="pk-name">${name} <b>LV ${lv}</b></p></div>
+    ${pkMeter("Fuel", fuel, 100, fuel + "%")}
+    ${pkMeter("XP", hi > lo ? o.xp - lo : 1, hi > lo ? hi - lo : 1, hi > lo ? `${o.xp} / ${hi}` : `${o.xp}, max`)}
+    <p class="pk-say">${pkText(tip.html)}</p>
+    <p class="pk-small">Day streak ${o.daily.days} · ${p.cl.length} of ${PK_MIS.length} missions</p>`;
+}
+function pocketHTML(){
+  const r = compute(), p = pocket(), ready = pkReady().length, lv = orbLevel(S.orbit.xp);
+  return `<div class="pk-wrap"><div class="pk-nub" aria-hidden="true"></div>
+    <div class="pk-device s-${p.shell}">
+      <p class="pk-brand" aria-hidden="true">POCKET ${esc(ON()).toUpperCase()} · LV ${lv}</p>
+      <div class="pk-bezel"><div class="pk-lcd">
+        <div class="pk-menu" role="toolbar" aria-label="Pocket menu">${PK_TABS.map(([k, n]) => `<button class="pk-mi${k === pkTab ? " sel" : ""}" data-pk="tab" data-t="${k}" aria-label="${n}${k === "mis" && ready ? `, ${ready} ready` : ""}"${k === pkTab ? ' aria-current="page"' : ""} tabindex="${k === pkTab ? 0 : -1}">${pkSvg(k)}${k === "mis" && ready ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}</button>`).join("")}</div>
+        <section class="pk-scr" aria-label="${PK_TABS.find(x => x[0] === pkTab)[1]}">${pkScreen(r)}</section>
+      </div></div>
+      <p class="pk-msg" role="status">${esc(pkSay)}</p>
+      <div class="pk-keys">
+        <span><button class="pk-key" data-pk="sel" aria-label="Select: next screen"></button><small aria-hidden="true">Select</small></span>
+        <span class="mid"><button class="pk-key" data-pk="ok" aria-label="OK: do the main thing on this screen"></button><small aria-hidden="true">OK</small></span>
+        <span><button class="pk-key" data-pk="back" aria-label="Back: home screen, or close"></button><small aria-hidden="true">Back</small></span>
+      </div>
+    </div></div>`;
+}
+function pkClaim(id){
+  const t = todayISO(), p = pocket(), m = PK_MIS.find(x => x.id === id);
+  if (!m || !m.ok(t) || p.cl.includes(id)) return;
+  p.cl.push(id);
+  let up = orbGain(PK_XP, PK_FUEL), msg = `Mission claimed! +${PK_XP} XP.`;
+  if (p.cl.length === PK_MIS.length){
+    p.days = p.last && daysBetween(p.last, t) === 1 ? p.days + 1 : 1; p.last = t;
+    up = orbGain(PK_ALL_XP, 100) || up; msg = `Supernova day! +${PK_XP + PK_ALL_XP} XP and a full tank.`;
+  }
+  if (up) msg += ` Level ${up.level}!${up.got ? " " + up.got.say : ""}`;
+  pkSay = msg; persist();
+}
+// A step's button from inside the pocket: close it, then do what the step says.
+function pkGo(to){
+  closeSheet();
+  if (to === "daily") return orbGo("quiz", true);
+  if (to === "feed" || to === "quiz") return orbGo(to);
+  if (to === "study"){ const f = guidePlan(compute()).focus; return f ? guideGo("study:" + f.id) : S.galaxies.length ? guideGo("study:" + S.galaxies[0].id) : galaxyEdit(null); }
+  if (to === "star"){ const f = guidePlan(compute()).focus; if (f) return openGalaxy(f.id); view = "classes"; render(); return scrollTo({top:0}); }
+  guideGo(to);
+}
+function pocketOpen(){
+  pkTab = "home"; pkSay = "";
+  openSheet(`<p class="kick">Your keychain pet</p><h3>Pocket ${esc(ON())}</h3><div id="pk">${pocketHTML()}</div>`, card => {
+    const box = card.querySelector("#pk");
+    const draw = keep => {
+      box.innerHTML = pocketHTML(); pkFab();
+      const f = keep && box.querySelector(keep); if (f) f.focus();
+    };
+    const tabTo = k => { pkTab = k; pkSay = ""; draw(`.pk-mi[data-t="${k}"]`); };
+    box.addEventListener("click", e => {
+      const b = e.target.closest("[data-pk]"); if (!b) return;
+      const a = b.dataset.pk, i = PK_TABS.findIndex(x => x[0] === pkTab);
+      if (a === "tab") return tabTo(b.dataset.t);
+      if (a === "sel"){ pkTab = PK_TABS[(i + 1) % PK_TABS.length][0]; pkSay = ""; return draw('[data-pk="sel"]'); }
+      if (a === "back"){ if (pkTab === "home") return closeSheet(); pkTab = "home"; pkSay = ""; return draw('[data-pk="back"]'); }
+      if (a === "ok"){
+        const first = box.querySelector('.pk-scr [data-pk="claim"]') || box.querySelector('.pk-scr [data-pk="go"]');
+        if (first) return first.click();
+        const tips = orbTips(compute()); pkSay = pkText(tips[++orbTalkI % tips.length].html); return draw('[data-pk="ok"]');
+      }
+      if (a === "claim"){ pkClaim(b.dataset.m); return draw(pkTab === "mis" ? '.pk-mi[data-t="mis"]' : null); }
+      if (a === "go") return pkGo(b.dataset.to);
+      if (a === "wear"){ const id = b.dataset.g, w = S.orbit.wear; S.orbit.wear = w.includes(id) ? w.filter(x => x !== id) : [...w, id];
+        pkSay = S.orbit.wear.includes(id) ? ORB_GEAR.find(g => g.id === id).say : "Back to my everyday look."; persist(); return draw(`[data-g="${id}"]`); }
+      if (a === "shell"){ pocket().shell = b.dataset.s; pkSay = `New ${PK_SHELLS.find(s => s[0] === b.dataset.s)[1].toLowerCase()} shell!`; persist(); return draw(`[data-s="${b.dataset.s}"]`); }
+    });
+    box.addEventListener("keydown", e => {
+      const mi = e.target.closest && e.target.closest(".pk-mi"); if (!mi) return;
+      const items = [...box.querySelectorAll(".pk-mi")], i = items.indexOf(mi);
+      const j = e.key === "ArrowRight" || e.key === "ArrowDown" ? (i + 1) % items.length : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (i + items.length - 1) % items.length : e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : -1;
+      if (j < 0) return; e.preventDefault(); tabTo(items[j].dataset.t);
+    });
+  });
+}
+// The round button in the corner of every page, with a red dot when a mission is ready to claim.
+function pkFab(){
+  let b = $("#pocket-fab");
+  if (!b){ b = document.createElement("button"); b.id = "pocket-fab"; b.className = "pk-fab"; b.onclick = pocketOpen; document.body.appendChild(b); }
+  const n = S ? pkReady().length : 0, name = ON();
+  b.setAttribute("aria-label", `Pocket ${name}${n ? `, ${n} mission${n === 1 ? "" : "s"} ready` : ""}`);
+  b.innerHTML = `<span class="pk-fab-egg s-${pocket().shell}" aria-hidden="true">${orbSVG({face: n ? "wow" : "happy", gear:S.orbit.wear})}</span>${n ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}`;
+}
 
 // ---------------- Taps ----------------
 function openGalaxy(id){ const g = gById(id); if (g) galaxySheet(g); }

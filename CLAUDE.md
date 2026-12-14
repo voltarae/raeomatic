@@ -44,6 +44,9 @@ It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain th
   or more groups the sky shows chips to look at one at a time (kept in `goal-galaxy-view-group`); a galaxy without one
   has no key for it. A Constellation added from the shelf puts its galaxies in a group named after it.
 - Starla can be renamed (`S.orbit.name`, `ON()` in the code). The category "Starla Tutor XP" keeps its name.
+- Pocket Starla (`pocketOpen()`, the `#pocket-fab` corner button drawn by `pkFab()` in `render()`): a keychain device in `openSheet()`.
+  Missions are checked from the sky itself (`PK_MIS`); claims go through `orbGain()`. It keeps `S.orbit.pocket`
+  (`shell, d, cl, base, days, last`, cleaned by `pocketFrom()` in `orbitFrom()`). Test: `tests/pocket.spec.js`.
 - The star bot was called Orbit until December 2026. Inside the code and in sky files she is still `orbit`
   (`S.orbit`, `orbitView`, the `orbit` tab id); renaming those would strand players' skies. Study log lines made
   before the change keep the title "Orbit Tutor quizzes".
