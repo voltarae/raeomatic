@@ -46,7 +46,14 @@ It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain th
 - Starla can be renamed (`S.orbit.name`, `ON()` in the code). The category "Starla Tutor XP" keeps its name.
 - Pocket Starla (`pocketOpen()`, the `#pocket-fab` corner button drawn by `pkFab()` in `render()`): a keychain device in `openSheet()`.
   Missions are checked from the sky itself (`PK_MIS`); claims go through `orbGain()`. It keeps `S.orbit.pocket`
-  (`shell, d, cl, base, days, last`, cleaned by `pocketFrom()` in `orbitFrom()`). Test: `tests/pocket.spec.js`.
+  (`shell, d, cl, base, days, last`, cleaned by `pocketFrom()` in `orbitFrom()`). The screen scrolls inside and its height (`--pk-h`)
+  comes from `pkFit()`: what's left in the window, the same on every tab (a slimmer `pk-tight` keychain in short windows).
+  Keys (`data-k`): a cross pad `.pk-pad` (up/prev/nxt/dn round a plain `.pk-hub` dimple), a big round ent and a small esc (`.pk-sm`) in their wells;
+  Up/Down scroll the screen (pad buttons and arrow keys), Left/Right change the tab; Escape goes back to the menu on
+  Home and from there closes; the keys work page-wide while it's open (`pkKeys`). Enter's job per screen is `pkEnter()`.
+  Move is printed top left beside the pad, Enter and Esc over their own keys (`.pk-kb`), and the `.pk-mark` name (Pocket Starla) under those two. In a slim footer under the keychain, `.pk-dock` has Bookmark (`pkBook`: share sheet or copied link), Home (Starmatic home) and About (About Starla). Home puts Starla beside her name and meters so the whole screen fits a phone. When the screen has more below, a fade and a "More" tag show at its foot (`pkMore`); tapping the tag does what Down does. `#pocket` or
+  `#pocket-<tab>` opens it (`pocketAsked()` at start and on hashchange); the hash follows the tab and `closeSheet()` drops it.
+  Test: `tests/pocket.spec.js`.
 - The star bot was called Orbit until December 2026. Inside the code and in sky files she is still `orbit`
   (`S.orbit`, `orbitView`, the `orbit` tab id); renaming those would strand players' skies. Study log lines made
   before the change keep the title "Orbit Tutor quizzes".
