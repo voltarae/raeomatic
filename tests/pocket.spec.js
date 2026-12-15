@@ -8,12 +8,12 @@ const SKY = { v: 1, goal: { title: "Gaffer", why: "" },
     outcomes: [{ id: "o-1", text: "Light a face", mastered: false }, { id: "o-2", text: "Do power math", mastered: false }] }],
   courses: [], study: [], snacks: [], orbit: { xp: 30, fuel: 50, wear: [], streak: 0, best: 0, daily: { last: null, days: 0 } } };
 const xp = page => page.evaluate(() => S.orbit.xp);
-// a careful look at the keychain, for one screen: the pad is a real cross round Enter, every button is big enough to
+// a careful look at the keychain, for one screen: the pad is a real cross round its middle dimple, every button is big enough to
 // tap, no words spill out of the screen or the shell, and a map of where everything sits (printed when a check fails)
 const keyAudit = ([p, root, attr]) => {
   const R = (e) => e.getBoundingClientRect(), q = (s) => document.querySelector(root + ' .' + p + '-' + s);
   const key = (v) => R(document.querySelector(root + ' .' + p + '-key[data-' + attr + '="' + v + '"]'));
-  const U = key('up'), D = key('dn'), L = key('prev'), Rt = key('nxt'), E = key('ent'), pad = R(q('pad'));
+  const U = key('up'), D = key('dn'), L = key('prev'), Rt = key('nxt'), E = R(q('hub')), pad = R(q('pad'));
   const cx = (r) => (r.left + r.right) / 2, cy = (r) => (r.top + r.bottom) / 2;
   const cross = Math.abs(cx(U) - cx(E)) < 2 && Math.abs(cx(D) - cx(E)) < 2 && Math.abs(cy(L) - cy(E)) < 2 && Math.abs(cy(Rt) - cy(E)) < 2 &&
     U.bottom <= E.top + 1 && D.top >= E.bottom - 1 && L.right <= E.left + 1 && Rt.left >= E.right - 1 &&
@@ -54,7 +54,7 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
   await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
   await expect(page.locator(".pk-mi")).toHaveCount(4);
   await expect(page.locator(".pk-key")).toHaveCount(6);
-  expect(await page.locator(".pk-key").evaluateAll(a => a.map(k => k.getAttribute("aria-label").split(":")[0]))).toEqual(["Up", "Left", "Enter", "Right", "Down", "Escape"]);
+  expect(await page.locator(".pk-key").evaluateAll(a => a.map(k => k.getAttribute("aria-label").split(":")[0]))).toEqual(["Up", "Left", "Right", "Down", "Enter", "Escape"]);
   await expect(page.locator(".pk-pad .pk-dp")).toHaveCount(4);
   await expect(page.locator('.pk-scr [role="meter"]')).toHaveCount(2);
   // the name plate (name and level) sits on her home screen, beside her meters
