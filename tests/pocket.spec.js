@@ -27,7 +27,8 @@ const keyAudit = ([p, root, attr]) => {
   // words: every bit of text on the screen stays inside it from side to side, and the shell's own words stay on the shell
   const spill = [];
   for (const e of dev.querySelectorAll('*')) {
-    if (!shown(e) || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+    // text kept for screen readers only (.sr-only) is clipped to 1px on purpose, so it is not words on the screen
+    if (!shown(e) || e.closest('.sr-only') || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
     const r = R(e), box = scr.contains(e) ? sr : dr;
     if (r.left < box.left - 1 || r.right > box.right + 1) spill.push(name(e) + ' ' + Math.round(r.left - box.left) + '/' + Math.round(box.right - r.right));
     const cs = getComputedStyle(e);
