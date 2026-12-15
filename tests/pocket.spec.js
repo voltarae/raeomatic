@@ -57,7 +57,8 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
   expect(await page.locator(".pk-key").evaluateAll(a => a.map(k => k.getAttribute("aria-label").split(":")[0]))).toEqual(["Up", "Left", "Enter", "Right", "Down", "Escape"]);
   await expect(page.locator(".pk-pad .pk-dp")).toHaveCount(4);
   await expect(page.locator('.pk-scr [role="meter"]')).toHaveCount(2);
-  await expect(page.locator(".pk-brand")).toContainText("LV 1");
+  // the name plate (name and level) sits on her home screen, beside her meters
+  await expect(page.locator(".pk-scr .pk-plate")).toContainText("LV 1");
 
   // one screen size on every screen, and the keychain fits inside the window with its keys side by side
   const sizes = [], looks = [];
@@ -65,16 +66,26 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
     await page.locator(`.pk-mi[data-t="${t}"]`).click();
     sizes.push(await page.evaluate(() => {
       const r = e => e.getBoundingClientRect(), d = r(document.querySelector(".pk-device")), sc = document.querySelector(".pk-scr");
-      const inside = [...document.querySelectorAll(".pk-key, .pk-keys small, .pk-menu, .pk-line, .pk-brand")].every(e => { const b = r(e); return b.left >= d.left - 1 && b.right <= d.right + 1 && b.top >= d.top - 1 && b.bottom <= d.bottom + 1; });
+      const inside = [...document.querySelectorAll(".pk-key, .pk-keys small, .pk-mark, .pk-menu, .pk-line")].every(e => { const b = r(e); return b.left >= d.left - 1 && b.right <= d.right + 1 && b.top >= d.top - 1 && b.bottom <= d.bottom + 1; });
       const keys = [...document.querySelectorAll(".pk-key")].map(r), apart = keys.every((a, i) => keys.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1));
-      // each key's name sits beside it, Move and Enter left of the pad and Esc right of its key; the screen, its line,
-      // the keys and the links in the footer under the keychain never overlap
-      const above = [...document.querySelectorAll(".pk-kc")].every(c => { const n = r(c.querySelector("small")), ks = [...c.querySelectorAll(".pk-key")].map(r);
-        return c.classList.contains("pk-kr") ? ks.every(k => n.left >= k.right - 1) : ks.every(k => n.right <= k.left + 1); });
+      // Move sits top left beside the cross pad, Enter and Esc sit over their own round keys with Enter to the left,
+      // and the pet's name sits under those two; no name touches a key. The screen, its line, the keys and the footer never overlap
+      const allKeys = [...document.querySelectorAll(".pk-key")].map(r), tags = [...document.querySelectorAll(".pk-keys small, .pk-mark")].map(r);
+      const clear = tags.every(n => allKeys.every(k => n.right <= k.left + 1 || k.right <= n.left + 1 || n.bottom <= k.top + 1 || k.bottom <= n.top + 1));
+      const mv = r(document.querySelector(".pk-kl small")), pad = r(document.querySelector(".pk-pad")), mk = r(document.querySelector(".pk-mark"));
+      const [en, es] = [...document.querySelectorAll(".pk-kb small")].map(r), ek = r(document.querySelector('[data-k="ent"]')), xk = r(document.querySelector('[data-k="esc"]'));
+      const above = clear && mv.right <= pad.left + 1 && mv.top <= pad.top + pad.height / 3 && Math.abs(en.top - mv.top) <= 6 && en.right <= es.left + 1
+        && en.bottom <= ek.top + 1 && es.bottom <= xk.top + 1 && ek.right <= xk.left + 1 && xk.width < ek.width && mk.top >= Math.max(ek.bottom, xk.bottom) - 1;
       const parts = [".pk-scr", ".pk-line", ".pk-keys", ".pk-dock"].map(q => r(document.querySelector(q)));
       const stacked = parts.every((a, i) => i === 0 || parts[i - 1].bottom <= a.top + 1);
       const dock = r(document.querySelector(".pk-dock"));
-      return { scr: Math.round(r(sc).height), dev: Math.round(d.height), inside, apart, above, stacked, wide: sc.scrollWidth <= sc.clientWidth + 1,
+      // the screen sits inside the purple shell: each of its rounded top corners is inside the shell's rounded corner
+      const dev = document.querySelector(".pk-device"), cs = getComputedStyle(dev), bz = r(document.querySelector(".pk-bezel"));
+      const rad = v => { const [x, y] = v.split(" ").map(parseFloat); return [x, y === undefined || isNaN(y) ? x : y]; };
+      const inCorner = ([rx, ry], px, py) => px >= rx || py >= ry || ((rx - px) / rx) ** 2 + ((ry - py) / ry) ** 2 <= 1;
+      const k = 30 * (1 - Math.SQRT1_2), inShell = [[rad(cs.borderTopLeftRadius), bz.left + k - d.left], [rad(cs.borderTopRightRadius), d.right - bz.right + k]]
+        .every(([rr, px]) => inCorner(rr, px - 4, bz.top + k - d.top - 4) && inCorner(rr, px - 4, bz.top - d.top + 30) && inCorner(rr, bz.left - d.left + 30 - 4, bz.top - d.top - 4 + 0) );
+      return { inShell, scr: Math.round(r(sc).height), dev: Math.round(d.height), inside, apart, above, stacked, wide: sc.scrollWidth <= sc.clientWidth + 1,
         whole: sc.scrollHeight <= sc.clientHeight + 1, below: dock.top >= d.bottom,
         fits: dock.bottom + scrollY <= innerHeight, page: document.documentElement.scrollWidth <= innerWidth };
     }));
@@ -82,7 +93,7 @@ test("Pocket Starla opens from the corner, and her missions come from real learn
   }
   lookOk(looks, "390x844");
   expect(new Set(sizes.map(x => x.scr + "/" + x.dev)).size, JSON.stringify(sizes)).toBe(1);
-  expect(sizes.every(x => x.inside && x.apart && x.above && x.stacked && x.wide && x.fits && x.page && x.below), JSON.stringify(sizes)).toBe(true);
+  expect(sizes.every(x => x.inside && x.inShell && x.apart && x.above && x.stacked && x.wide && x.fits && x.page && x.below), JSON.stringify(sizes)).toBe(true);
   // on a phone, her whole home screen shows with nothing to scroll: Starla, her meters, her tip and the streak
   expect(sizes[0].whole, "home fits " + JSON.stringify(sizes[0])).toBe(true);
   // and inside the Claude app's viewer on a big iPhone, which takes some of the height for its own bar
