@@ -1,8 +1,8 @@
-# Starmatic
+# Raeomatic
 
 A learning game by [Volta Rae](https://voltarae.com). Set a goal, like *Cinematographer*. Every skill on the way is a galaxy in your sky. Your classes and the hours you study earn XP that lights up its stars, and every galaxy that levels up raises your own level, the way skills level you up in Skyrim.
 
-Starmatic was called Goal Galaxy. Goal Galaxy (and Syllabus Quest) files open in it as they are.
+Raeomatic was called Goal Galaxy. Goal Galaxy (and Syllabus Quest) files open in it as they are.
 
 **Play it:** https://voltarae.github.io/goal-galaxy/
 
@@ -31,9 +31,9 @@ Each step has a button that does it (opens the quest, logs study on that star, s
 - **Daily quiz.** Five questions a day, from what you know least, with a day streak.
 - **Starla Tutor XP.** Each right answer gives 5 XP to the snack's galaxy, up to 50 a day including a 10 XP bonus for the daily quiz. It shows in the study log as its own kind, next to self-study and workshops.
 - **Just for fun:** star fuel, her own level, and gear she earns (a comet scarf, a bubble helmet, a turbo flame, a golden star).
-- **Pocket Starla.** Tap the little keychain in the corner of any page (or **Pocket Starla** on the Starla tab) and Starla is a pocket pet. Her home screen shows her Fuel, Fun and Rest and a thought bubble of what to do next. Feed her snacks (notes of what you learned) and she quizzes you on them; turn in what's due (late work turns in for any points, even 0); tick off four daily missions and your own goals; and see everything you've done on My Sky. Fuel is her star fuel; Fun and Rest change through the day, and none of them ever stop you playing. In the menu under the keychain you can rename her and pick a clear or solid case. Use the cross pad, Enter and Esc, the keyboard's arrow keys, or just tap. `#pocket` (or `#pocket-mis` and the like) opens her right away.
+- **Pocket Starla.** Tap the little keychain in the corner of any page (or **Pocket Starla** on the Starla tab) and Starla is a pocket pet. Her home screen shows her Fuel, Fun and Rest and a thought bubble of what to do next. Feed her snacks (notes of what you learned) and she quizzes you on them; turn in what's due (late work turns in for any points, even 0); tick off four daily missions and your own goals; and see everything you've done on My Sky. Fuel is her star fuel; Fun and Rest change through the day, and none of them ever stop you playing. In the menu under the keychain you can rename her, pick a clear or solid case, and tap **About** to see what fills and drains each meter. Use the cross pad, Enter and Esc, the keyboard's arrow keys, or just tap. `#pocket` (or `#pocket-mis` and the like) opens her right away.
 
-Snacks and Starla are saved in your sky, so they're in your backups and your Starmatic account. You can give her another name: tap ✏️ beside her name on the Starla tab. Pictures are shrunk to keep the file small. Starla only talks while the game is open; she can't send notifications.
+Snacks and Starla are saved in your sky, so they're in your backups and your Raeomatic account. You can give her another name: tap ✏️ beside her name on the Starla tab. Pictures are shrunk to keep the file small. Starla only talks while the game is open; she can't send notifications.
 
 ## Set up a sky step by step with Starla
 
@@ -78,7 +78,7 @@ to start a sky from one, or add it to the sky you have. Your progress stays your
 
 ## Offline, and on your home screen
 
-After one visit, Starmatic opens with no connection: a small service worker (`sw.js`) keeps the page, fonts and icons on the device. When there is a connection it fetches the page fresh, so updates arrive the next time you open it. Everything you do offline is saved on the device, and with a Starmatic account connected, those changes go up to the account as soon as the connection is back.
+After one visit, Raeomatic opens with no connection: a small service worker (`sw.js`) keeps the page, fonts and icons on the device. When there is a connection it fetches the page fresh, so updates arrive the next time you open it. Everything you do offline is saved on the device, and with a Raeomatic account connected, those changes go up to the account as soon as the connection is back.
 
 To use it like an app: on iPhone or iPad, open it in Safari, tap Share, then **Add to Home Screen**. On Android or a computer, use the browser's **Install** or **Add to Home screen** (there's also a button under **Save**). On iPhone and iPad the home-screen app keeps a sky of its own, separate from Safari's: download your file from **Save** first, then open it in the app.
 
@@ -93,26 +93,26 @@ Your sky lives in one browser on one device. Nothing backs it up for you.
 - After a week without a backup, a note at the top of the page reminds you, once a day at most.
 - **Save → History** keeps the last 30 copies of your sky in this browser: one before anything is opened or added, and one about every ten minutes while you play. Bring one back, or save it as a file. History lives in the same browser as your sky, so it undoes mistakes; it is not a backup.
 
-## Starmatic account (optional)
+## Raeomatic account (optional)
 
-**Save → Starmatic account** keeps your skies in a free account on voltarae.com, so they open on any device. Tap **Connect my account**: voltarae.com asks you to log in, or to make an account (your name and email, a quiet robot check, then a 6-digit code sent to your email and a password). Say yes to connecting this device, and you're back in the game.
+**Save → Raeomatic account** keeps your skies in a free account on voltarae.com, so they open on any device. Tap **Connect my account**: voltarae.com asks you to log in, or to make an account (your name and email, a quiet robot check, then a 6-digit code sent to your email and a password). Say yes to connecting this device, and you're back in the game.
 
 - Every change is still saved on the device first, and works offline. While connected, it's sent to your account a few seconds later, or when the connection comes back.
 - If another device saved the same sky since, nothing is overwritten: you choose to open the account's copy, add it to your sky, or keep this device's.
 - Your account page, **voltarae.com/starmatic/account/**, lists your skies. There you can play one, rename it, name your star bot, download a backup, bring back one of the last 15 versions, start a sky over, delete it, start a new sky, bring in a backup file, sign a device out, download everything, or delete your account.
-- The game and the account are on different sites, so the game doesn't use the site's log-in. Connecting gives this device a pass of its own (kept in this browser) that only works for Starmatic saves.
+- The game and the account are on different sites, so the game doesn't use the site's log-in. Connecting gives this device a pass of its own (kept in this browser) that only works for Raeomatic saves.
 
 The account side lives in the voltarae.com repo (`themes/volta/starmatic/`). The game talks to `https://voltarae.com` unless `window.STARMATIC_ACCOUNT` names another site. Nothing is sent there unless a player connects.
 
 ## Privacy and hosting
 
-Starmatic is one HTML page plus two fonts, with a manifest, icons and a service worker for offline use. It runs entirely in your browser: your sky is kept in the browser's local storage, and the game needs no server. Nothing is sent anywhere unless you choose to connect a Starmatic account, and then only to voltarae.com. Use **Save** to download a backup file or move your sky to another device. Old Syllabus Quest files open too.
+Raeomatic is one HTML page plus two fonts, with a manifest, icons and a service worker for offline use. It runs entirely in your browser: your sky is kept in the browser's local storage, and the game needs no server. Nothing is sent anywhere unless you choose to connect a Raeomatic account, and then only to voltarae.com. Use **Save** to download a backup file or move your sky to another device. Old Syllabus Quest files open too.
 
 Because it's only static files, it's hosted free on GitHub Pages. To make your own copy, fork this repo and turn on Pages (Settings → Pages → Deploy from branch → `main`, `/ (root)`).
 
 ## Tests
 
-Every pull request runs the game in a real browser at phone size (`.github/workflows/tests.yml`): scoring, worksheets and AI answers, **Add to my sky**, Constellations, backup and restore, and opening with no connection. The same tests check every Constellation in `constellations/`. The Starmatic account is tested with the test playing voltarae.com's part. To run them yourself:
+Every pull request runs the game in a real browser at phone size (`.github/workflows/tests.yml`): scoring, worksheets and AI answers, **Add to my sky**, Constellations, backup and restore, and opening with no connection. The same tests check every Constellation in `constellations/`. The Raeomatic account is tested with the test playing voltarae.com's part. To run them yourself:
 
 ```
 cd tests
@@ -135,19 +135,19 @@ npx playwright test
 - Code and pixel art: © 2026 Volta Rae, GNU AGPL v3 or later (see `LICENSE` and `NOTICE.md`).
 - Constellations in `constellations/`: by the people named in each file, under the Creative Commons license each file names.
 
-## Support Starmatic
+## Support Raeomatic
 
-Starmatic is free to play, with no ads. If it helps you, you can help keep it going with a one-time or monthly
+Raeomatic is free to play, with no ads. If it helps you, you can help keep it going with a one-time or monthly
 donation at **[voltarae.com/starmatic/support](https://voltarae.com/starmatic/support/)**.
 
 ## License
 
 Copyright © 2026 Volta Rae.
 
-Starmatic is free and open source under the **GNU Affero General Public License, version 3 or later**
+Raeomatic is free and open source under the **GNU Affero General Public License, version 3 or later**
 ([LICENSE](LICENSE)). You may use, study, change and share the code. If you share a changed version, or run one
 for other people (on a website included), you must give them its full source code under the same license. So
-nobody can turn Starmatic into a closed, paid copy.
+nobody can turn Raeomatic into a closed, paid copy.
 
-The names **Starmatic** and **Starla** and the Starmatic logo are not part of that license
+The names **Raeomatic** and **Starla** and the Raeomatic logo are not part of that license
 ([NOTICE.md](NOTICE.md)). A changed version is welcome; give it and its star bot names of their own.

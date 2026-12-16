@@ -1,4 +1,4 @@
-// Starmatic in a real browser. Each test gets a fresh browser profile, so it starts on the example sky.
+// Raeomatic in a real browser. Each test gets a fresh browser profile, so it starts on the example sky.
 const { test, expect } = require("@playwright/test");
 const fs = require("fs"), path = require("path");
 const { serve, ROOT } = require("./serve.js");
@@ -108,7 +108,7 @@ test("Build shows the AI prompt and a worksheet to fill in", async ({ page }) =>
   await page.locator("#gd-ws-here").click();
   await expect(page.locator("#gd-text")).toHaveValue(/^GOAL GALAXY WORKSHEET/);
   await page.locator("#gd-go").click();                                     // a blank worksheet has nothing in it
-  await expect(page.locator("#gd-msg")).toContainText("isn't a Starmatic file or worksheet");
+  await expect(page.locator("#gd-msg")).toContainText("isn't a Raeomatic file or worksheet");
   const [dl] = await Promise.all([page.waitForEvent("download"), page.locator("#gd-ws-dl").click()]);
   expect(dl.suggestedFilename()).toBe("starmatic-worksheet.txt");
 });
@@ -216,7 +216,7 @@ test("Open this file replaces my sky only after a second tap; a class file just 
   await tab(page, "file");
   await page.locator("#x-text").fill("hello");
   await page.locator("#x-open").click();
-  await expect(page.locator("#x-err")).toContainText("isn't a Starmatic file");
+  await expect(page.locator("#x-err")).toContainText("isn't a Raeomatic file");
 });
 
 test("a downloaded backup brings the whole sky back in another browser", async ({ page, browser }) => {
@@ -257,7 +257,7 @@ test("opens with no connection after the first visit, sky and all", async ({ bro
   await expect(page.locator(".views .tab")).toHaveCount(6);
   expect((await sky(page)).goal).toBe("Gaffer");
   expect(await page.evaluate(() => fetch("fonts/bebas-neue-latin-400-normal.woff2").then(r => r.ok))).toBe(true);
-  expect(await page.evaluate(() => fetch("manifest.webmanifest").then(r => r.json()).then(m => m.name))).toBe("Starmatic");
+  expect(await page.evaluate(() => fetch("manifest.webmanifest").then(r => r.json()).then(m => m.name))).toBe("Raeomatic");
   expect(errs).toEqual([]);
   await ctx.close();
 });
@@ -266,7 +266,10 @@ test("can be put on a home screen: manifest, icons, and everything the offline c
   await page.goto("./");
   const href = await page.locator('link[rel="manifest"]').getAttribute("href");
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, href), "utf8"));
-  expect(manifest).toMatchObject({ name: "Starmatic", start_url: "./", scope: "./", display: "standalone" });
+  expect(manifest).toMatchObject({ name: "Raeomatic", start_url: "./", scope: "./", display: "standalone" });
+  // the name: Rae-o-matic in the logo, Raeomatic everywhere else
+  await expect(page).toHaveTitle("Raeomatic");
+  await expect(page.locator(".hero h1")).toHaveText("Rae-o-matic");
   const size = file => { const b = fs.readFileSync(path.join(ROOT, file)); expect(b.subarray(1, 4).toString()).toBe("PNG"); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`; };
   for (const icon of manifest.icons) expect(size(icon.src)).toBe(icon.sizes);
   expect(manifest.icons.map(i => i.sizes)).toEqual(expect.arrayContaining(["192x192", "512x512"]));
@@ -346,7 +349,7 @@ test("a week without a backup shows a reminder, once a day, until there is one",
   await expect(page.locator("#note")).toBeEmpty();
 });
 
-// ---- Starmatic account (voltarae.com itself is played by the test) ----
+// ---- Raeomatic account (voltarae.com itself is played by the test) ----
 // One pretend account shared by every browser in a test: the connect page sends the browser straight back
 // with a device pass, and the saves API keeps each sky with a version number, like the real one.
 function pretendAccount(){
@@ -382,19 +385,19 @@ function pretendAccount(){
 }
 const connect = async page => { await tab(page, "file"); await page.locator("#x-acct-box summary").click(); await page.locator('#x-acct [data-a="connect"]').click(); };
 
-test("Starmatic account: offered in Save, and nothing goes to voltarae.com until the player connects", async ({ page }) => {
+test("Raeomatic account: offered in Save, and nothing goes to voltarae.com until the player connects", async ({ page }) => {
   const calls = []; page.on("request", r => { if (/voltarae\.com/.test(new URL(r.url()).hostname)) calls.push(r.url()); });
   await plant(page, MINE);
   await tab(page, "file");
-  await expect(page.locator(".sheet-card")).toContainText("Starmatic account");
+  await expect(page.locator(".sheet-card")).toContainText("Raeomatic account");
   await page.locator("#x-acct-box summary").click();
-  await expect(page.locator("#x-acct")).toContainText("free Starmatic account on voltarae.com");
+  await expect(page.locator("#x-acct")).toContainText("free Raeomatic account on voltarae.com");
   await page.evaluate(() => { S.galaxies[0].outcomes[0].mastered = true; commit(); });
   await page.waitForTimeout(500);
   expect(calls).toEqual([]);
 });
 
-test("Starmatic account: connect, the sky goes up and saves by itself, and a signed-out device says so", async ({ context, page }) => {
+test("Raeomatic account: connect, the sky goes up and saves by itself, and a signed-out device says so", async ({ context, page }) => {
   const errs = []; page.on("pageerror", e => errs.push(String(e)));
   const acct = pretendAccount(); await acct.attach(context);
   await plant(page, MINE);
@@ -404,13 +407,13 @@ test("Starmatic account: connect, the sky goes up and saves by itself, and a sig
   expect(new URL(page.url()).hash).toBe("");
   expect(acct.devices[0]).toMatch(/, /);                                     // the account page will name this device
   expect(acct.only().data.goal.title).toBe("Gaffer");
-  await expect(page.locator("#x-last")).toContainText("(Starmatic account)");
+  await expect(page.locator("#x-last")).toContainText("(Raeomatic account)");
   await page.locator('.sheet-card [data-close]').click();
   await page.evaluate(() => { S.galaxies[0].outcomes[0].mastered = true; commit(); });      // a change is sent a few seconds later
   await expect.poll(() => acct.only().data.galaxies[0].outcomes[0].mastered, { timeout: 10000 }).toBe(true);
   acct.signedOut = true;                                                     // signed out from the account page
   await page.evaluate(() => { S.galaxies[0].outcomes[1].mastered = true; commit(); });
-  await expect(page.locator("#note")).toContainText("signed out of your Starmatic account", { timeout: 10000 });
+  await expect(page.locator("#note")).toContainText("signed out of your Raeomatic account", { timeout: 10000 });
   expect(acct.only().data.galaxies[0].outcomes[1].mastered).toBe(false);
   acct.signedOut = false;
   await page.locator('#note [data-act="acct-connect"]').click();             // Connect again goes to voltarae.com and comes back
@@ -422,7 +425,7 @@ test("Starmatic account: connect, the sky goes up and saves by itself, and a sig
   expect(errs).toEqual([]);
 });
 
-test("offline: changes save on the device and go to the Starmatic account when the connection is back", async ({ context, page }) => {
+test("offline: changes save on the device and go to the Raeomatic account when the connection is back", async ({ context, page }) => {
   const errs = []; page.on("pageerror", e => errs.push(String(e)));
   const acct = pretendAccount(); await acct.attach(context);
   await plant(page, MINE);
@@ -433,7 +436,7 @@ test("offline: changes save on the device and go to the Starmatic account when t
   await context.setOffline(true);
   await expect(page.locator("#toast")).toContainText("Offline");
   await page.evaluate(() => { S.galaxies[0].outcomes[0].mastered = true; commit(); });
-  await expect(page.locator("#note")).toContainText("You're offline. Everything is saved on this device, and your latest changes go to your Starmatic account");
+  await expect(page.locator("#note")).toContainText("You're offline. Everything is saved on this device, and your latest changes go to your Raeomatic account");
   await page.waitForTimeout(4500);
   expect(acct.saves).toBe(saves);                                            // nothing tried while offline
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("goal-galaxy-v1")).galaxies[0].outcomes[0].mastered)).toBe(true);     // but it's kept on the device
@@ -443,7 +446,7 @@ test("offline: changes save on the device and go to the Starmatic account when t
   expect(errs).toEqual([]);
 });
 
-test("Starmatic account: a second device opens the sky, and neither device overwrites the other", async ({ browser }) => {
+test("Raeomatic account: a second device opens the sky, and neither device overwrites the other", async ({ browser }) => {
   const acct = pretendAccount(), base = test.info().project.use.baseURL;
   const one = await browser.newContext({ baseURL: base, viewport: { width: 390, height: 844 } }), two = await browser.newContext({ baseURL: base, viewport: { width: 390, height: 844 } });
   await acct.attach(one); await acct.attach(two);
@@ -481,7 +484,7 @@ test("Starmatic account: a second device opens the sky, and neither device overw
   await one.close(); await two.close();
 });
 
-test("Starmatic account: Play on the account page opens that sky, connecting first if needed", async ({ context, page }) => {
+test("Raeomatic account: Play on the account page opens that sky, connecting first if needed", async ({ context, page }) => {
   const errs = []; page.on("pageerror", e => errs.push(String(e)));
   const acct = pretendAccount(); await acct.attach(context);
   const spanish = acct.put("Spanish", { goalGalaxy: 1, goal: { title: "Speak Spanish", why: "" }, galaxies: [{ id: "g-es", name: "Verbs", emoji: "🗣️", color: "Teal", target: 40, outcomes: [] }], courses: [], study: [], snacks: [], orbit: { name: "Luna", xp: 10 } });
@@ -609,7 +612,7 @@ test("Starla is the star bot's name, and the page links to its source (AGPL) and
   await expect(page.locator('.views [data-view="orbit"]')).toContainText("Starla");
   const src = page.locator('footer.foot a', { hasText: "open source (AGPL)" });
   await expect(src).toHaveAttribute("href", "https://github.com/voltarae/starmatic");
-  await expect(page.locator('footer.foot a', { hasText: "Support Starmatic" })).toHaveAttribute("href", "https://voltarae.com/starmatic/support/");
+  await expect(page.locator('footer.foot a', { hasText: "Support Raeomatic" })).toHaveAttribute("href", "https://voltarae.com/starmatic/support/");
   expect(await page.content()).not.toContain(">Orbit<");
   expect(errs).toEqual([]);
 });

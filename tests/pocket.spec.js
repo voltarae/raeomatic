@@ -105,7 +105,9 @@ test("Snacks feed the quiz, past-due work turns in for any points, and missions 
   await expect(page.locator("#pts-q-1")).toBeFocused();
   await page.locator('#pk [data-a="turnin"]').click();
   expect(await page.evaluate(() => { const q = S.courses[0].quests[0]; return [q.done, q.score]; })).toEqual([true, 0]);
-  await expect(page.locator("#pk .pk-msg")).toContainText("Turned in! 0 of 50 points.");
+  // her message shows on the screen itself, with no strip under it
+  await expect(page.locator("#pk .pk-scr .pk-msg")).toContainText("Turned in! 0 of 50 points.");
+  await expect(page.locator("#pk .pk-line")).toHaveCount(0);
 
   // missions: the snack and the turn-in ticked theirs; study is logged right here; one is ticked by hand; and an own goal
   await tab(page, "mis");
@@ -182,6 +184,18 @@ test("The menu sets her case and her name; the device stays Pocket Starla", asyn
   await page.locator("#pk-name").fill("");
   await page.locator('#pk [data-a="rename"]').click();
   expect(await page.evaluate(() => [ON(), "name" in S.orbit])).toEqual(["Starla", false]);
+
+  // About opens a panel in the menu that says what moves each meter, and Close puts it away
+  const ab = page.locator("#pk-about-btn");
+  await expect(ab).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#pk-about")).toBeHidden();
+  await ab.click();
+  await expect(page.locator("#pk-about")).toBeVisible();
+  await expect(page.locator("#pk-about-h")).toBeFocused();
+  for (const w of ["Fuel", "Fun", "Rest", "Goes up when"]) await expect(page.locator("#pk-about")).toContainText(w);
+  await page.locator('#pk-about [data-a="about"]').click();
+  await expect(page.locator("#pk-about")).toBeHidden();
+  await expect(page.locator("#pk-about-btn")).toBeFocused();
   expect(errs).toEqual([]);
 });
 

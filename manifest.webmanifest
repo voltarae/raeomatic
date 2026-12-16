@@ -1,6 +1,6 @@
 {
-  "name": "Starmatic",
-  "short_name": "Starmatic",
+  "name": "Raeomatic",
+  "short_name": "Raeomatic",
   "description": "Set a goal. Light up the galaxies of skills on your way there.",
   "start_url": "./",
   "scope": "./",
