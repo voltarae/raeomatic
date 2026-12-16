@@ -95,24 +95,28 @@ Your sky lives in one browser on one device. Nothing backs it up for you.
 
 ## Raeomatic account (optional)
 
-**Save → Raeomatic account** keeps your skies in a free account on voltarae.com, so they open on any device. Tap **Connect my account**: voltarae.com asks you to log in, or to make an account (your name and email, a quiet robot check, then a 6-digit code sent to your email and a password). Say yes to connecting this device, and you're back in the game.
+**Save → Raeomatic account** keeps your skies in your free [Volta's Arcade](https://arcade.voltarae.com/) account, so they open on any device. Tap **Connect my account**: the arcade asks you to log in, or to make an account (your name and email, a quiet robot check, then a 6-digit code sent to your email and a password). Say yes to connecting this device, and you're back in the game. The same account keeps your saves in all of Volta's learning games.
 
 - Every change is still saved on the device first, and works offline. While connected, it's sent to your account a few seconds later, or when the connection comes back.
 - If another device saved the same sky since, nothing is overwritten: you choose to open the account's copy, add it to your sky, or keep this device's.
-- Your account page, **voltarae.com/starmatic/account/**, lists your skies. There you can play one, rename it, name your star bot, download a backup, bring back one of the last 15 versions, start a sky over, delete it, start a new sky, bring in a backup file, sign a device out, download everything, or delete your account.
+- Your arcade account page lists your skies (play or delete one) and the devices that save there (sign one out), and can download all your data or delete your account.
 - The game and the account are on different sites, so the game doesn't use the site's log-in. Connecting gives this device a pass of its own (kept in this browser) that only works for Raeomatic saves.
 
-The account side lives in the voltarae.com repo (`themes/volta/starmatic/`). The game talks to `https://voltarae.com` unless `window.STARMATIC_ACCOUNT` names another site. Nothing is sent there unless a player connects.
+The account side lives in the [volta-arcade](https://github.com/voltarae/volta-arcade) repo. Nothing is sent there unless a player connects.
+
+### Keep your skies yourself
+
+Rather keep them on your own hosting? [`selfhost/`](selfhost/README.md) has one PHP file you upload over SFTP (with a password), and a WordPress plugin, each with its own copy of the game set up to save there. A copy of the game can be pointed at any save place with `window.STARMATIC_SERVER`; the API they all answer is at the end of [`selfhost/README.md`](selfhost/README.md).
 
 ## Privacy and hosting
 
-Raeomatic is one HTML page plus two fonts, with a manifest, icons and a service worker for offline use. It runs entirely in your browser: your sky is kept in the browser's local storage, and the game needs no server. Nothing is sent anywhere unless you choose to connect a Raeomatic account, and then only to voltarae.com. Use **Save** to download a backup file or move your sky to another device. Old Syllabus Quest files open too.
+Raeomatic is one HTML page plus two fonts, with a manifest, icons and a service worker for offline use. It runs entirely in your browser: your sky is kept in the browser's local storage, and the game needs no server. Nothing is sent anywhere unless you choose to connect a Raeomatic account, and then only to Volta's Arcade (or your own save place). Use **Save** to download a backup file or move your sky to another device. Old Syllabus Quest files open too.
 
 Because it's only static files, it's hosted free on GitHub Pages. To make your own copy, fork this repo and turn on Pages (Settings → Pages → Deploy from branch → `main`, `/ (root)`).
 
 ## Tests
 
-Every pull request runs the game in a real browser at phone size (`.github/workflows/tests.yml`): scoring, worksheets and AI answers, **Add to my sky**, Constellations, backup and restore, and opening with no connection. The same tests check every Constellation in `constellations/`. The Raeomatic account is tested with the test playing voltarae.com's part. To run them yourself:
+Every pull request runs the game in a real browser at phone size (`.github/workflows/tests.yml`): scoring, worksheets and AI answers, **Add to my sky**, Constellations, backup and restore, and opening with no connection. The same tests check every Constellation in `constellations/`. The Raeomatic account is tested with the test playing the arcade's part. The self-host save places have their own tests (`node --test selfhost/test/php-save.test.mjs` and `selfhost/test/run-wp.sh`), run in the same workflow. To run them yourself:
 
 ```
 cd tests

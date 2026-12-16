@@ -349,7 +349,7 @@ test("a week without a backup shows a reminder, once a day, until there is one",
   await expect(page.locator("#note")).toBeEmpty();
 });
 
-// ---- Raeomatic account (voltarae.com itself is played by the test) ----
+// ---- Raeomatic account (Volta's Arcade, arcade.voltarae.com, is played by the test) ----
 // One pretend account shared by every browser in a test: the connect page sends the browser straight back
 // with a device pass, and the saves API keeps each sky with a version number, like the real one.
 function pretendAccount(){
@@ -359,17 +359,19 @@ function pretendAccount(){
   const sum = s => ({ id: s.id, title: s.title, rev: s.rev, updated: s.updated, device: s.device, orbit: (s.data.orbit || {}).name || "", galaxies: (s.data.galaxies || []).length, snacks: (s.data.snacks || []).length });
   a.put = (title, data, device = "") => { const id = a.next++; a.skies[id] = { id, title, rev: 1, updated: 1795800000 + a.next, device, data }; return id; };
   a.attach = async ctx => {
-    await ctx.route("https://voltarae.com/**", async route => {
+    await ctx.route("https://arcade.voltarae.com/**", async route => {
       const req = route.request(), url = new URL(req.url()), m = req.method();
-      a.calls.push(m + " " + url.pathname);
-      if (url.pathname === "/starmatic/connect/"){
+      const p = (url.searchParams.get("rest_route") || "").replace("/starmatic/v1/", "");
+      a.calls.push(m + " " + (p || url.searchParams.get("arcade") || url.pathname));
+      expect(url.pathname).toBe("/index.php");                                // works whatever the arcade's permalink setting is
+      if (url.searchParams.get("arcade") === "skylink"){
         a.devices.push(url.searchParams.get("device"));
         const ret = url.searchParams.get("return"); expect(ret).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/$/);
         return route.fulfill({ status: 303, headers: { location: `${ret}#stm_token=7.ab12cd34.${"f".repeat(48)}&stm_state=${url.searchParams.get("state")}&stm_name=Robin` } });
       }
       if (m === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
       if (a.signedOut || req.headers()["x-starmatic-token"] !== `7.ab12cd34.${"f".repeat(48)}`) return json(route, { message: "Log in" }, 401);
-      const p = url.pathname.replace("/wp-json/starmatic/v1/", ""), id = +((p.match(/^skies\/(\d+)/) || [])[1] || 0), s = a.skies[id];
+      const id = +((p.match(/^skies\/(\d+)/) || [])[1] || 0), s = a.skies[id];
       if (p === "me") return json(route, { name: "Robin", skies: Object.values(a.skies).map(sum) });
       if (p === "skies" && m === "POST"){ const b = req.postDataJSON(); const nid = a.put(b.title, b.data, "iPad"); a.saves++; return json(route, { ...sum(a.skies[nid]), data: b.data }, 201); }
       if (id && !s) return json(route, { message: "That sky isn't in your account." }, 404);
@@ -385,13 +387,14 @@ function pretendAccount(){
 }
 const connect = async page => { await tab(page, "file"); await page.locator("#x-acct-box summary").click(); await page.locator('#x-acct [data-a="connect"]').click(); };
 
-test("Raeomatic account: offered in Save, and nothing goes to voltarae.com until the player connects", async ({ page }) => {
+test("Raeomatic account: offered in Save, and nothing goes to the arcade until the player connects", async ({ page }) => {
   const calls = []; page.on("request", r => { if (/voltarae\.com/.test(new URL(r.url()).hostname)) calls.push(r.url()); });
   await plant(page, MINE);
   await tab(page, "file");
   await expect(page.locator(".sheet-card")).toContainText("Raeomatic account");
   await page.locator("#x-acct-box summary").click();
-  await expect(page.locator("#x-acct")).toContainText("free Raeomatic account on voltarae.com");
+  await expect(page.locator("#x-acct")).toContainText("Keep your skies in your Volta’s Arcade account. It's free");
+  await expect(page.locator('#x-acct [data-a="connect"]')).toHaveText("Connect my account");
   await page.evaluate(() => { S.galaxies[0].outcomes[0].mastered = true; commit(); });
   await page.waitForTimeout(500);
   expect(calls).toEqual([]);
@@ -403,7 +406,7 @@ test("Raeomatic account: connect, the sky goes up and saves by itself, and a sig
   await plant(page, MINE);
   expect(acct.calls).toEqual([]);
   await connect(page);
-  await expect(page.locator("#x-acct")).toContainText("Connected as Robin. This device saves to “Gaffer”");   // back from voltarae.com, Save is open, the sky has gone up
+  await expect(page.locator("#x-acct")).toContainText("Connected as Robin. This device saves to “Gaffer”");   // back from the arcade, Save is open, the sky has gone up
   expect(new URL(page.url()).hash).toBe("");
   expect(acct.devices[0]).toMatch(/, /);                                     // the account page will name this device
   expect(acct.only().data.goal.title).toBe("Gaffer");
@@ -413,10 +416,10 @@ test("Raeomatic account: connect, the sky goes up and saves by itself, and a sig
   await expect.poll(() => acct.only().data.galaxies[0].outcomes[0].mastered, { timeout: 10000 }).toBe(true);
   acct.signedOut = true;                                                     // signed out from the account page
   await page.evaluate(() => { S.galaxies[0].outcomes[1].mastered = true; commit(); });
-  await expect(page.locator("#note")).toContainText("signed out of your Raeomatic account", { timeout: 10000 });
+  await expect(page.locator("#note")).toContainText("signed out of your Volta’s Arcade account", { timeout: 10000 });
   expect(acct.only().data.galaxies[0].outcomes[1].mastered).toBe(false);
   acct.signedOut = false;
-  await page.locator('#note [data-act="acct-connect"]').click();             // Connect again goes to voltarae.com and comes back
+  await page.locator('#note [data-act="acct-connect"]').click();             // Connect again goes to the arcade and comes back
   await expect(page.locator("#x-acct")).toContainText("Connected as Robin");
   await page.locator('#x-acct [data-a="save"]').click();
   await expect.poll(() => acct.only().data.galaxies[0].outcomes[1].mastered).toBe(true);
@@ -436,7 +439,7 @@ test("offline: changes save on the device and go to the Raeomatic account when t
   await context.setOffline(true);
   await expect(page.locator("#toast")).toContainText("Offline");
   await page.evaluate(() => { S.galaxies[0].outcomes[0].mastered = true; commit(); });
-  await expect(page.locator("#note")).toContainText("You're offline. Everything is saved on this device, and your latest changes go to your Raeomatic account");
+  await expect(page.locator("#note")).toContainText("You're offline. Everything is saved on this device, and your latest changes go to your Volta’s Arcade account");
   await page.waitForTimeout(4500);
   expect(acct.saves).toBe(saves);                                            // nothing tried while offline
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("goal-galaxy-v1")).galaxies[0].outcomes[0].mastered)).toBe(true);     // but it's kept on the device

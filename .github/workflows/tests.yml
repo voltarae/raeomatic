@@ -32,3 +32,19 @@ jobs:
         with:
           name: test-results
           path: tests/test-results
+
+  selfhost:
+    name: Self-host save places (PHP file and WordPress plugin)
+    runs-on: ubuntu-24.04   # has PHP 8.3
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: The one PHP file
+        run: node --test selfhost/test/php-save.test.mjs
+      - name: The WordPress plugin, on a throwaway WordPress
+        run: |
+          sudo apt-get install -y php-sqlite3 >/dev/null 2>&1 || true
+          bash selfhost/test/run-wp.sh
