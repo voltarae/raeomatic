@@ -2,7 +2,8 @@
 //  - The page itself is fetched fresh whenever there's a connection, so an update shows up the next
 //    time the game is opened. With no connection, or a very slow one, the kept copy opens instead.
 //  - Fonts, icons and the manifest are served from the kept copy and refreshed in the background.
-// Your sky never passes through here: it lives in the browser's localStorage.
+// Your sky never passes through here: it lives in the browser's localStorage, and saves to an account or a save
+// place go straight to it.
 //  - The Constellation library is fetched fresh when there's a connection, and kept for when there isn't.
 const CACHE = "goal-galaxy-shell-v1";
 const SHELL = [
@@ -29,6 +30,9 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  // Saves go straight to the save place, never through the kept copies: a call with the device pass, or anything
+  // outside the game's own folder (the arcade's /index.php?rest_route=…, a WordPress site's API).
+  if (req.headers.has("X-Starmatic-Token") || !url.href.startsWith(self.registration.scope) || url.pathname.endsWith(".php")) return;
   const isPage = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
   e.respondWith(isPage ? page(req) : url.pathname.includes("/constellations/") ? fresh(req) : kept(req));
 });

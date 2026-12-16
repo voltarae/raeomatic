@@ -27,12 +27,22 @@ It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain th
   added (id, version), so adding one twice changes nothing and a newer version shows "Update ready". "Make your
   own" shares only the goal, galaxies, stars and snacks: never progress, grades, classes, the study log or
   pictures. After a merge, `constellations-index.yml` rebuilds `index.json` on `main`.
-- Raeomatic accounts are optional: skies saved on voltarae.com (WordPress, in the voltarae.com repo under
-  `themes/volta/starmatic/`, API `/wp-json/starmatic/v1/`). Connecting sends the player to
-  `/starmatic/connect/`, which comes back with a device pass in the address (`#stm_token=…`); the game sends it
-  as `X-Starmatic-Token`. Saves carry `base` (the version this copy started from); a `409` means another device
-  saved first, and the player chooses. Nothing may be sent to voltarae.com before a player connects.
-  Google Drive was removed: Volta doesn't want players' skies in Google.
+- Raeomatic accounts are optional. By default they're Volta's Arcade accounts (arcade.voltarae.com, WordPress, in the
+  voltarae/volta-arcade repo, `wp/mu-plugins/arcade-accounts/starmatic.php`): API
+  `/index.php?rest_route=/starmatic/v1/`, connect page `/index.php?arcade=skylink`, which comes back with a device pass
+  in the address (`#stm_token=…`); the game sends it in `X-Starmatic-Token`. Saves carry the version they started
+  from, and a 409 means another device saved since: nothing is overwritten, the player chooses. Nothing may be sent
+  to a save place before a player connects. voltarae.com no longer has Raeomatic accounts (Volta keeps her site for
+  herself); only the Support page is still there.
+- `window.STARMATIC_SERVER` ({kind "account"|"password", api, connect, page, name}) points a copy of the game at
+  another save place; `window.STARMATIC_ACCOUNT` (a WordPress site's address) still works for older copies. Self-host
+  options are in `selfhost/` (README, the one PHP file, the WordPress plugin; `tools/build_selfhost.py` makes their
+  zips, `node --test selfhost/test/php-save.test.mjs` and `selfhost/test/run-wp.sh` test them). Every save place
+  answers the same API, described at the end of `selfhost/README.md`; change them together.
+- The service worker never handles saves: a request with `X-Starmatic-Token`, outside the game's folder, or to a
+  `.php` file goes straight to the network.
+- Google Drive was removed: Volta doesn't want players' skies in Google. A player's own GitHub repo is the next
+  self-host option she wants; Drive maybe last, and only as the player's own choice.
 - No pop-ups: forms and details open as their own page through `openSheet()`. Write a page with its buttons in a
   last `.actions` row; they move into the bar at the top (Cancel/Close become Back, an `id` ending `-del` stays
   at the bottom). Buttons and fields are at least 44px tall. Volta plays on an iPad and a phone.

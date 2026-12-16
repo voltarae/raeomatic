@@ -21,7 +21,7 @@
      The names Raeomatic and Starla and the logo are Volta Rae's: a changed version needs its own names.
      One self-contained page: everything runs in the visitor's browser. Your sky is kept in this
      browser (localStorage) and can be saved to / opened from a .json file. Nothing is sent anywhere
-     unless you connect a Starmatic account (voltarae.com), and nothing loads from other sites except
+     unless you connect a Raeomatic account (Volta's Arcade, or your own save place), and nothing loads from other sites except
      the two fonts beside this file. -->
 <style>
 @font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(fonts/bebas-neue-latin-400-normal.woff2) format('woff2')}
@@ -2782,41 +2782,88 @@ async function safeRescue(){
 }
 
 // ---------------- Raeomatic account (optional) ----------------
-// A free Raeomatic account on voltarae.com keeps your skies there, so they open on any device. The game
-// stays one page on this site: connecting sends you to voltarae.com to log in or sign up, and you come back
-// with a pass for this device (kept in this browser, until you disconnect or sign the device out from your
-// account page). Every change is saved here first; while connected it's sent a few seconds later, or when
-// the connection comes back. If another device saved the same sky since, nothing is overwritten: you choose.
-// Nothing is sent to voltarae.com unless you connect.
-const ACCT = String(window.STARMATIC_ACCOUNT || "https://voltarae.com").replace(/\/+$/, "");
+// A free account keeps your skies on a server, so they open on any device. By default that's your Volta's Arcade
+// account (arcade.voltarae.com), where all of Volta's learning games keep their saves. Someone who runs their own
+// copy of Raeomatic can point it at their own save place instead (selfhost/README.md):
+//   window.STARMATIC_SERVER = {kind, api, connect, page, name}, set in a <script> before this one, where
+//     kind     "account": connecting goes to the server's connect page to log in, and comes back with a device pass
+//              "password": the player types the save place's password here (one PHP file, selfhost/php/)
+//     api      where the saves API is, ending in /starmatic/v1/ (a ?query is fine: paths are added to it)
+//     connect  the connect page (kind "account")
+//     page     the account page ("Manage my account"), if there is one
+//     name     what the save place is called in sentences ("your Volta's Arcade account")
+//   window.STARMATIC_ACCOUNT = "<site>" still works too: a WordPress site with /starmatic/connect/ and /wp-json/.
+// The game stays one page on its own site. Every change is saved here first; while connected it's sent a few
+// seconds later, or when the connection comes back. If another device saved the same sky since, nothing is
+// overwritten: you choose. Nothing is sent to the save place unless you connect.
+const ARCADE = "https://arcade.voltarae.com";
+function acctServer(){
+  const w = window, clean = u => typeof u === "string" && /^https?:\/\//.test(u) ? u : "";
+  const s = w.STARMATIC_SERVER;
+  if (s && typeof s === "object" && clean(s.api)) return {kind:s.kind === "password" ? "password" : "account", api:s.api, connect:clean(s.connect),
+    page:clean(s.page), name:typeof s.name === "string" && s.name.trim() ? s.name.trim().slice(0, 80) : "your Raeomatic save place"};
+  if (typeof w.STARMATIC_ACCOUNT === "string" && clean(w.STARMATIC_ACCOUNT)){
+    const b = w.STARMATIC_ACCOUNT.replace(/\/+$/, "");
+    return {kind:"account", api:b + "/wp-json/starmatic/v1/", connect:b + "/starmatic/connect/", page:b + "/starmatic/account/",
+      name:b === "https://voltarae.com" ? "your Raeomatic account" : "your Volta\u2019s Arcade account"};
+  }
+  return {kind:"account", api:ARCADE + "/index.php?rest_route=/starmatic/v1/", connect:ARCADE + "/index.php?arcade=skylink",
+    page:ARCADE + "/index.php?arcade=account#starmatic", name:"your Volta\u2019s Arcade account"};
+}
+const SERVER = acctServer();
+// The address of one API call: "skies/3?meta=1" added to the api address, which may already have a ?query.
+function acctUrl(path){
+  const [p, q] = String(path).split("?"), base = SERVER.api;
+  return base + p + (q ? (base.includes("?") ? "&" : "?") + q : "");
+}
 const ACCT_TOKEN = "goal-galaxy-acct-token", ACCT_STATE = "goal-galaxy-acct-state";
 const acctSet = () => meta().acct || null;     // {name, sky: the account's sky id this device saves to (0: a new one on the next save), rev, title, savedAt}
 const acctToken = () => { try { return localStorage.getItem(ACCT_TOKEN) || ""; } catch(err){ return ""; } };
 const acctPatch = p => setMeta({acct:{...(acctSet() || {}), ...p}});
-const acctPage = () => ACCT + "/starmatic/account/";
+const acctPage = () => SERVER.page;
+const acctName = () => SERVER.name;
+const acctWho = n => SERVER.kind === "password" ? `Connected to ${esc(n)}` : `Connected as ${esc(n)}`;
+const acctManage = () => SERVER.kind === "password" ? "Open my save place ↗" : "Manage my account ↗";
 function deviceName(){
   const u = navigator.userAgent, ipad = /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
   const kind = ipad ? "iPad" : /iPhone/.test(u) ? "iPhone" : /Android/.test(u) ? "Android" : /Mac/.test(u) ? "Mac" : /Windows/.test(u) ? "Windows" : /CrOS/.test(u) ? "Chromebook" : "Computer";
   const app = isApp() ? "home-screen app" : /Edg\//.test(u) ? "Edge" : /Firefox\//.test(u) ? "Firefox" : /Chrome\/|CriOS/.test(u) ? "Chrome" : /Safari\//.test(u) ? "Safari" : "browser";
   return `${kind}, ${app}`;
 }
+let acctAskPass = false;                         // a password save place: show the password box when the Save sheet opens
 function acctConnect(){
+  if (SERVER.kind === "password"){ acctAskPass = true; return fileSheet(); }
   const state = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
   try { localStorage.setItem(ACCT_STATE, state); } catch(err){}
-  location.assign(ACCT + "/starmatic/connect/?" + new URLSearchParams({return:location.origin + location.pathname.replace(/index\.html$/, ""), state, device:deviceName()}));
+  const u = new URL(SERVER.connect);
+  for (const [k, v] of Object.entries({return:location.origin + location.pathname.replace(/index\.html$/, ""), state, device:deviceName()})) u.searchParams.set(k, v);
+  location.assign(u.href);
 }
-// Coming back from voltarae.com, the address ends in #stm_token=…&stm_state=…&stm_name=…
+// The device has a pass now: keep it, and keep saving to the same sky if it's the same account.
+function acctLinked(token, name){
+  try { localStorage.setItem(ACCT_TOKEN, token); } catch(err){ return false; }
+  const was = acctSet();
+  setMeta({acct:{name:name || "", sky:was && (!was.name || was.name === name) ? was.sky : null, rev:was ? was.rev : 0, title:was ? was.title : "", savedAt:was ? was.savedAt : null}});
+  acctClash = null; acctAskPass = false;
+  return true;
+}
+// A password save place (selfhost/php/starmatic-save.php): the password goes to it once and a device pass comes back.
+async function acctPassword(pass){
+  let r, j = null;
+  try { r = await fetch(acctUrl("connect"), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({password:pass, device:deviceName()})}); }
+  catch(err){ throw new Error("Couldn't reach the save place. Check the connection and try again."); }
+  try { j = await r.json(); } catch(err){}
+  if (!r.ok || !j || !j.token) throw new Error((j && j.message) || `The save place answered ${r.status}.`);
+  if (!acctLinked(j.token, j.name || "")) throw new Error("This browser won't keep the pass. Try another browser.");
+}
+// Coming back from the connect page, the address ends in #stm_token=…&stm_state=…&stm_name=…
 function acctReturn(){
   if (!/(^#|&)stm_token=/.test(location.hash)) return "";
   const p = new URLSearchParams(location.hash.slice(1)); let want = "";
   try { want = localStorage.getItem(ACCT_STATE); localStorage.removeItem(ACCT_STATE); } catch(err){}
   history.replaceState(null, "", location.pathname + location.search);
   if (!want || p.get("stm_state") !== want) return "";
-  try { localStorage.setItem(ACCT_TOKEN, p.get("stm_token")); } catch(err){ return ""; }
-  const was = acctSet();
-  setMeta({acct:{name:p.get("stm_name") || "", sky:was && (!was.name || was.name === p.get("stm_name")) ? was.sky : null, rev:was ? was.rev : 0, title:was ? was.title : "", savedAt:was ? was.savedAt : null}});
-  acctClash = null;
-  return "connected";
+  return acctLinked(p.get("stm_token"), p.get("stm_name") || "") ? "connected" : "";
 }
 // The account page's Play button opens Raeomatic with ?stm_sky=<id>
 function acctAsked(){
@@ -2827,9 +2874,9 @@ function acctAsked(){
 }
 function acctOff(){ try { localStorage.removeItem(ACCT_TOKEN); } catch(err){} setMeta({acct:null}); acctClash = null; }
 async function acctFetch(path, method = "GET", body){
-  const out = () => Object.assign(new Error("This device was signed out of your Raeomatic account."), {signedOut:true});
+  const out = () => Object.assign(new Error(`This device was signed out of ${acctName()}.`), {signedOut:true});
   const token = acctToken(); if (!token) throw out();
-  const r = await fetch(`${ACCT}/wp-json/starmatic/v1/${path}`, {method, headers:{"X-Starmatic-Token":token, "Content-Type":"application/json"}, body:body === undefined ? undefined : JSON.stringify(body)});
+  const r = await fetch(acctUrl(path), {method, headers:{"X-Starmatic-Token":token, "Content-Type":"application/json"}, body:body === undefined ? undefined : JSON.stringify(body)});
   let j = null; try { j = await r.json(); } catch(err){}
   if (r.status === 401){ try { localStorage.removeItem(ACCT_TOKEN); } catch(err){} throw out(); }
   if (r.status === 409 && j && j.sky) return {clash:j.sky};
@@ -2867,9 +2914,9 @@ function acctSoon(){
 }
 function acctNote(){
   const st = acctSet(); if (!st || S.example) return "";
-  if (!navigator.onLine) return `<div class="note"><span>📴 You're offline. Everything is saved on this device${acctPending() ? ", and your latest changes go to your Raeomatic account when you're back online" : ""}.</span></div>`;
+  if (!navigator.onLine) return `<div class="note"><span>📴 You're offline. Everything is saved on this device${acctPending() ? `, and your latest changes go to ${esc(acctName())} when you're back online` : ""}.</span></div>`;
   if (acctClash) return `<div class="note"><span>☁️ Your account has a newer copy of this sky${acctClash.device ? ` from ${esc(acctClash.device)}` : ""}. Nothing has been overwritten.</span><button class="fill" data-view="file">Choose</button></div>`;
-  if (!acctToken()) return `<div class="note"><span>☁️ This device was signed out of your Raeomatic account, so changes stay here for now.</span><span class="actions"><button class="plain" data-act="acct-off">Turn off</button><button class="fill" data-act="acct-connect">Connect again</button></span></div>`;
+  if (!acctToken()) return `<div class="note"><span>☁️ This device was signed out of ${esc(acctName())}, so changes stay here for now.</span><span class="actions"><button class="plain" data-act="acct-off">Turn off</button><button class="fill" data-act="acct-connect">Connect again</button></span></div>`;
   return "";
 }
 // The account part of the Save sheet.
@@ -2877,12 +2924,18 @@ async function acctPanel(el, changed){
   const st = acctSet(), again = () => acctPanel(el, changed);
   const draw = (text, buttons, extra = "") => {
     if (changed) changed();
+    if (!acctPage()) buttons = buttons.filter(([id]) => id !== "manage");
     el.innerHTML = `<p class="sub">${text}</p>${extra}<div class="actions" style="justify-content:flex-start">${buttons.map(([id, label, fill]) => id === "manage" ? `<a class="plain btnlink" href="${esc(acctPage())}" target="_blank" rel="noopener">${label}</a>` : `<button class="${fill ? "fill" : "plain"}" data-a="${id}">${label}</button>`).join("")}</div><p class="err" data-a-err role="alert"></p>`;
+    const pw = el.querySelector("#x-acct-pass"), go = el.querySelector('[data-a="pass"]');
+    if (pw && go){ pw.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); go.click(); } }; setTimeout(() => pw.focus(), 0); }
     el.querySelectorAll("[data-a]").forEach(b => { const id = b.dataset.a, fn = acts[id.split(":")[0]]; if (fn) b.onclick = async () => {
       b.disabled = true; try { await fn(b, id.split(":")[1]); if (b.isConnected) b.disabled = false; } catch(err){ if (err.signedOut) return again(); el.querySelector("[data-a-err]").textContent = err.message; b.disabled = false; } }; });
   };
   const acts = {
-    connect: acctConnect,
+    connect: async () => { if (SERVER.kind === "password"){ acctAskPass = true; return again(); } acctConnect(); },
+    pass: async () => { const box = el.querySelector("#x-acct-pass"); if (!box.value){ box.focus(); throw new Error("Type the save place's password."); }
+      await acctPassword(box.value); box.value = ""; render(); again(); },
+    nopass: async () => { acctAskPass = false; again(); },
     off: b => armed(b, "Tap again to disconnect", () => { acctOff(); render(); again(); }),
     save: async () => { await acctSave(); render(); again(); },
     pick: async () => { acctPatch({sky:null}); again(); },
@@ -2892,9 +2945,16 @@ async function acctPanel(el, changed){
     keep: async () => { await acctSave(acctClash.rev); render(); again(); },
     add: async () => { const c = acctClash; safeCopy("Before adding your account's copy"); const n = mergeSky(readIncoming(JSON.stringify(c.data)).sky); commit(); await acctSave(c.rev); closeSheet(); render(); toast(tally(n) ? `🌌 Added ${tally(n)}` : "☁️ Your sky already had everything in your account's copy"); },
   };
-  if (!st) return draw("Keep your skies in a free Raeomatic account on voltarae.com and open them on any device. Your sky is still saved on this device too, and works offline.", [["connect", "Connect my account", true]],
-    `<p class="sub" style="margin-top:0">No account yet? You can make one on the next page: it takes a minute, with a code sent to your email.</p>`);
-  if (!acctToken()) return draw(`This device was signed out of your account${st.name ? ` (${esc(st.name)})` : ""}. Changes stay on this device until you connect again.`, [["off", "Turn off"], ["connect", "Connect again", true]]);
+  if (SERVER.kind === "password" && (acctAskPass || (st && !acctToken())) && !acctClash)
+    return draw(`Type the password for ${esc(acctName())}. It's sent there once, and this device gets its own pass, so you won't type it again here.`,
+      st ? [["off", "Turn off"], ["pass", "Connect", true]] : [["nopass", "Not now"], ["pass", "Connect", true]],
+      `<label>Password<input id="x-acct-pass" type="password" autocomplete="current-password" enterkeyhint="go"></label>`);
+  if (!st) return draw(SERVER.kind === "password"
+      ? `Keep your skies in ${esc(acctName())} and open them on any device. Your sky is still saved on this device too, and works offline.`
+      : `Keep your skies in ${esc(acctName())}. It's free, and your skies open on any device. Your sky is still saved on this device too, and works offline.`,
+    [["connect", SERVER.kind === "password" ? "Connect" : "Connect my account", true]],
+    SERVER.kind === "password" ? "" : `<p class="sub" style="margin-top:0">No account yet? You can make one on the next page: it takes a minute, with a code sent to your email.</p>`);
+  if (!acctToken()) return draw(`This device was signed out of ${esc(acctName())}${st.name ? ` (${esc(st.name)})` : ""}. Changes stay on this device until you connect again.`, [["off", "Turn off"], ["connect", "Connect again", true]]);
   if (acctClash) return draw(`Your account has a copy of “${esc(acctClash.title)}” saved ${esc(when(acctClash.updated * 1000))}${acctClash.device ? ` from ${esc(acctClash.device)}` : ""} that this device hasn't opened. Nothing has been overwritten.`,
     [["keep", "Keep this device's"], ["add", "Add it to my sky"], ["take", "Open the account's copy", true]]);
   if (st.sky == null){
@@ -2902,15 +2962,15 @@ async function acctPanel(el, changed){
     let me; try { me = await acctFetch("me"); } catch(err){ if (err.signedOut) return again(); return draw(esc(err.message), [["off", "Turn off"], ["pick", "Try again", true]]); }
     if (!me.skies.length){
       if (hasSky()){ acctPatch({sky:0}); await acctSave(); render(); return again(); }
-      acctPatch({sky:0}); return draw(`Connected as ${esc(me.name)}. Your sky will be saved to your account once you start it.`, [["manage", "Manage my account ↗"], ["off", "Disconnect"]]);
+      acctPatch({sky:0}); return draw(`${acctWho(me.name)}. Your sky will be saved to your account once you start it.`, [["manage", acctManage()], ["off", "Disconnect"]]);
     }
     const list = me.skies.map(s => `<li><span><b>${esc(s.title)}</b><br><span class="sub">${s.orbit ? `🤖 ${esc(s.orbit)} · ` : ""}${s.galaxies} galax${s.galaxies === 1 ? "y" : "ies"} · saved ${esc(when(s.updated * 1000))}</span></span><button class="fill" data-a="open:${s.id}">Open</button></li>`).join("");
-    return draw(`Connected as ${esc(me.name)}. Your account has ${me.skies.length} sk${me.skies.length === 1 ? "y" : "ies"}. Open one here${hasSky() ? ", or save the sky on this device as a new one" : ""}.`,
+    return draw(`${acctWho(me.name)}. Your account has ${me.skies.length} sk${me.skies.length === 1 ? "y" : "ies"}. Open one here${hasSky() ? ", or save the sky on this device as a new one" : ""}.`,
       hasSky() ? [["newsky", "Save this sky as a new one"], ["off", "Disconnect"]] : [["off", "Disconnect"]], `<ul class="acct-list">${list}</ul>`);
   }
   const pend = acctPending();
-  draw(`Connected as ${esc(st.name)}. This device saves to “${esc(st.title || S.goal.title || "My sky")}”${st.savedAt ? `, last saved ${esc(when(st.savedAt))}` : ""}.${pend ? " Your latest changes are waiting to go up." : ""} Changes are sent a few seconds after you make them.`,
-    [["save", "Save now", true], ["pick", "Switch sky"], ["manage", "Manage my account ↗"], ["off", "Disconnect"]]);
+  draw(`${acctWho(st.name)}. This device saves to “${esc(st.title || S.goal.title || "My sky")}”${st.savedAt ? `, last saved ${esc(when(st.savedAt))}` : ""}.${pend ? " Your latest changes are waiting to go up." : ""} Changes are sent a few seconds after you make them.`,
+    [["save", "Save now", true], ["pick", "Switch sky"], ["manage", acctManage()], ["off", "Disconnect"]]);
 }
 // At start, and when the connection comes back: is the account's copy newer than this device's?
 async function acctCheck(){
@@ -2935,7 +2995,7 @@ function fileSheet(){
     <p class="sub" id="x-last" style="margin:0"></p>
     <label>Sky file<textarea id="x-text" rows="7" placeholder="Paste a saved file here to open it…">${esc(text)}</textarea></label>
     <label>Or open a .json file<input id="x-file" type="file" accept=".json,.txt,application/json,text/plain"></label>
-    <details ${acctSet() ? "open" : ""} id="x-acct-box"><summary>☁️ Raeomatic account</summary><div id="x-acct"></div></details>
+    <details ${acctSet() || acctAskPass ? "open" : ""} id="x-acct-box"><summary>☁️ ${SERVER.kind === "password" ? "Save place" : "Raeomatic account"}</summary><div id="x-acct"></div></details>
     <details id="x-hist"><summary>🕓 History</summary>
       <p class="sub">The last 30 copies of your sky are kept in this browser: one before anything is opened or added, and one about every ten minutes while you play. Bring one back if something goes wrong.</p>
       <div id="x-hist-list" class="sub"></div>
@@ -4605,7 +4665,7 @@ let bannerT; function banner(big, small){ const b = $("#banner"); b.innerHTML = 
 
 // ---------------- Start ----------------
 (function start(){
-  const back = acctReturn(), asked = acctAsked();   // back: "connected" when the page has just come back from voltarae.com
+  const back = acctReturn(), asked = acctAsked();   // back: "connected" when the page has just come back from the connect page
   const cst = cstAsked();                            // a Constellation link: ?c=<id>, ?constellations or #cst=…
   S = load() || exampleSky();
   if (!S.example && !S.goal.title && !S.galaxies.length && S.courses.length) view = "classes";
@@ -4630,7 +4690,7 @@ let bannerT; function banner(big, small){ const b = $("#banner"); b.innerHTML = 
 addEventListener("hashchange", () => { const pk = pocketAsked(); if (pk && $("#sheet").hidden) pocketOpen(pk); });
 // Losing and finding the connection. The sky is saved on this device either way.
 addEventListener("offline", () => { render(); toast("📴 Offline. Everything still saves on this device."); });
-addEventListener("online", () => { render(); if (acctSet() && acctToken() && !acctClash){ acctCheck(); if (acctPending()) toast("☁️ Back online. Sending your changes to your Raeomatic account."); } });
+addEventListener("online", () => { render(); if (acctSet() && acctToken() && !acctClash){ acctCheck(); if (acctPending()) toast(`☁️ Back online. Sending your changes to ${acctName()}.`); } });
 
 </script>
 </body>
