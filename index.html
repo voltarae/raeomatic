@@ -599,6 +599,221 @@ body.paged .pk-fab{display:none}
 .pk-dp[data-k="up"]{grid-area:1/2}.pk-dp[data-k="prev"]{grid-area:2/1}.pk-dp[data-k="nxt"]{grid-area:2/3}.pk-dp[data-k="dn"]{grid-area:3/2}
 .pk-hub{grid-area:2/2;place-self:center;position:relative;z-index:1;width:calc(var(--dp) * .55);height:calc(var(--dp) * .55);border-radius:50%;background:radial-gradient(circle at 40% 35%,#333,#0b0b0b);box-shadow:inset 0 2px 3px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.18)}
 @media (prefers-reduced-motion:reduce){.pk-key{transition:none}}
+/* six screens on Starla's menu, like Amp's */
+#pk .pk-menu{grid-template-columns:repeat(6,1fr)}
+#pk .pk-mi .pix{width:24px;height:24px}
+/* ===== the see-through case: a circuit board with its microchip inside (after the Virtual Foster Pet) ===== */
+#pk .pk-device.is-clear{background:transparent;overflow:visible}
+/* solid versions of the two colors that were only clear before */
+#pk .s-purple{background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.6),transparent 70%),linear-gradient(150deg,#e3d4f7,#9a74d0 42%,#5d3f8c)}
+#pk .board,#pk .tint{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden}
+#pk .board{z-index:0;background:   repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 12px),   repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 12px),   radial-gradient(ellipse at 50% 30%,#3d9a5c,#1e5e36 75%)}
+#pk .board .traces{position:absolute;inset:0;width:100%;height:100%}
+#pk .tint{z-index:1;--a:rgba(167,123,216,.38);--b:rgba(70,40,110,.55);background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.6),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.35),var(--a) 45%,var(--b))}
+#pk .c-night .tint{--a:rgba(40,100,150,.4);--b:rgba(5,20,30,.65)}
+#pk .c-teal .tint{--a:rgba(19,154,147,.4);--b:rgba(8,80,76,.6)}
+#pk .c-pink .tint{--a:rgba(255,127,192,.4);--b:rgba(194,69,127,.6)}
+#pk .c-smoke .tint{--a:rgba(150,160,175,.22);--b:rgba(30,34,44,.4)}
+#pk .c-bolt .tint{--a:rgba(255,210,63,.42);--b:rgba(233,169,42,.6)}
+#pk .c-ink .tint{--a:rgba(40,40,40,.4);--b:rgba(0,0,0,.6)}
+#pk .c-blue .tint{--a:rgba(111,179,192,.42);--b:rgba(45,105,118,.6)}
+#pk .pk-device.is-clear>:not(.board):not(.tint){position:relative;z-index:2}
+#pk .pk-device.is-clear::before{z-index:3}
+/* the microchip sits under the keychain loop, where the case is clearest */
+#pk .chip{position:absolute;top:7px;left:50%;width:50px;height:20px;margin-left:-25px;border-radius:3px;background:linear-gradient(160deg,#3a3a3a,#0c0c0c);box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,255,255,.25),0 2px 2px rgba(0,0,0,.5)}
+#pk .chip::before{content:"";position:absolute;left:4px;top:4px;width:4px;height:4px;border-radius:50%;background:#555}
+#pk .chip::after{content:"";position:absolute;left:-1px;right:-1px;top:-4px;bottom:-4px;background:repeating-linear-gradient(90deg,transparent 0 4px,#cfd3d8 4px 7px,transparent 7px 9px) top/100% 3px no-repeat,repeating-linear-gradient(90deg,transparent 0 4px,#cfd3d8 4px 7px,transparent 7px 9px) bottom/100% 3px no-repeat;z-index:-1}
+#pk .chip .pins{position:absolute;top:2px;bottom:2px;width:4px;background:repeating-linear-gradient(180deg,#cfd3d8 0 3px,transparent 3px 5px)}
+#pk .chip .pins.l{left:-4px}
+#pk .chip .pins.r{right:-4px}
+#pk .chip b{position:absolute;inset:0;display:grid;place-items:center}
+#pk .chip .cb{width:12px;height:12px;color:#ffd23f;fill:#ffd23f;stroke-width:1.5}
+#pk .cap{position:absolute;bottom:6px;left:26%;width:12px;height:14px;border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#1c4fa3,#4f8be0 45%,#163f86);box-shadow:0 0 0 1px #0a1d40}
+#pk .res{position:absolute;bottom:9px;right:24%;width:20px;height:7px;border-radius:3px;background:linear-gradient(90deg,#c9322b 0 25%,#e6c45c 25% 35%,#c9322b 35% 55%,#222 55% 65%,#c9322b 65%);box-shadow:0 0 0 1px #5a1410}
+#pk .res::before,#pk .res::after{content:"";position:absolute;top:3px;width:6px;height:1px;background:#cfd3d8}
+#pk .res::before{left:-6px}
+#pk .res::after{right:-6px}
+/* ===== the screens ===== */
+#pk .scr .pix{display:inline-block;width:18px;height:18px;vertical-align:-3px;flex:none;image-rendering:pixelated}
+#pk .scr .li{width:18px;height:18px;flex:none;vertical-align:-4px}
+#pk .pips{display:flex;justify-content:space-between;gap:4px;margin:0 0 2px}
+#pk .pip{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;font:400 13px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.08em}
+#pk .pip>span{display:flex;gap:2px;margin-top:2px}
+#pk .pip i{width:8px;height:8px;border:1.5px solid #1f2618;background:transparent}
+#pk .pip i.on{background:#1f2618}
+#pk .pip.low b{color:#a3241c}
+#pk .pip.low i.on{background:#a3241c;border-color:#a3241c}
+#pk .stage{position:relative;display:flex;justify-content:center;align-items:center;height:116px;border-radius:10px}
+#pk .stage.dark{background:#5d6649}
+#pk .petbtn{padding:0;border:0;background:transparent;cursor:pointer;border-radius:12px;line-height:0}
+#pk .petbtn:focus-visible{outline:3px solid #1f2618;outline-offset:2px}
+#pk .petbtn .pix.starla{width:auto;height:108px}
+#pk .petbtn .zap-face{width:108px;height:108px}
+#pk .bub{position:absolute;top:0;left:calc(50% + 38px);margin:0!important;display:grid;place-items:center;width:44px;height:40px;background:#fff;border:2px solid #1f2618;border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#pk .bub::before{content:"";position:absolute;left:4px;bottom:-9px;width:12px;height:10px;background:#fff;border-left:2px solid #1f2618;border-bottom:2px solid #1f2618;transform:skewX(35deg);clip-path:polygon(0 0,100% 0,0 100%)}
+#pk .bub .pix{width:26px;height:26px}
+#pk .bub .bi{width:24px;height:24px;color:#1f2618}
+#pk .zz{position:absolute;top:8px;left:calc(50% - 70px);color:#e5ecc8}
+#pk .zz .li{width:22px;height:22px}
+#pk .pk-name,#pk .vz-name{text-align:center;margin:.2rem 0 .3rem!important}
+#pk .dyk p{margin:.2rem 0}
+#pk .homeacts{display:flex;flex-wrap:wrap;justify-content:center}
+#pk .lcd-dark{filter:brightness(.72) saturate(.8)}
+#pk .types{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:.3rem 0}
+#pk .ty{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;padding:4px 2px;border:2px solid #1f2618;border-radius:6px;background:rgba(255,255,255,.5);font:700 10.5px/1.05 'Courier Prime',monospace;text-align:center;cursor:pointer}
+#pk .ty .pix{width:22px;height:22px}
+#pk .ty.on{background:#1f2618;color:#fff}
+#pk .ty:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 5px #111}
+#pk .kindwhat{margin:.1rem 0 .3rem!important;font-weight:700}
+#pk .fl{display:block;margin:.35rem 0;font-weight:700;font-size:13px}
+#pk .fl input,#pk .fl select,#pk .fl textarea,#pk .addown input{display:block;width:100%;margin-top:2px;min-height:40px;padding:.35rem .45rem;border:2px solid #1f2618;border-radius:6px;background:#fff;color:#111;font:400 16px/1.3 'Courier Prime',monospace}
+#pk .fl textarea{resize:vertical}
+#pk .pick{margin:.1rem 0 .35rem}
+#pk .pick .pickb{display:flex;width:100%;margin:0;justify-content:space-between;gap:.4rem}
+#pk .pick .pickb b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pk .pick .pkl{font-size:12px;opacity:.8}
+#pk .pickl{list-style:none;margin:.25rem 0 0;padding:.2rem;border:2px solid #1f2618;border-radius:6px;background:rgba(255,255,255,.6)}
+#pk .pickl li{margin:0}
+#pk .pickl .picko{display:flex;width:100%;margin:.1rem 0}
+#pk .pickl .picko[aria-current="true"]{background:#1f2618;color:#fff}
+#pk .pkx{display:inline-block;width:1em}
+#pk .talk{display:flex;align-items:center;gap:.3rem;opacity:.9}
+#pk .err{margin:.1rem 0!important;color:#a3241c;font-weight:700;font-size:13px}
+#pk .err:empty{display:none}
+#pk .kick{margin:.1rem 0!important;font:400 14px/1.1 'Bebas Neue',Impact,sans-serif;letter-spacing:.1em;opacity:.85}
+#pk .bigl{display:block;font:400 24px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em;margin:.2rem 0 .1rem}
+#pk .qmeta{display:flex;align-items:center;gap:.35rem;font-size:12.5px;font-weight:700}
+#pk .qmeta>span:not(.dots){flex:1;min-width:0}
+#pk .dots{display:inline-flex;gap:3px}
+#pk .dots i{width:9px;height:9px;border:1.5px solid #1f2618;border-radius:50%}
+#pk .dots i.now{background:#f6c35a}
+#pk .dots i.ok{background:#1f2618}
+#pk .dots i.no{background:#fff;border-style:dashed}
+#pk .qq{font-weight:700;font-size:15px;margin:.4rem 0!important}
+#pk .opts{display:flex;flex-direction:column}
+#pk .opts .opt{width:100%;justify-content:flex-start}
+#pk .opt.right{background:#1f2618!important;color:#fff!important}
+#pk .opt.wrong{text-decoration:line-through;opacity:.7}
+#pk .opt.used{opacity:.45}
+#pk .qlist{margin:.2rem 0 .3rem;padding-left:1.2rem}
+#pk .gap{display:inline-block;padding:0 .3rem;border:2px dashed #1f2618;border-radius:4px}
+#pk .slots{margin:.2rem 0 .3rem;padding-left:1.4rem}
+#pk .slots li{min-height:1.4em;border-bottom:1px dashed #1f2618}
+#pk .way{background:rgba(255,255,255,.6);border:2px solid #1f2618;border-radius:6px;padding:.35rem .45rem}
+#pk .fb{font-weight:700}
+#pk .big{font:400 44px/1 'Bebas Neue',Impact,sans-serif;text-align:center;margin:.3rem 0!important}
+#pk .mem .stars{display:inline-flex;gap:1px}
+#pk .mem .stars .pix{width:13px;height:13px}
+#pk .pk-card.late{border-left:6px solid #a3241c}
+#pk .qt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem .5rem}
+#pk .tag{padding:2px 6px 1px;border-radius:4px;background:#a3241c;color:#fff;font:400 14px/1.1 'Bebas Neue',Impact,sans-serif;letter-spacing:.08em}
+#pk .when{font-size:13px;font-weight:700}
+#pk .pts input{max-width:9rem}
+#pk .chks{list-style:none;margin:.2rem 0 .4rem;padding:0}
+#pk .chk{display:flex;align-items:center;gap:.45rem;min-height:44px;border-bottom:1px dashed #1f2618}
+#pk .chk .box{display:grid;place-items:center;width:30px;height:30px;flex:none;padding:0;border:2.5px solid #1f2618;border-radius:6px;background:#fff;cursor:pointer}
+#pk .chk .box .li{width:20px;height:20px;stroke-width:3}
+#pk .chk.done .box{background:#1f2618;color:#fff}
+#pk .chk.done .mt{text-decoration:line-through;opacity:.75}
+#pk .chk .mt{flex:1;min-width:0;font-weight:700;font-size:14px}
+#pk .chk .box:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 5px #111}
+#pk .chk .sm,#pk .addown button{min-height:36px!important;margin:0!important;padding:.25rem .45rem!important}
+#pk .cnt{white-space:nowrap}
+#pk .studyf{display:grid;grid-template-columns:1fr 5.5rem;gap:0 .4rem;align-items:end;padding:.2rem 0 .3rem;border-bottom:1px dashed #1f2618}
+#pk .studyf .pk-btn{grid-column:1 / -1}
+#pk .addown{display:flex;gap:.35rem;align-items:center}
+#pk .addown input{margin:0;flex:1;min-width:0}
+#pk .tiles{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:.3rem 0}
+#pk .tile{display:flex;flex-direction:column;align-items:center;margin:0!important;padding:.3rem .2rem;border:2px solid #1f2618;border-radius:6px;background:rgba(255,255,255,.5);text-align:center}
+#pk .tile b{font:400 24px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.04em}
+#pk .tile span{font-size:11.5px;font-weight:700;line-height:1.1}
+#pk .grow{display:grid;grid-template-columns:1fr auto;gap:2px .4rem;align-items:center;padding:.3rem 0;border-bottom:1px dashed #1f2618}
+#pk .grow .gname{font-weight:700}
+#pk .grow .pbar{grid-column:1 / -1}
+#pk .pbar{display:block;height:10px;border:2px solid #1f2618;background:#eef2dc}
+#pk .pbar i{display:block;height:100%;background:#1f2618}
+#pk .done .pk-row>span:first-child,#pk .done .vz-row>span:first-child{flex:1;min-width:0}
+#pk .done .pk-small,#pk .done .vz-small{white-space:nowrap}
+/* the menu under the keychain: folded by default, opens on click or Enter */
+#pk .pk-dock.dockm{flex-direction:column;align-items:stretch}
+#pk .dtog{min-height:44px!important;justify-content:flex-start!important;padding:.3rem .6rem!important}
+#pk .dtog>span:first-of-type{font-weight:700}
+#pk .dtog .dsub{flex:1;text-align:right;font-weight:400;opacity:.8}
+#pk .dockp[hidden]{display:none}
+#pk .dlinks{display:flex;gap:.4rem;margin:.4rem 0}
+#pk .dlinks>*{flex:1}
+#pk .casef{margin:0;padding:.4rem .55rem .55rem;border:2px solid var(--pl,#111);border-radius:8px;background:#fff;color:#111}
+#pk .casef legend{padding:0 .3rem;font:400 17px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.08em;color:var(--pl,#111)}
+#pk .clr{display:flex;align-items:center;gap:.45rem;min-height:44px;font-weight:700;font-size:14px;cursor:pointer}
+#pk .clr input,#pk .swl input{width:22px;height:22px;margin:0;accent-color:#1f2618;flex:none}
+#pk .sw{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#pk .swl{display:flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .4rem;border:2px solid #ddd;border-radius:8px;font-size:13.5px;font-weight:700;cursor:pointer}
+#pk .swl:has(input:checked){border-color:#111;background:#fff7d6}
+#pk .swl:has(input:focus-visible){outline:3px solid #111;outline-offset:2px}
+#pk .dotc{width:20px;height:20px;border-radius:50%;background:var(--sw);box-shadow:0 0 0 2px #111;flex:none}
+#pk .pk-btn .li{width:16px;height:16px}
+#pk .pk-btn .pix{width:18px;height:18px}
+@media (max-width:360px){#pk .types{grid-template-columns:repeat(4,1fr)}#pk .ty{font-size:9.5px}}
+/* Starmatic's own form, tag and chip styles stay out of the keychain */
+#pk label{color:#1f2618;gap:0}
+#pk .clr,#pk .swl{flex-direction:row;color:#111}
+#pk .chip{padding:0;font-size:0;border:0}
+#pk .tile{box-shadow:none;gap:0}
+#pk .tag{text-transform:none;border:0}
+#pk .chk .box,#pk .ty,#pk .petbtn{min-height:0;box-shadow:none}
+#pk .ty{color:#1f2618}#pk .ty.on{color:#fff}
+#pk .qimg{display:block;max-width:100%;max-height:120px;margin:.2rem auto;border:2px solid #1f2618;border-radius:6px}
+#pk .fb.good{color:#0b5d59}#pk .fb.bad{color:#a3241c}
+#pk .pk-small .li{width:15px;height:15px;vertical-align:-3px;margin-right:.25rem}
+#pk .casef legend{width:auto}
+
+/* My Sky: each galaxy's name on its own line above its bar, and the sky's name above the picker's arrow */
+#pk .grow{grid-template-columns:1fr;gap:3px}
+#pk .grow .gname{overflow-wrap:anywhere;line-height:1.2}
+#pk .pick .pickb{align-items:center;text-align:left}
+#pk .pick .pkt{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+#pk .pick .pkt b{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+/* her name, in the Menu beside the case */
+#pk .namef{margin:0 0 .4rem;padding:.4rem .55rem .55rem;border:2px solid var(--pl,#111);border-radius:8px;background:#fff;color:#111}
+#pk .namef label{display:block;margin:0 0 .3rem;font:400 17px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.08em;color:var(--pl,#111)}
+#pk .nmrow{display:flex;gap:.4rem}
+#pk .nmrow input{flex:1;width:auto;min-width:0;min-height:44px;margin:0;padding:.3rem .55rem;font-size:16px;border:2px solid #111;border-radius:8px;background:#fff;color:#111}
+#pk .nmrow input:focus-visible{outline:3px solid #111;outline-offset:2px}
+#pk .nmrow .pk-btn{flex:none;margin:0}
+/* Starla on GitHub and Thank Volta, side by side under the Menu */
+#pk .pk-out{display:flex;gap:.4rem;margin-top:.45rem}
+#pk .pk-out .pk-dk{flex:1;min-height:44px;text-decoration:none;font-weight:700}
+/* the keys: the cross pad at the left edge like Esc at the right, more room between Enter and Esc, the name centered under them all */
+#pk .pk-kl{position:relative}
+#pk .pk-kl small{position:absolute;left:0;top:calc(var(--dp) / 2 - 8px);z-index:1;margin:0;padding:2px 3px 0;font-size:11px;letter-spacing:.06em}
+#pk .pk-kr{column-gap:20px;align-self:flex-start}
+#pk .pk-mark{position:absolute;left:50%;bottom:0;transform:translateX(-50%);max-width:130px;margin:0}
+/* the button that opens her: a tiny copy of the keychain */
+.pk-fab-dev{--fc:#8a63c4;--fca:rgba(138,99,196,.4);position:relative;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;width:100%;height:100%;padding-top:9px;
+  border-radius:44% 44% 50% 50% / 28% 28% 38% 38%;background:var(--fc);background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.55),transparent 70%),linear-gradient(150deg,color-mix(in srgb,var(--fc) 55%,#fff),var(--fc) 45%,color-mix(in srgb,var(--fc) 70%,#000));
+  box-shadow:0 0 0 3px var(--ink,#111),4px 5px 0 3px rgba(0,0,0,.25),inset 3px 4px 0 rgba(255,255,255,.3)}
+.pk-fab-dev.f-night{--fc:#123a52;--fca:rgba(18,58,82,.4)}
+.pk-fab-dev.f-teal{--fc:#139a93;--fca:rgba(19,154,147,.4)}
+.pk-fab-dev.f-pink{--fc:#ff7fc0;--fca:rgba(255,127,192,.4)}
+.pk-fab-dev.f-clear{background:radial-gradient(ellipse 34% 16% at 30% 12%,rgba(255,255,255,.8),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.75),var(--fca)),rgba(255,255,255,.35)}
+.pk-fab-dev.f-clear::before{content:"";position:absolute;top:2px;left:50%;width:12px;height:5px;margin-left:-6px;background:#2a2a2a;border-radius:1px;box-shadow:0 0 0 1px #d9b24c}
+.pk-fab-loop{position:absolute;top:-10px;left:50%;width:14px;height:11px;margin-left:-7px;border:3px solid var(--ink,#111);border-bottom:0;border-radius:9px 9px 0 0}
+.pk-fab .pk-fab-lcd{width:44px;height:30px;margin-top:0}
+.pk-fab-keys{display:flex;align-items:center;justify-content:space-between;width:46px;margin-top:6px}
+.pk-fab-pad{position:relative;width:14px;height:14px}
+.pk-fab-pad::before,.pk-fab-pad::after{content:"";position:absolute;background:#1a1a1a;border-radius:1.5px}
+.pk-fab-pad::before{left:5px;top:0;width:4px;height:14px}
+.pk-fab-pad::after{top:5px;left:0;width:14px;height:4px}
+.pk-fab-btns{display:flex;align-items:center;gap:4px}
+.pk-fab-btns i{display:block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a3a3a,#060606 70%);box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
+.pk-fab-btns i+i{width:8px;height:8px}
+/* the Starla page's explanation of Pocket Starla */
+.orb-pocket{border:2px solid var(--ink,#111);border-radius:10px;background:#fff;color:#111;padding:.5rem .75rem}
+.orb-pocket summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.orb-pocket p,.orb-pocket ul{margin:.45rem 0;line-height:1.45}
+.orb-pocket ul{padding-left:1.2rem}
+.orb-pocket li{margin:.25rem 0}
+.orb-pocket button{margin-top:.3rem}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
@@ -3403,7 +3618,7 @@ function orbitView(r){
       <div class="orb-botbox"><div id="orb-bot" class="orb-bot" role="img" aria-label="${esc(ON())}, a pixel-art space robot with a screen face and a star on her antenna">${orbSVG({face:tip.face, pose:"wave", gear:S.orbit.wear})}</div>
         <div class="orb-bubble" id="orb-say"><div>${tip.html}</div>${tip.btn && !(tip.btn[0] === "feed" && orbTab === "feed") ? goBtn(tip.btn) : ""}</div></div>
       <div class="orb-side"><div id="orb-stats" style="display:flex;flex-direction:column;gap:.7rem">${orbStatsHTML()}</div>
-        <div class="orb-acts"><button class="gold" data-orb="daily">${done ? "Daily quiz ✓" : "Daily quiz"}</button><button data-orb="talk">What else?</button><button data-orb="pocket">Pocket ${esc(ON())}</button></div></div>
+        <div class="orb-acts"><button class="gold" data-orb="daily">${done ? "Daily quiz ✓" : "Daily quiz"}</button><button data-orb="talk">What else?</button><button data-orb="pocket">Pocket Starla</button></div>${pocketAboutHTML()}</div>
       <div class="orb-crumbs" id="orb-crumbs"></div>
     </section>
     <div class="orb-tabs" role="tablist">${tabs.map(([k,n,spr]) => `<button class="tab" role="tab" data-orbtab="${k}" aria-selected="${k===orbTab}" aria-controls="orb-panel">${gridSVG(spr)}${n}</button>`).join("")}</div>
@@ -3720,246 +3935,618 @@ document.addEventListener("click", e => {
 });
 
 // ---- Pocket Starla: your star bot on a keychain ----
-// A little device that opens from the round button in the corner, on every page. It shows how she's doing,
-// the one step she'd do next (from guidePlan), and four daily missions made of real learning: the daily quiz,
-// logging study, feeding her a snack, and lighting a star or turning in a quest. Claiming a mission charges her
-// up (bot XP and fuel through orbGain); all four in a day is a supernova day. What she keeps is in S.orbit.pocket
-// ({shell, d, cl, base, days, last}), so it rides along with the sky into backups and your Starmatic account.
-const PK_SHELLS = [["clear","Clear"],["night","Night"],["teal","Teal"],["pink","Pink"]];
-const PK_TABS = [["home","Home"],["now","Now"],["mis","Missions"],["gear","Gear"]];
+// A distraction-free way into Starmatic that opens from the round button in the corner of every page. Her speech
+// bubble shows what she's thinking about (your next step, said out loud to screen readers as "I'm thinking about…").
+// Her screens: Snack (take a note; it goes straight into her quiz), Quiz (the daily quiz, inside the keychain), Due
+// (open quests, with a past-due tag, turned in for any points, zero included), Missions (four a day, ticked by the work
+// itself or by hand, plus goals of your own) and My Sky (everything done so far, for any sky in your Starmatic account).
+// What she keeps is in S.orbit.pocket, so it rides along with the sky into backups and your account:
+// {color, clear, d, done, all, base, days, last, own, fun, rest, t, lights, dykI}.
+// Thank Volta opens her pay page, set for a thank-you
+const PK_THANKS = "https://voltarae.com/pay/?for=thanks";
+const PK_COLORS = [["purple","Purple","#8a63c4"],["night","Night sky","#123a52"],["teal","Teal","#139a93"],["pink","Pink","#ff7fc0"]];
 const PK_MIS = [
-  {id:"quiz", name:"Do the daily quiz", go:"daily", btn:"Start quiz", ok:t => S.orbit.daily.last === t},
-  {id:"study", name:"Log some study", go:"study", btn:"Log study", ok:t => S.study.some(e => e.kind !== "tutor" && e.date === t)},
-  {id:"snack", name:"Feed me a snack", go:"feed", btn:"Feed me", ok:t => S.snacks.some(s => s.made === t)},
-  {id:"star", name:"Light a star or turn in a quest", go:"star", btn:"Show me", ok:() => pkWins() > pocket().base},
+  {id:"quiz", name:"Do the daily quiz", go:"quiz", ok:t => S.orbit.daily.last === t},
+  {id:"study", name:"Log some study", go:"study", ok:t => S.study.some(e => e.kind !== "tutor" && e.date === t)},
+  {id:"snack", name:"Feed me a snack", go:"snack", ok:t => S.snacks.some(s => s.made === t)},
+  {id:"star", name:"Turn in a quest or light a star", go:"due", ok:() => pkWins() > pocket().base},
 ];
-const PK_XP = 15, PK_FUEL = 15, PK_ALL_XP = 40;
+const PK_ALL_XP = 40, PK_HOUR = 36e5;
 // Stars lit plus quests turned in: when this goes up during the day, the fourth mission is done.
 const pkWins = () => S.galaxies.reduce((n, g) => n + g.outcomes.filter(o => o.mastered).length, 0) + S.courses.reduce((n, c) => n + c.quests.filter(q => q.done).length, 0);
 function pocketFrom(p){
   if (!p || typeof p !== "object") return null;
-  const d = /^\d{4}-\d{2}-\d{2}$/;
-  return {shell: PK_SHELLS.some(s => s[0] === p.shell) ? p.shell : "clear", d: d.test(p.d||"") ? p.d : null,
-    cl: (Array.isArray(p.cl) ? p.cl : []).filter(id => PK_MIS.some(m => m.id === id)), base: Math.max(0, Math.round(+p.base||0)),
-    days: Math.max(0, Math.round(+p.days||0)), last: d.test(p.last||"") ? p.last : null};
+  const d = /^\d{4}-\d{2}-\d{2}$/, old = typeof p.shell === "string" && !p.color;            // before cases had colors, there were four shells
+  const color = PK_COLORS.some(c => c[0] === p.color) ? p.color : old && PK_COLORS.some(c => c[0] === p.shell) ? p.shell : "purple";
+  const done = {}; (Array.isArray(p.cl) ? p.cl : Object.keys(p.done && typeof p.done === "object" ? p.done : {})).forEach(id => { if (PK_MIS.some(m => m.id === id)) done[id] = 1; });
+  const n = (v, def) => Number.isFinite(+v) && v !== null && v !== "" ? Math.max(8, Math.min(100, Math.round(+v))) : def;
+  return {color, clear: typeof p.clear === "boolean" ? p.clear : !old || p.shell === "clear", d: d.test(p.d||"") ? p.d : null, done, all: !!p.all,
+    base: Math.max(0, Math.round(+p.base||0)), days: Math.max(0, Math.round(+p.days||0)), last: d.test(p.last||"") ? p.last : null,
+    own: (Array.isArray(p.own) ? p.own : []).filter(o => o && String(o.text||"").trim()).slice(0, 5).map(o => ({id: typeof o.id === "string" && o.id ? o.id : newId(), text:String(o.text).trim().slice(0, 60), done:!!o.done})),
+    fun:n(p.fun, 70), rest:n(p.rest, 80), t: Number.isFinite(+p.t) && +p.t > 0 ? +p.t : null, lights: p.lights !== false, dykI: Math.max(0, Math.round(+p.dykI||0))};
 }
-// Today's page of the pocket: a new day starts with nothing claimed and remembers how many stars and quests there were.
+// Today's page of the pocket: a new day starts with nothing ticked and remembers how many stars and quests there were.
 function pocket(){
   const t = todayISO(), o = S.orbit;
   if (!o.pocket) o.pocket = pocketFrom({});
   const p = o.pocket;
-  if (p.d !== t){ p.d = t; p.cl = []; p.base = pkWins(); }
+  if (p.d !== t){ p.d = t; p.done = {}; p.all = false; p.base = pkWins(); p.own.forEach(x => { x.done = false; }); }
   return p;
 }
-const pkReady = () => { const t = todayISO(), p = pocket(); return PK_MIS.filter(m => m.ok(t) && !p.cl.includes(m.id)); };
-let pkTab = "home", pkSay = "";
-const pkIcon = {
-  home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
-  now:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
-  mis:'<path d="M5 4h11l-1.5 4L16 12H5"/><path d="M5 4v17"/>',
-  gear:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',
-  prev:'<path d="M15 5l-7 7 7 7"/>', nxt:'<path d="M9 5l7 7-7 7"/>', up:'<path d="M5 15l7-7 7 7"/>', dn:'<path d="M5 9l7 7 7-7"/>', ent:'<path d="M19 5v6a3 3 0 0 1-3 3H6"/><path d="M10 10l-4 4 4 4"/>', esc:'<path d="M6 6l12 12M18 6 6 18"/>',
-  book:'<path d="M6 3h12v18l-6-4-6 4z"/>', about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
-  ok:'<path d="M5 12l5 5 9-10"/>', lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+const pkDone = m => m.ok(todayISO()) || !!pocket().done[m.id];
+const pkLeft = () => PK_MIS.filter(m => !pkDone(m)).length + pocket().own.filter(o => !o.done).length;
+const pkNight = (t = Date.now()) => { const h = new Date(t).getHours(); return h >= 22 || h < 7; };
+// Fun and rest drift by the hour, and rest comes back while she sleeps (fuel is her bot fuel, which snacks and quizzes fill)
+function pkRoll(p){
+  let t = p.t || Date.now(); const end = Date.now();
+  for (let i = 0; i < 96 && t + PK_HOUR <= end; i++){ t += PK_HOUR; const sl = pkNight(t); p.fun = Math.max(8, Math.min(100, p.fun - (sl ? 1 : 3))); p.rest = Math.max(8, Math.min(100, p.rest + (sl ? 9 : -2.5))); }
+  if (end - t > 96 * PK_HOUR) t = end - (end - t) % PK_HOUR;
+  p.t = t;
+}
+const pkBump = (k, by) => { const p = pocket(); p[k] = Math.max(8, Math.min(100, Math.round(p[k] + by))); };
+
+// ---- icons: pixel sprites from her own palette, and simple line icons for the keys and buttons ----
+const PK_PIX = {
+  scroll:["............",".kkkkkkkkk..","kcccccccccck","kckkkkkkcck.",".kccccccck..",".kckkkkkck..",".kccccccck..",".kckkkkck...",".kccccccck..","kcccccccccck",".kkkkkkkkkk.","............"],
+  flag:["............",".kkkkkkk....",".kRRRRRRk...",".kRRwRRRRk..",".kRRRRRRk...",".kRRRRRk....",".kkkkkk.....",".k..........",".k..........",".k..........",".k..........","kkk........."],
+  moon:["....kkkk....","..kkYYYk....",".kYYYk......",".kYYk.......","kYYk........","kYYk........","kYYk.....k..","kYYYk...kYk.",".kYYYkkkYYk.",".kYYYYYYYk..","..kkYYYYk...","....kkkk...."],
+  book:["............",".kkkkk.kkkk.","kBBBBBkBBBBk","kBwwwBkBwwBk","kBBBBBkBBBBk","kBwwwBkBwwBk","kBBBBBkBBBBk","kBwwwBkBwwBk","kBBBBBkBBBBk",".kkkkkkkkkk.","............","............"],
+  sky:["..........Y.",".........YwY","..........Yc",".........c..","..Y.....c...",".YwY..cc....","..Ycc.Y.....",".....YwY....","......Yc....","........c...",".........Y..","........YwY."],
+  sparkle:[".....k......","....kyk.....","...kyYyk....","kkkyYwYykkk.","kyyYwwwYyyk.",".kkyYwYykk..","...kyYyk....","....kyk.....",".....k......","............","............","............"],
 };
-const pkSvg = k => `<svg class="pk-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${pkIcon[k]}</svg>`;
-// a tip for the keychain's small screen: its first sentence, kept to two short lines (the whole tip stays for screen readers)
-const pkShort = (t, n = 56) => { const f = (String(t).match(/^.*?[.!?](?=\s|$)/) || [String(t)])[0].trim(); if (f.length <= n) return f;
-  const c = f.slice(0, n + 1), sp = c.lastIndexOf(" "); return (sp > 20 ? c.slice(0, sp) : c.slice(0, n)).replace(/[\s,;:–-]+$/, "") + "…"; };
-const pkText = h => String(h).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-const pkName = k => (PK_TABS.find(x => x[0] === k) || PK_TABS[0])[1];
-const pkStep = d => { const i = PK_TABS.findIndex(x => x[0] === pkTab); return PK_TABS[(i + d + PK_TABS.length) % PK_TABS.length][0]; };
-// What Enter does on each screen, and the words it says it with.
-function pkEnter(box){
-  const q = sel => box.querySelector(".pk-scr " + sel);
-  if (pkTab === "home") return {t:"Hear a tip", tip:true};
-  if (pkTab === "mis"){ const c = q('[data-pk="claim"]'); if (c) return {t:"Claim this mission", el:c}; const g = q('[data-pk="go"]'); return g ? {t:g.textContent.trim(), el:g} : {t:"Hear a tip", tip:true}; }
-  if (pkTab === "now"){ const g = q('[data-pk="go"]'); return g ? {t:g.textContent.trim(), el:g} : {t:"Hear a tip", tip:true}; }
-  const k = PK_SHELLS.map(x => x[0]), n = k[(k.indexOf(pocket().shell) + 1) % k.length];
-  return {t:"Try the next shell", el:q(`[data-pk="shell"][data-s="${n}"]`)};
+const pkPix = (grid, cls = "") => { let out = ""; grid.forEach((row, y) => { let x = 0; while (x < row.length){ const ch = row[x]; let n = 1; while (row[x + n] === ch) n++; if (PAL[ch]) out += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${PAL[ch]}"/>`; x += n; } });
+  return `<svg class="pix ${cls}" viewBox="0 0 ${grid[0].length} ${grid.length}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${out}</svg>`; };
+const PK_SPR = {home:() => pkPix(orbGrid({face:"happy"})), snack:() => pkPix(SNACK.fact.spr), quiz:() => pkPix(ORB_ICON.quiz), due:() => pkPix(PK_PIX.scroll),
+  mis:() => pkPix(PK_PIX.flag), moon:() => pkPix(PK_PIX.moon), study:() => pkPix(PK_PIX.book), sparkle:() => pkPix(PK_PIX.sparkle), prog:() => pkPix(PK_PIX.sky)};
+const PK_LINE = {
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', ok:'<path d="m5 12 5 5 9-10"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  prev:'<path d="M15 5l-7 7 7 7"/>', nxt:'<path d="m9 5 7 7-7 7"/>', up:'<path d="m5 15 7-7 7 7"/>', dn:'<path d="m5 9 7 7 7-7"/>', ent:'<path d="M19 5v6a3 3 0 0 1-3 3H6M10 10l-4 4 4 4"/>', esc:'<path d="M6 6l12 12M18 6 6 18"/>',
+  book:'<path d="M6 3h12v18l-6-4-6 4z"/>', house:'<path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/>', about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', moon:'<path d="M20 15A8 8 0 1 1 9 4a7 7 0 0 0 11 11z"/>', zz:'<path d="M4 6h6l-6 7h6M13 12h5l-5 6h5"/>', cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/>',
+  code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>', heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+};
+const pkIco = (k, cls) => `<svg class="${cls || "li"}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PK_LINE[k] || ""}</svg>`;
+
+// ---- Did you know: tips about Starmatic's features, on her home screen once every mission is done, and when you pat her ----
+const PK_DYK = [
+  {t:"Type “word: meaning” in the first box of a Moon Cheese, and I split it for you.", go:["snack","term"], b:"Try it"},
+  {t:"Paste bullet points into a snack, and I turn them into Nebula Noodles to quiz you on.", go:["snack","list"], b:"Try it"},
+  {t:"A Comet Cocoa is a question to think through. There’s no wrong answer, just a way to think about it.", go:["snack","think"], b:"Make one"},
+  {t:`Every right answer in my quiz is Starla Tutor XP for that galaxy, up to ${TUTOR_CAP} a day.`, go:["quiz"], b:"Quiz me"},
+  {t:"Constellations are skies other people shared. Add one from Build, and its snacks come too.", app:"Build"},
+  {t:"You can turn in a quest for any points, even zero. It still counts as done.", go:["due"], b:"See what’s due"},
+  {t:"Connect your Starmatic account in Save, and My Sky can show every sky you keep there.", go:["prog"], b:"See My Sky"},
+  {t:"You can give me a new name in the Menu, right where you pick my case. I won’t mind!", go:["menu"], b:"Open the Menu"},
+];
+
+// ---- Snacks: a note you take right here, filed under a galaxy, that goes straight into her quiz ----
+const PK_FORM = {
+  fact:{t:"Question", tp:"What does a lower f-stop do?", b:"Answer", bp:"More light, shallower depth of field"},
+  term:{t:"Word or idea", tp:"Rack focus", b:"What it means", bp:"Shifting focus during a shot"},
+  list:{t:"What the list is about", tp:"Qualities of light", b:"Key points, one per line", bp:"Hardness\nDirection\nColor"},
+  steps:{t:"How to…", tp:"Set up three-point lighting", b:"Steps, one per line, in order", bp:"Key light\nFill light\nBack light"},
+  formula:{t:"Name", tp:"180° shutter rule", b:"Formula, then what it means", bp:"Shutter = 1 ÷ (2 × frame rate)"},
+  person:{t:"Name", tp:"Roger Deakins", b:"Who they are", bp:"Cinematographer of 1917"},
+  think:{t:"Question", tp:"What makes a shot feel lonely?", b:"A way to think about it", bp:"Empty space, a long lens…"},
+  date:{t:"What happened", tp:"The first color feature film", date:true},
+};
+const PK_KINDS = ["fact","term","list","steps","formula","person","think","date"];
+const pkGal = id => (gById(id) || {}).name || "";
+const pkGalOpts = sel => S.galaxies.map(g => `<option value="${esc(g.id)}"${sel === g.id ? " selected" : ""}>${esc(g.name)}</option>`).join("");
+// open quests from every class, soonest first (a quest with no date goes last)
+const pkQuests = () => S.courses.flatMap(c => c.quests.filter(q => !q.done && q.score == null && !q.extra).map(q => ({q, c}))).sort((a, b) => (a.q.due || "9").localeCompare(b.q.due || "9"));
+const pkAddDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const pkDay = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString(undefined, {month:"short", day:"numeric"}); };
+
+// The running state of the keychain while it's open
+const pkS = {tab:"home", pick:false, picked:false, dock:false, msg:"", quiz:null, form:{}, turn:null, study:false, act:null, sky:"here", acct:null, skies:{}, turned:[]};
+const PK_TABS = () => [["home", ON()], ["snack","Snack"], ["quiz","Quiz"], ["due","Due"], ["mis","Missions"], ["prog","My Sky"]];
+const pkName = k => (PK_TABS().find(x => x[0] === k) || PK_TABS()[0])[1];
+const pkStep = d => { const t = PK_TABS(), i = t.findIndex(x => x[0] === pkS.tab); return t[(i + d + t.length) % t.length][0]; };
+const pkSay = m => { pkS.msg = m; };
+const pkUp = up => up ? ` Level ${up.level}!${up.got ? " " + up.got.say : ""}` : "";
+
+// What she's thinking about: the next step, worked out fresh each time
+function pkNext(){
+  const p = pocket(), t = todayISO(), qs = pkQuests(), late = qs.find(x => x.q.due && x.q.due < t), soon = qs.find(x => x.q.due && x.q.due >= t && x.q.due <= pkAddDays(7));
+  if (pkNight() && p.lights === false) return {icon:PK_SPR.moon(), say:"Sleeping. Back at 7 AM.", think:"sleeping until 7 in the morning", ent:"Turn the lights on", act:"lights"};
+  if (!S.galaxies.length) return {icon:PK_SPR.prog(), say:"Start your sky, and I can quiz you on it!", think:"your sky, which needs a galaxy to start", ent:"Start my sky", act:"build"};
+  if (late) return {icon:PK_SPR.due(), say:`${late.q.title} is past due. Turn it in?`, think:`turning in ${late.q.title}`, ent:"See what’s due", go:"due"};
+  if (S.orbit.daily.last !== t && S.snacks.length) return {icon:PK_SPR.quiz(), say:`Your daily quiz is ready: ${Math.min(DAILY_N, S.snacks.length)} questions.`, think:"your daily quiz", ent:"Start the daily quiz", go:"quiz"};
+  if (!S.snacks.some(s => s.made === t) || orbFuel() < 35) return {icon:PK_SPR.snack(), say:"I’m hungry for knowledge! Feed me a note.", think:"a snack: a note of something you learned", ent:`Feed ${ON()} a snack`, go:"snack"};
+  if (soon) return {icon:PK_SPR.due(), say:`${soon.q.title} is due ${soon.q.due === t ? "today" : pkDay(soon.q.due)}.`, think:`${soon.q.title}, due ${pkDay(soon.q.due)}`, ent:"See what’s due", go:"due"};
+  if (!pkDone(PK_MIS[1])) return {icon:PK_SPR.study(), say:"Even 20 minutes of study counts.", think:"logging some study", ent:"Log some study", go:"study"};
+  const own = p.own.find(o => !o.done);
+  if (own) return {icon:PK_SPR.mis(), say:`Your goal: ${own.text}.`, think:`your goal, ${own.text}`, ent:"See your missions", go:"mis"};
+  return {icon:PK_SPR.sparkle(), say:"You’re all caught up! Keep practicing?", think:"more practice, since you’re all caught up", ent:"Keep practicing", go:"quiz"};
+}
+function pkMood(){ const p = pocket(); if (pkNight() && p.lights === false) return "sleepy"; if (orbFuel() < 30) return "hungry"; if (p.rest < 25) return "sleepy"; return "happy"; }
+// Every mission done (and your own goals): a supernova day, once a day, with a full tank
+function pkAllDone(){
+  const p = pocket(), t = todayISO();
+  if (p.all || !PK_MIS.every(pkDone) || !p.own.every(o => o.done)) return;
+  p.all = true; p.days = p.last && daysBetween(p.last, t) === 1 ? p.days + 1 : 1; p.last = t;
+  const up = orbGain(PK_ALL_XP, 100);
+  pkSay(`Supernova day! Every mission done: +${PK_ALL_XP} XP and a full tank. I have a tip for you on my home screen.${pkUp(up)}`);
+}
+
+// ---- the screens ----
+function pkPips(){
+  const p = pocket(), list = [["Fuel", orbFuel()], ["Fun", p.fun], ["Rest", p.rest]];
+  return `<div class="pips" role="group" aria-label="How ${esc(ON())} is doing">${list.map(([n, v]) => { v = Math.round(v); const on = Math.ceil(v / 20);
+    return `<span class="pip${v < 30 ? " low" : ""}" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" aria-valuetext="${v} percent"><b>${n}</b><span>${[0,1,2,3,4].map(i => `<i class="${i < on ? "on" : ""}"></i>`).join("")}</span></span>`; }).join("")}</div>`;
+}
+function pkHome(){
+  const p = pocket(), nx = pkNext(), dark = pkNight() && p.lights === false, tip = p.all ? PK_DYK[p.dykI % PK_DYK.length] : null, lv = orbLevel(S.orbit.xp);
+  return `${pkPips()}
+    <div class="stage${dark ? " dark" : ""}">
+      <button class="petbtn" data-a="pat" aria-label="Pat ${esc(ON())} for a tip">${pkPix(orbGrid({face:pkMood(), pose:pkS.act === "pat" ? "wave" : pkS.act === "feed" ? "eat" : "idle", gear:S.orbit.wear}), "starla")}</button>
+      <p class="bub" role="img" aria-label="${esc(ON())} says: I’m thinking about ${esc(nx.think)}.">${nx.icon}</p>
+      ${dark ? `<span class="zz" aria-hidden="true">${pkIco("zz")}</span>` : ""}
+    </div>
+    <p class="pk-name"><span class="pk-plate">${esc(ON().toUpperCase())} · LV ${lv}</span></p>
+    ${tip ? `<div class="pk-card dyk"><p><b>Did you know?</b> ${esc(tip.t)}</p>${tip.go ? `<button class="pk-btn pri" data-a="dykgo">${esc(tip.b)}</button>` : `<p class="pk-small">Find it in ${esc(tip.app)}.</p>`}<button class="pk-btn" data-a="dyknext">Another tip</button></div>`
+          : `<p class="pk-say" aria-hidden="true">${esc(nx.say)}</p>`}
+    ${pkNight() ? `<div class="homeacts"><button class="pk-btn" data-a="lights" aria-pressed="${p.lights === false}">${pkIco("moon")}${p.lights === false ? "Lights on" : "Lights off"}</button></div>` : ""}`;
+}
+const pkNeedGal = what => `<h4>${what}</h4><p>Snacks and study are filed under your galaxies. Add one to your sky first.</p><button class="pk-btn pri" data-a="build">Start my sky</button>`;
+function pkSnack(){
+  if (!S.galaxies.length) return pkNeedGal(`Feed ${esc(ON())} a snack`);
+  const k = pkS.form.kind || "fact", f = PK_FORM[k], t = todayISO();
+  return `<h4>Feed ${esc(ON())} a snack</h4>
+    <p class="pk-small">A note of something you learned. I’ll quiz you on it.</p>
+    <div class="types" role="radiogroup" aria-label="Kind of snack">${PK_KINDS.map(x => `<button role="radio" aria-checked="${x === k}" class="ty${x === k ? " on" : ""}" data-a="kind" data-v="${x}" tabindex="${x === k ? 0 : -1}">${pkPix(SNACK[x].spr)}<span>${esc(SNACK[x].name)}</span></button>`).join("")}</div>
+    <p class="pk-small kindwhat">${esc(SNACK[k].what)}</p>
+    <label class="fl">Galaxy<select id="f-gal">${pkGalOpts(pkS.form.gal)}</select></label>
+    <label class="fl">${f.t}<input id="f-title" autocomplete="off" enterkeyhint="next" placeholder="${esc(f.tp)}" value="${esc(pkS.form.title || "")}"></label>
+    ${f.date ? `<label class="fl">When<input id="f-date" type="date" value="${esc(pkS.form.date || "")}"></label>`
+             : `<label class="fl">${f.b}<textarea id="f-body" rows="${k === "list" || k === "steps" ? 4 : 2}" placeholder="${esc(f.bp)}">${esc(pkS.form.body || "")}</textarea></label>`}
+    <p class="pk-small talk">${pkIco("mic")}Tap a box, then the mic on your keyboard to talk.</p>
+    <p class="err" id="f-err" role="alert"></p>
+    <button class="pk-btn pri" data-a="feed">${pkPix(SNACK[k].spr)}Feed ${esc(ON())}</button>
+    <p class="pk-small">${S.snacks.length} snack${S.snacks.length === 1 ? "" : "s"} in the pantry · ${S.snacks.filter(s => s.made === t).length} today</p>`;
+}
+function pkRead(){ const g = id => { const e = document.getElementById(id); return e ? e.value : undefined; };
+  ["gal:f-gal", "title:f-title", "body:f-body", "date:f-date"].forEach(x => { const [k, id] = x.split(":"), v = g(id); if (v !== undefined) pkS.form[k] = v; }); }
+function pkFeed(){
+  pkRead();
+  const k = pkS.form.kind || "fact", raw = (pkS.form.body || "").trim(), lines = raw.split("\n").map(cleanLine).filter(Boolean);
+  let t = (pkS.form.title || "").trim(), b = raw;
+  const m = t.match(/^([^:=]{2,60})\s*[:=–—]\s*(.{3,})$/);
+  if (m && !b && (k === "term" || k === "fact")){ t = m[1].trim(); b = m[2].trim(); }
+  const err = e => { const el = document.getElementById("f-err"); if (el) el.textContent = e; return false; };
+  if (!t) return err(`Give your ${SNACK[k].name} a ${PK_FORM[k].t.toLowerCase()} first.`);
+  const x = {type:k, galaxy:pkS.form.gal || S.galaxies[0].id, title:t};
+  if (k === "list" || k === "steps"){ if (lines.length < 2) return err("Add at least two lines, one per line."); x.items = lines; }
+  else if (k === "date"){ if (!pkS.form.date) return err("Pick when it happened."); x.date = pkS.form.date; }
+  else { if (!b) return err(`Add the ${PK_FORM[k].b.toLowerCase()} too.`); if (k === "formula"){ const [f1, ...rest] = b.split("\n"); x.body = f1.trim(); x.note = rest.join(" ").trim(); } else x.body = b.replace(/\s*\n\s*/g, " "); }
+  const s = snackFrom(x); if (!s) return err("That snack is missing something. Check each box.");
+  S.snacks.push(s); const up = orbGain(10, 20); pkS.act = "feed"; pkBump("fun", 3);
+  pkS.form = {kind:k, gal:s.galaxy};
+  pkSay(`Yum! A ${SNACK[k].name} for ${pkGal(s.galaxy)}. It’s in your quiz now.${pkUp(up)}`);
+  persist(); return true;
+}
+// The quiz, inside the keychain: the same kinds of questions as Starla's quiz on her page, and the same rewards
+function pkMakeQ(s){
+  const others = (type, f) => S.snacks.filter(o => o.id !== s.id && o.type === type).map(o => f === "date" ? fmtLong(o.date) : o[f]);
+  const choose = (q, ans, pool, extra) => { const wrong = shuffle([...new Set(pool.filter(w => w && w !== ans))]).slice(0, 2); return wrong.length < 2 ? {kind:"self", q, ans, extra} : {kind:"pick", q, ans, opts:shuffle([ans, ...wrong]), extra}; };
+  if (s.type === "fact") return choose(s.title, s.body, others("fact", "body").concat(others("term", "body")));
+  if (s.type === "term") return choose(`What does ${s.title} mean?`, s.body, others("term", "body").concat(others("fact", "body")));
+  if (s.type === "person") return choose(`Who is this? “${s.body}”`, s.title, others("person", "title"));
+  if (s.type === "formula") return choose(`What’s the formula for ${s.title}?`, s.body, others("formula", "body"), s.note);
+  if (s.type === "date") return choose(`When did this happen? ${s.title}`, fmtLong(s.date), others("date", "date"));
+  if (s.type === "picture") return Object.assign(choose("What does this picture show?", s.title, others("picture", "title")), {img:s.img});
+  if (s.type === "list"){ const gap = Math.floor(Math.random() * s.items.length), ans = s.items[gap];
+    const pool = S.snacks.filter(o => o.type === "list" && o.id !== s.id).flatMap(o => o.items).filter(x => !s.items.includes(x));
+    return Object.assign(choose(`One point is missing from ${s.title}. Which one?`, ans, pool), {list:s.items, gap}); }
+  if (s.type === "steps") return {kind:"order", q:`Tap the steps of ${s.title} in order.`, items:s.items, mixed:shuffle(s.items.map((t, i) => ({t, i}))), got:[], miss:0};
+  if (s.type === "think") return {kind:"think", q:s.title, ans:s.body, extra:s.note};
+  return {kind:"self", q:s.title, ans:s.body || ""};
+}
+const pkSnackOf = id => S.snacks.find(s => s.id === id);
+function pkStartQuiz(mode){
+  const ids = (mode === "daily" ? dailyPicks() : shuffle(S.snacks).slice(0, DAILY_N)).map(s => s.id);
+  pkS.quiz = {mode, ids, n:0, marks:[], q:pkMakeQ(pkSnackOf(ids[0])), done:false};
+}
+function pkQuizScr(){
+  const qz = pkS.quiz, o = S.orbit, t = todayISO();
+  if (!qz){
+    if (!S.snacks.length) return `<h4>${esc(ON())}’s quiz</h4><p>Feed me a few snacks first, and I’ll make you a quiz.</p><button class="pk-btn pri" data-a="go" data-v="snack">${PK_SPR.snack()}Feed ${esc(ON())} a snack</button>`;
+    const doneToday = o.daily.last === t;
+    return `<h4>${esc(ON())}’s quiz</h4>
+      <p>${doneToday ? `You did today’s quiz. Day streak: <b>${o.daily.days}</b>.` : `Today’s quiz: <b>${Math.min(DAILY_N, S.snacks.length)} question${Math.min(DAILY_N, S.snacks.length) === 1 ? "" : "s"}</b> from your snacks. About 2 minutes.`}</p>
+      <p class="pk-small">Every right answer is Starla Tutor XP for its galaxy (${tutorToday()} of ${TUTOR_CAP} today).</p>
+      <button class="pk-btn pri" data-a="qstart" data-v="${doneToday ? "free" : "daily"}">${PK_SPR.quiz()}${doneToday ? "Keep practicing" : "Start the daily quiz"}</button>
+      <ul class="pk-list mem">${S.snacks.slice(-4).reverse().map(s => `<li class="pk-row"><span>${pkPix(SNACK[s.type].spr)}${esc(s.title)}</span><span class="stars" role="img" aria-label="${s.box} of 3 memory stars">${[0,1,2].map(i => pkPix(i < s.box ? ORB_ICON.on : ORB_ICON.off)).join("")}</span></li>`).join("")}</ul>`;
+  }
+  if (qz.done){
+    const right = qz.marks.filter(Boolean).length, n = qz.marks.length;
+    return `<h4>${qz.mode === "daily" ? "Daily quiz done" : "Practice done"}</h4><p class="big">${right} / ${n}</p>
+      <p>${right === n ? "A perfect launch!" : right >= n - 1 ? "So close to perfect!" : "Every quiz makes it stick."}${qz.mode === "daily" ? ` Day streak: <b>${o.daily.days}</b>.` : ""}</p>
+      <button class="pk-btn pri" data-a="qstart" data-v="free">Keep practicing</button><button class="pk-btn" data-a="qend">Back to my quiz</button>`;
+  }
+  const s = pkSnackOf(qz.ids[qz.n]), q = qz.q;
+  if (!s){ pkS.quiz = null; return pkQuizScr(); }
+  const dots = `<span class="dots" role="img" aria-label="Question ${qz.n + 1} of ${qz.ids.length}">${qz.ids.map((_, i) => `<i class="${qz.marks[i] === true ? "ok" : qz.marks[i] === false ? "no" : i === qz.n ? "now" : ""}"></i>`).join("")}</span>`;
+  let h = `<div class="qmeta">${pkPix(SNACK[s.type].spr)}<span>${esc(SNACK[s.type].name)}${pkGal(s.galaxy) ? ` · ${esc(pkGal(s.galaxy))}` : ""}</span>${dots}</div><p class="qq">${esc(q.q)}</p>`;
+  if (q.img) h += `<img class="qimg" src="${esc(q.img)}" alt="The picture to name">`;
+  if (q.list) h += `<ul class="qlist">${q.list.map((it, i) => `<li>${i === q.gap ? (q.answered ? `<b>${esc(it)}</b>` : '<span class="gap">???</span>') : esc(it)}</li>`).join("")}</ul>`;
+  if (q.kind === "pick") h += `<div class="opts">${q.opts.map((x, i) => `<button class="pk-btn opt${q.answered ? (x === q.ans ? " right" : i === q.pick ? " wrong" : "") : ""}" data-a="qpick" data-v="${i}"${q.answered ? " disabled" : ""}>${esc(x)}</button>`).join("")}</div>`;
+  if (q.kind === "order") h += `<ol class="slots">${q.items.map((it, i) => `<li>${i < q.got.length ? esc(it) : ""}</li>`).join("")}</ol><div class="opts">${q.mixed.map(m => `<button class="pk-btn opt${q.got.includes(m.i) ? " used" : ""}" data-a="qorder" data-v="${m.i}"${q.got.includes(m.i) || q.answered ? " disabled" : ""}>${esc(m.t)}</button>`).join("")}</div>`;
+  if (q.kind === "think"){
+    h += q.shown ? `<p class="way">${esc(q.ans)}</p>${q.answered ? "" : `<button class="pk-btn pri" data-a="qself" data-v="1">I’d thought of that</button><button class="pk-btn" data-a="qself" data-v="0">New to me</button>`}`
+      : `<label class="fl">Think it through (only for you, not saved)<textarea id="q-think" rows="3" placeholder="Jot what comes to mind"></textarea></label><button class="pk-btn pri" data-a="qshow">Show a way to think about it</button>`;
+  }
+  if (q.kind === "self") h += q.shown ? `<p class="way"><b>${esc(q.ans)}</b></p>${q.answered ? "" : `<button class="pk-btn pri" data-a="qself" data-v="1">I knew it</button><button class="pk-btn" data-a="qself" data-v="0">Not yet</button>`}` : `<button class="pk-btn pri" data-a="qshow">Show the answer</button>`;
+  if (q.answered){
+    h += `<p class="fb ${q.ok ? "good" : "bad"}" role="status">${esc(q.fb)}</p>${q.extra ? `<p class="pk-small">${esc(q.extra)}</p>` : ""}`;
+    h += `<button class="pk-btn pri" data-a="qnext">${qz.n === qz.ids.length - 1 ? "See my score" : "Next question"}</button>`;
+  }
+  return h;
+}
+function pkAnswer(ok, note){
+  const qz = pkS.quiz, s = pkSnackOf(qz.ids[qz.n]), q = qz.q, o = S.orbit; let up;
+  q.answered = true; q.ok = ok; qz.marks[qz.n] = ok;
+  if (ok){
+    s.box = Math.min(3, s.box + 1); o.streak++; o.best = Math.max(o.best, o.streak);
+    const t = tutorAdd(s.galaxy, TUTOR_RIGHT); pkBump("fun", 6);
+    q.fb = `${["Nailed it!", "Stellar!", `${ON()} approves!`, "Supernova brain!"][Math.floor(Math.random() * 4)]} ${t ? `+${t} Starla Tutor XP${pkGal(s.galaxy) ? ` for ${pkGal(s.galaxy)}` : ""}.` : `Today’s ${TUTOR_CAP} Starla Tutor XP are all earned.`}${o.streak >= 3 ? ` Streak ×${o.streak}!` : ""}`;
+    up = orbGain(15 + Math.min(10, (o.streak - 1) * 2), 8);
+  } else { s.box = 0; o.streak = 0; pkBump("fun", 2); q.fb = note || "Not quite. I’ll bring this one back soon."; up = orbGain(3, 4); }
+  if (up) q.fb += pkUp(up);
+  persist(); cheer();
+}
+function pkNextQ(){
+  const qz = pkS.quiz, o = S.orbit, t = todayISO();
+  if (qz.n < qz.ids.length - 1){ qz.n++; qz.q = pkMakeQ(pkSnackOf(qz.ids[qz.n])); return; }
+  qz.done = true;
+  if (qz.mode === "daily" && o.daily.last !== t){
+    o.daily.days = o.daily.last && daysBetween(o.daily.last, t) === 1 ? o.daily.days + 1 : 1; o.daily.last = t;
+    const gals = [...new Set(qz.ids.map(id => (pkSnackOf(id) || {}).galaxy).filter(id => gById(id)))];
+    gals.forEach((id, i) => tutorAdd(id, Math.floor(TUTOR_DAILY / gals.length) + (i < TUTOR_DAILY % gals.length ? 1 : 0)));
+    const up = orbGain(20, 15); persist(); cheer(); if (up) pkSay(`Level up!${pkUp(up)}`);
+  }
+}
+// What's due: a tag for past due, and a turn-in that takes any points, zero included
+function pkDue(){
+  const t = todayISO(), open = pkQuests(), done = pkS.turned;
+  if (!S.courses.length) return `<h4>Due</h4><p>Add a class, and its quests show up here.</p><button class="pk-btn pri" data-a="classes">Go to Classes</button>`;
+  if (!open.length) return `<h4>Due</h4><p>Nothing due. Your sky is looking bright!</p>`;
+  return `<h4>Due</h4><ul class="pk-list">${open.map(({q, c}) => { const late = q.due && q.due < t;
+    return `<li class="pk-card${late ? " late" : ""}"><p class="qt"><b>${esc(q.title)}</b>${late ? '<span class="tag">Past due</span>' : `<span class="when">${!q.due ? "No date" : q.due === t ? "Today" : pkDay(q.due)}</span>`}</p>
+      ${S.courses.length > 1 && (c.code || c.name) ? `<p class="pk-small">${esc(c.code || c.name)}</p>` : ""}
+      ${pkS.turn === q.id ? `<label class="fl pts">Points out of ${fmtN(q.max)}<input id="pts-${esc(q.id)}" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+        <button class="pk-btn pri" data-a="turnin" data-v="${esc(q.id)}">${pkIco("ok")}Turn it in</button><button class="pk-btn" data-a="turncancel">Not yet</button>`
+      : `<button class="pk-btn${late ? " pri" : ""}" data-a="turnopen" data-v="${esc(q.id)}" aria-label="Turn in ${esc(q.title)}">Turn in</button>`}</li>`; }).join("")}</ul>
+    ${done.length ? `<p class="pk-small">Turned in today: ${done.map(q => `${esc(q.title)} (${fmtN(q.score)} of ${fmtN(q.max)})`).join(", ")}</p>` : ""}`;
+}
+// Missions: they tick themselves when you do the work (here or anywhere in Starmatic), and you can tick them by hand too; plus your own goals
+function pkMis(){
+  const p = pocket(), n = PK_MIS.filter(pkDone).length + p.own.filter(o => o.done).length, all = PK_MIS.length + p.own.length;
+  const row = (a, id, name, done, go) => `<li class="chk${done ? " done" : ""}"><button role="checkbox" aria-checked="${!!done}" class="box" data-a="${a}" data-v="${esc(id)}">${done ? pkIco("ok") : ""}<span class="sr-only">${esc(name)}</span></button><span class="mt" aria-hidden="true">${esc(name)}</span>${go || ""}</li>`;
+  let h = `<h4>Today’s missions</h4><p class="pk-small">${p.all ? "Supernova day! Everything done." : `${n} of ${all} done. Tick one by hand any time.`}${p.days && p.last && daysBetween(p.last, todayISO()) <= 1 ? ` Supernova days in a row: <b>${p.days}</b>.` : ""}</p><ul class="chks">`;
+  PK_MIS.forEach(m => {
+    const done = pkDone(m);
+    const go = done ? "" : m.id === "study" ? (pkS.study ? "" : `<button class="pk-btn sm" data-a="studyopen">Log it</button>`) : `<button class="pk-btn sm" data-a="go" data-v="${m.go}" aria-label="Go: ${esc(m.name)}">${pkIco("nxt")}</button>`;
+    h += row("mistick", m.id, m.name, done, go);
+    if (m.id === "study" && pkS.study && !done) h += S.galaxies.length ? `<li class="studyf"><label class="fl">Galaxy<select id="st-gal">${pkGalOpts()}</select></label><label class="fl">Minutes<input id="st-min" type="number" inputmode="numeric" min="5" step="5" value="20"></label><button class="pk-btn pri" data-a="studylog">Log study</button></li>`
+      : `<li class="studyf"><p class="pk-small">Study is filed under a galaxy. Add one to your sky first.</p><button class="pk-btn pri" data-a="build">Start my sky</button></li>`;
+  });
+  h += `</ul><h4>Your own goals</h4><ul class="chks">${p.own.map(o => row("owntick", o.id, o.text, o.done, `<button class="pk-btn sm" data-a="owndel" data-v="${esc(o.id)}" aria-label="Remove ${esc(o.text)}">${pkIco("x")}</button>`)).join("")}</ul>`;
+  if (p.own.length < 5) h += `<div class="addown"><label class="sr-only" for="own-in">A goal of your own</label><input id="own-in" maxlength="60" placeholder="A goal of your own" enterkeyhint="done"><button class="pk-btn" data-a="ownadd">${pkIco("plus")}Add</button></div>`;
+  return h;
+}
+// My Sky: everything done so far, for this device's sky or any sky in your Starmatic account (read only; nothing is changed there)
+const pkTiles = list => `<div class="tiles">${list.map(([n, l]) => `<p class="tile"><b>${esc(String(n))}</b><span>${esc(l)}</span></p>`).join("")}</div>`;
+const pkBar = (n, of, label) => { const pct = of ? Math.round(100 * n / of) : 0; return `<span class="pbar" role="img" aria-label="${esc(label)}: ${n} of ${of}"><i style="width:${pct}%"></i></span>`; };
+const pkAgo = d => { if (!d) return ""; const n = daysBetween(d, todayISO()); return n <= 0 ? "Today" : n === 1 ? "Yesterday" : pkDay(d); };
+const pkHereTitle = () => (S.goal.title || "").trim() || "My sky";
+// the account's skies, read once each time the keychain opens on My Sky
+function pkAcctLoad(draw){
+  if (pkS.acct) return;
+  if (!acctToken()){ pkS.acct = {state:"off"}; return; }
+  if (!navigator.onLine){ pkS.acct = {state:"offline"}; return; }
+  pkS.acct = {state:"loading"};
+  acctFetch("me").then(me => { pkS.acct = {state:"ok", me}; draw(); }, err => { pkS.acct = {state: err && err.signedOut ? "off" : "err"}; draw(); });
+}
+function pkSkyList(){
+  const st = acctSet() || {}, mine = st.sky, a = pkS.acct, list = [["here", pkHereTitle() + (a && a.state === "ok" && !(mine && a.me.skies.some(s => s.id === mine)) ? " (this device)" : "")]];
+  if (a && a.state === "ok") a.me.skies.forEach(s => { if (s.id !== mine) list.push([String(s.id), s.title || "My sky"]); });
+  return list;
+}
+function pkSkyData(v, draw){
+  if (v === "here") return S;
+  const got = pkS.skies[v];
+  if (got) return got;
+  pkS.skies[v] = "loading";
+  acctFetch(`skies/${v}`).then(sky => { try { pkS.skies[v] = normalize({...sky.data, example:false}); } catch(e){ pkS.skies[v] = "err"; } draw(); }, () => { pkS.skies[v] = "err"; draw(); });
+  return "loading";
+}
+function pkProg(draw){
+  pkAcctLoad(draw);
+  const list = pkSkyList(); if (!list.some(x => x[0] === pkS.sky)) pkS.sky = "here";
+  const cur = list.find(x => x[0] === pkS.sky), D = pkSkyData(pkS.sky, draw), a = pkS.acct || {};
+  const note = a.state === "off" ? `<p class="pk-small">${pkIco("cloud")}Connect your Starmatic account to see every sky you keep there.</p><button class="pk-btn" data-a="acct">Connect my account</button>`
+    : a.state === "loading" ? `<p class="pk-small">Looking for your other skies…</p>` : a.state === "offline" ? `<p class="pk-small">You’re offline, so this shows the sky on this device.</p>`
+    : a.state === "err" ? `<p class="pk-small">Your account didn’t answer just now, so this shows the sky on this device.</p>` : "";
+  const head = `${pkPicker("Sky", cur[0], cur[1], list)}${note}`;
+  if (D === "loading") return `${head}<p>Opening ${esc(cur[1])}…</p>`;
+  if (D === "err") return `${head}<p>That sky didn’t open just now. Pick it again to try once more.</p>`;
+  const qs = D.courses.flatMap(c => c.quests.filter(q => !q.extra)), done = qs.filter(q => q.done || q.score != null);
+  const stars = D.galaxies.flatMap(g => g.outcomes), lit = stars.filter(o => o.mastered).length;
+  const hours = D.study.filter(e => e.kind !== "tutor").reduce((n, e) => n + (+e.hours || 0), 0), mins = Math.round(hours * 60);
+  const tut = id => D.study.filter(e => e.kind === "tutor" && e.galaxy === id).reduce((n, e) => n + (+e.xp || 0), 0);
+  const graded = done.filter(q => q.score != null), pts = graded.reduce((n, q) => n + (+q.score || 0), 0), max = graded.reduce((n, q) => n + (+q.max || 0), 0);
+  const hrs = mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`;
+  const SN = k => (SNACK[k] || {name:"snack"}).name;
+  const log = [...graded.map(q => ({d:q.due, text:`Turned in ${q.title}, ${fmtN(q.score)} of ${fmtN(q.max)}`})),
+    ...D.study.map(e => ({d:e.date, text: e.kind === "tutor" ? `Earned ${e.xp || 0} Starla Tutor XP` : `Logged ${(+e.hours || 0) >= 1 ? fmtN(Math.round(e.hours * 10) / 10) + " hours" : Math.round((+e.hours || 0) * 60) + " minutes"}: ${e.title}`})),
+    ...D.snacks.map(s => ({d:s.made, text:`Fed a ${SN(s.type)}: ${s.title}`}))].filter(x => x.d && x.d <= todayISO()).sort((x, y) => y.d.localeCompare(x.d)).slice(0, 12);
+  if (!D.galaxies.length && !qs.length) return `${head}<p>This sky is just getting started. Its first wins show up here.</p>`;
+  return `${head}
+    ${pkTiles([[`${lit}/${stars.length}`, "stars lit"], [`${done.length}/${qs.length}`, "quests turned in"], [D.snacks.length, "snacks fed"], [hrs, "study time"]])}
+    ${graded.length ? `<p class="pk-small">Points so far: <b>${fmtN(pts)} of ${fmtN(max)}</b></p>` : ""}
+    ${D.galaxies.length ? `<h4>Galaxies</h4><ul class="pk-list">${D.galaxies.map(g => { const ln = g.outcomes.filter(o => o.mastered).length, gs = D.snacks.filter(s => s.galaxy === g.id).length;
+      return `<li class="grow"><span class="gname">${esc(g.name)}</span>${pkBar(ln, g.outcomes.length, g.name + " stars lit")}<span class="pk-small">${ln} of ${g.outcomes.length} star${g.outcomes.length === 1 ? "" : "s"} · ${gs} snack${gs === 1 ? "" : "s"} · ${tut(g.id)} Tutor XP</span></li>`; }).join("")}</ul>` : ""}
+    <h4>Done so far</h4>${log.length ? `<ul class="pk-list done">${log.map(e => `<li class="pk-row"><span>${esc(e.text)}</span><span class="pk-small">${pkAgo(e.d)}</span></li>`).join("")}</ul>` : `<p class="pk-small">Nothing yet. Your first win shows up here.</p>`}`;
+}
+// The Sky picker: a button that opens a short list (no native drop-down, so it reads and moves the same everywhere)
+function pkPicker(label, curV, curT, opts){
+  const o = pkS.pick;
+  return `<div class="pick"><button type="button" class="pk-btn pickb" data-a="pickopen" aria-expanded="${o}" aria-controls="pick-list" aria-label="${label}: ${esc(curT)}. Change ${label.toLowerCase()}"><span class="pkt" aria-hidden="true"><span class="pkl">${label}</span><b>${esc(curT)}</b></span>${pkIco(o ? "up" : "dn")}</button>
+    ${o ? `<ul class="pickl" id="pick-list" aria-label="Pick a ${label.toLowerCase()}">${opts.map(([v, t]) => `<li><button type="button" class="pk-btn picko" data-a="pick" data-v="${esc(v)}"${v === curV ? ' aria-current="true"' : ""}>${v === curV ? pkIco("ok") : '<span class="pkx" aria-hidden="true"></span>'}${esc(t)}</button></li>`).join("")}</ul>` : ""}</div>`;
+}
+function pkScreen(draw){
+  const t = pkS.tab;
+  return t === "snack" ? pkSnack() : t === "quiz" ? pkQuizScr() : t === "due" ? pkDue() : t === "mis" ? pkMis() : t === "prog" ? pkProg(draw) : pkHome();
+}
+
+// ---- the keychain itself ----
+function pkBoard(){
+  // the see-through case: a circuit board inside, with its microchip under the keychain loop
+  return `<span class="board" aria-hidden="true"><svg class="traces" viewBox="0 0 200 300" preserveAspectRatio="none"><g fill="none" stroke="#d9b24c" stroke-width="2" stroke-linecap="round" opacity=".9">
+      <path d="M78 12H40l-14 14v80" vector-effect="non-scaling-stroke"/><path d="M122 12h38l14 14v80" vector-effect="non-scaling-stroke"/><path d="M9 70v150l12 12" vector-effect="non-scaling-stroke"/><path d="M191 70v150l-12 12" vector-effect="non-scaling-stroke"/>
+      <path d="M30 290h40l8-8" vector-effect="non-scaling-stroke"/><path d="M170 290h-40l-8-8" vector-effect="non-scaling-stroke"/><path d="M14 250h30" vector-effect="non-scaling-stroke"/><path d="M186 250h-30" vector-effect="non-scaling-stroke"/></g>
+      <g fill="#e8c862"><circle cx="26" cy="106" r="2.6"/><circle cx="174" cy="106" r="2.6"/><circle cx="21" cy="232" r="2.6"/><circle cx="179" cy="232" r="2.6"/><circle cx="78" cy="282" r="2.6"/><circle cx="122" cy="282" r="2.6"/></g></svg>
+    <span class="chip"><i class="pins l"></i><i class="pins r"></i><b></b></span><span class="cap"></span><span class="res"></span></span><span class="tint" aria-hidden="true"></span>`;
+}
+const pkTheme = p => p.color === "purple" ? "clear" : p.color;
+const pkHref = () => location.pathname + location.search + "#pocket" + (pkS.tab === "home" ? "" : "-" + pkS.tab);
+const pkUrl = () => { try { history.replaceState(null, "", pkHref()); } catch(e){} };
+function pkDock(p){
+  const cn = (PK_COLORS.find(x => x[0] === p.color) || PK_COLORS[0])[1], name = esc(ON());
+  return `<nav class="pk-dock dockm t-${pkTheme(p)}" aria-label="Pocket Starla menu">
+      <button type="button" class="pk-dk dtog" data-a="dock-toggle" aria-expanded="${pkS.dock}" aria-controls="pk-dockp">${pkIco("menu", "pk-i")}<span>Menu</span><span class="dsub">${pkS.dock ? "" : esc((p.clear ? "Clear " : "") + cn.toLowerCase())}</span>${pkIco(pkS.dock ? "up" : "dn", "pk-i")}</button>
+      <div id="pk-dockp" class="dockp"${pkS.dock ? "" : " hidden"}>
+        <div class="dlinks">
+          <a class="pk-dk" href="${esc(pkHref())}" data-a="book">${pkIco("book", "pk-i")}<span>Bookmark</span></a>
+          <button type="button" class="pk-dk" data-a="dock" data-v="home" aria-label="Starmatic home">${pkIco("house", "pk-i")}<span>Home</span></button>
+          <button type="button" class="pk-dk" data-a="dock" data-v="about" aria-label="About ${name}">${pkIco("about", "pk-i")}<span>About</span></button>
+        </div>
+        <div class="namef"><label for="pk-name">Her name</label><div class="nmrow"><input id="pk-name" maxlength="24" value="${name}" placeholder="Starla" autocomplete="off" enterkeyhint="done"><button type="button" class="pk-btn" data-a="rename">Save</button></div></div>
+        <fieldset class="casef"><legend>Case</legend>
+          <label class="clr"><input type="checkbox" id="case-clear" data-c="clear"${p.clear ? " checked" : ""}> Clear, so the chip shows</label>
+          <div class="sw" role="radiogroup" aria-label="Case color">${PK_COLORS.map(([k, n, hex]) => `<label class="swl"><input type="radio" name="case-color" value="${k}" data-c="color"${p.color === k ? " checked" : ""}><span class="dotc" style="--sw:${hex}" aria-hidden="true"></span><span>${esc(n)}</span></label>`).join("")}</div>
+        </fieldset>
+      </div>
+      <div class="pk-out">
+        <a class="pk-dk" href="https://github.com/voltarae/starmatic" target="_blank" rel="noopener">${pkIco("code", "pk-i")}<span>Starla on GitHub</span></a>
+        <a class="pk-dk" href="${PK_THANKS}" target="_blank" rel="noopener">${pkIco("heart", "pk-i")}<span>Thank Volta</span></a>
+      </div>
+    </nav>`;
+}
+function pocketHTML(draw){
+  const p = pocket(), tabs = PK_TABS(), n = tabs.findIndex(x => x[0] === pkS.tab) + 1, dark = pkNight() && p.lights === false, left = pkLeft(), name = esc(ON());
+  const b = (k, label, kb, cls) => `<button type="button" class="pk-key${cls ? " " + cls : ""}" data-a="key" data-k="${k}" aria-label="${esc(label)}" aria-keyshortcuts="${kb}">${pkIco(k, "pk-i")}</button>`;
+  return `<div class="pk-wrap t-${pkTheme(p)}"><span class="pk-nub" aria-hidden="true"></span>
+    <div class="pk-device ${p.clear ? `is-clear c-${p.color}` : `s-${p.color}`}">${p.clear ? pkBoard() : ""}
+      <div class="pk-bezel"><div class="pk-lcd${dark ? " lcd-dark" : ""}">
+        <div class="pk-menu" role="toolbar" aria-label="${name} screens">${tabs.map(([k, nm]) => `<button type="button" class="pk-mi${k === pkS.tab ? " sel" : ""}" data-a="tab" data-v="${k}" aria-label="${esc(nm)}${k === "mis" && left ? `, ${left} to do` : ""}"${k === pkS.tab ? ' aria-current="page"' : ""} tabindex="${k === pkS.tab ? 0 : -1}" title="${esc(nm)}">${PK_SPR[k]()}${k === "mis" && left ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}</button>`).join("")}</div>
+        <div class="pk-sw"><section class="pk-scr scr" tabindex="0" aria-label="${esc(pkName(pkS.tab))}, screen ${n} of ${tabs.length}">${pkScreen(draw)}</section><span class="pk-more" aria-hidden="true">More${pkIco("dn", "pk-i")}</span></div>
+        <div class="pk-line"><p class="pk-msg" role="status">${esc(pkS.msg)}</p><p class="pk-hint" aria-hidden="true"></p></div>
+      </div></div>
+      <div class="pk-keys" role="group" aria-label="Keychain buttons">
+        <span class="pk-kl"><small aria-hidden="true">Move</small><span class="pk-pad">${b("up", "Up: scroll up", "ArrowUp", "pk-dp")}${b("prev", `Left: ${pkName(pkStep(-1))}`, "ArrowLeft", "pk-dp")}<span class="pk-hub" aria-hidden="true"></span>${b("nxt", `Right: ${pkName(pkStep(1))}`, "ArrowRight", "pk-dp")}${b("dn", "Down: scroll down", "ArrowDown", "pk-dp")}</span></span>
+        <span class="pk-kr"><span class="pk-kb"><small aria-hidden="true">Enter</small><span class="pk-well">${b("ent", "Enter", "Enter")}</span></span><span class="pk-kb"><small aria-hidden="true">Esc</small><span class="pk-well pk-ws">${b("esc", pkS.tab === "home" ? "Escape: close Pocket Starla" : "Escape: back to the menu", "Escape", "pk-sm")}</span></span><span class="pk-mark" aria-hidden="true">Pocket Starla</span></span>
+      </div>
+    </div></div>
+    ${pkDock(p)}`;
+}
+// What Enter does on each screen, and the words it says it with
+function pkEnter(box, act){
+  const q = s => box.querySelector(".pk-scr " + s), sc = box.querySelector(".pk-scr");
+  const down = () => sc && sc.scrollHeight - sc.scrollTop - sc.clientHeight > 6 ? {t:"Scroll down", run:() => { sc.scrollTop += Math.round(sc.clientHeight * .7); pkMore(box); }} : null;
+  if (pkS.tab === "home"){ const nx = pkNext(); return {t:nx.ent, run:() => nx.act ? act(nx.act) : act("go", nx.go)}; }
+  if (pkS.tab === "prog"){
+    if (pkS.pick) return {t:"Close the list", run:() => act("pickopen")};
+    if (!pkS.picked) return {t:"Pick a Sky", run:() => act("pickopen")};
+    const pri = q(".pri:not([disabled])"); if (pri) return {t:pri.textContent.trim().replace(/\s+/g, " "), el:pri};
+    return down() || {t:"Change Sky", run:() => act("pickopen")};
+  }
+  const el = q(".pri:not([disabled])") || q("button:not([disabled])");
+  return el ? {t:el.textContent.trim().replace(/\s+/g, " "), el} : down() || {t:"Scroll down", run:() => { if (sc) sc.scrollTop += 80; }};
 }
 // A bookmark to #pocket or #pocket-<screen> opens Pocket Starla on that screen.
 function pocketAsked(){
   const m = location.hash.match(/^#pocket(?:-(\w+))?$/);
   if (!m) return null;
-  return PK_TABS.some(x => x[0] === m[1]) ? m[1] : "home";
+  return PK_TABS().some(x => x[0] === m[1]) ? m[1] : "home";
 }
-const pkHref = () => location.pathname + location.search + "#pocket" + (pkTab === "home" ? "" : "-" + pkTab);
-const pkUrl = () => history.replaceState(null, "", pkHref());
-// The screen takes the height left in the window, so the keychain and its links fit with nothing to scroll but the
-// screen: tried at its tallest, then made shorter by what spills over. Only the frame around it counts, so every
-// screen comes out the same height.
+// The screen takes the height left in the window, so the keychain and its menu fit with nothing to scroll but the screen
 function pkFit(){
-  const box = $("#pk"), dock = box && box.querySelector(".pk-dock"); if (!dock) return;
+  const box = $("#pk"), dock = box && box.querySelector(".pk-dock .dtog"); if (!dock) return;
   const h = () => { box.style.setProperty("--pk-h", "250px"); return 250 - Math.max(0, dock.getBoundingClientRect().bottom + scrollY + 10 - innerHeight); };
   box.classList.remove("pk-tight");
   let got = h();
-  if (got < 150){ box.classList.add("pk-tight"); got = h(); }   // a short window: a slimmer keychain leaves the screen more room
+  if (got < 150){ box.classList.add("pk-tight"); got = h(); }
   box.style.setProperty("--pk-h", Math.max(72, got) + "px");
   pkMore(box);
 }
-// "More" shows while there's more of the screen below; tapping it does what Down does
-function pkMore(box){
-  const sw = box && box.querySelector(".pk-sw"), sc = sw && sw.querySelector(".pk-scr"); if (!sc) return;
-  sw.classList.toggle("more", sc.scrollTop + sc.clientHeight < sc.scrollHeight - 4);
-}
-addEventListener("resize", pkFit);
-// Bookmark: share the page's address (on a phone or iPad, Add Bookmark is in that sheet), or copy it
+function pkMore(box){ const sw = box && box.querySelector(".pk-sw"), sc = sw && sw.querySelector(".pk-scr"); if (!sc) return; sw.classList.toggle("more", sc.scrollTop + sc.clientHeight < sc.scrollHeight - 4); }
+addEventListener("resize", () => { if (!pkS.dock) pkFit(); });
 function pkBook(a, say){
   const url = a.href;
-  if (navigator.share) return navigator.share({title:`Pocket ${ON()}`, url}).then(() => say("Saved! Pick Add Bookmark there to keep me close."), () => {});
-  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(url).then(() => say("Link copied. Save it as a bookmark."), () => { location.href = url; });
-  location.href = url;
+  if (navigator.share) return navigator.share({title:"Pocket Starla", url}).then(() => say("Saved! Pick Add Bookmark there to keep me close."), () => {});
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(url).then(() => say("Link copied. Save it as a bookmark."), () => say("Copy this page’s address to keep me close."));
+  say("Copy this page’s address to keep me close.");
 }
 // On Pocket Starla's page the keys work even when nothing in it has the focus
 let pkKeys = null;
 document.addEventListener("keydown", e => { if (pkKeys && $("#pk") && (e.target === document.body || e.target === document.documentElement)) pkKeys(e); }, true);
-function pkMeter(label, val, max, shown){
-  return `<div class="pk-meter"><span id="pkm-${label.replace(/\W/g, "")}">${label}</span><span class="pk-bar" role="meter" aria-labelledby="pkm-${label.replace(/\W/g, "")}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${val}" aria-valuetext="${esc(shown)}"><i style="width:${max ? Math.min(100, val/max*100) : 100}%"></i></span><span class="num">${esc(shown)}</span></div>`;
-}
-function pkScreen(r){
-  const o = S.orbit, p = pocket(), t = todayISO(), name = esc(ON());
-  if (pkTab === "now"){
-    const P = guidePlan(r), steps = P.top.slice(0, 3);
-    return `<h4>What's next</h4><ol class="pk-list">${steps.map((x, i) => `<li class="pk-card${i === 0 ? " first" : ""}"><p>${x.html}</p>${x.go ? `<button class="pk-btn${i === 0 ? " pri" : ""}" data-pk="go" data-to="${esc(x.go[0])}">${esc(x.go[1])}</button>` : ""}</li>`).join("")}</ol>
-      ${P.next[0] ? `<p class="pk-small"><b>Coming up:</b> ${pkText(P.next[0].html)}</p>` : ""}`;
-  }
-  if (pkTab === "mis"){
-    const ready = pkReady(), all = p.cl.length === PK_MIS.length;
-    return `<h4>Today's missions</h4><p class="pk-small">${all ? `Supernova day! All four done.` : `Claim each one for +${PK_XP} XP and fuel. All four is a supernova day.`}</p>
-      <ul class="pk-list">${PK_MIS.map(m => { const done = m.ok(t), got = p.cl.includes(m.id);
-        return `<li class="pk-row${got ? " got" : ""}"><span>${got ? pkSvg("ok") : ""}${esc(m.name)}</span>${got ? `<span class="pk-small">Claimed</span>`
-          : done ? `<button class="pk-btn pri" data-pk="claim" data-m="${m.id}">Claim +${PK_XP}</button>` : `<button class="pk-btn" data-pk="go" data-to="${m.go}">${esc(m.btn)}</button>`}</li>`; }).join("")}</ul>
-      <p class="pk-small">Supernova days in a row: <b>${p.last && daysBetween(p.last, t) <= 1 ? p.days : 0}</b></p>
-      ${ready.length ? `<p class="sr-only">${ready.length} ready to claim</p>` : ""}`;
-  }
-  if (pkTab === "gear"){
-    const lv = orbLevel(o.xp);
-    return `<h4>Wardrobe</h4><ul class="pk-gear">${ORB_GEAR.map(g => lv >= g.lv
-      ? `<li><button class="pk-btn" data-pk="wear" data-g="${g.id}" aria-pressed="${o.wear.includes(g.id)}">${esc(g.name)}</button></li>`
-      : `<li class="pk-lock">${pkSvg("lock")}${esc(g.name)}, level ${g.lv}</li>`).join("")}</ul>
-      <h4 id="pk-shell-h">Shell</h4><div class="pk-seg" role="group" aria-labelledby="pk-shell-h">${PK_SHELLS.map(([k, n]) => `<button data-pk="shell" data-s="${k}" aria-pressed="${p.shell === k}">${n}</button>`).join("")}</div>`;
-  }
-  const lv = orbLevel(o.xp), lo = ORB_LEVELS[lv-1], hi = ORB_LEVELS[lv] ?? lo, fuel = orbFuel(), tip = orbTips(r)[0];
-  const face = pkSay ? "stars" : fuel < 30 ? "hungry" : tip.face;
-  return `<div class="pk-pet"><span class="pk-bot" role="img" aria-label="${name}, a pixel-art space robot">${orbSVG({face, pose:"wave", gear:o.wear})}</span>
-      <div><p class="pk-name"><span class="pk-plate">POCKET ${name.toUpperCase()} · LV ${lv}</span></p>
-    ${pkMeter("Fuel", fuel, 100, fuel + "%")}
-    ${pkMeter("XP", hi > lo ? o.xp - lo : 1, hi > lo ? hi - lo : 1, hi > lo ? `${o.xp} / ${hi}` : `${o.xp}, max`)}</div></div>
-    ${(() => { const full = pkText(tip.html), sh = pkShort(full); return sh === full ? `<p class="pk-say">${esc(full)}</p>` : `<p class="pk-say"><span aria-hidden="true">${esc(sh)}</span><span class="sr-only">${esc(full)}</span></p>`; })()}
-    <p class="pk-small">Day streak ${o.daily.days} · ${p.cl.length} of ${PK_MIS.length} missions</p>`;
-}
-function pocketHTML(){
-  const r = compute(), p = pocket(), ready = pkReady().length, lv = orbLevel(S.orbit.xp);
-  return `<div class="pk-wrap t-${p.shell}"><div class="pk-nub" aria-hidden="true"></div>
-    <div class="pk-device s-${p.shell}">
-      <div class="pk-bezel"><div class="pk-lcd">
-        <div class="pk-menu" role="toolbar" aria-label="Pocket menu">${PK_TABS.map(([k, n]) => `<button class="pk-mi${k === pkTab ? " sel" : ""}" data-pk="tab" data-t="${k}" aria-label="${n}${k === "mis" && ready ? `, ${ready} ready` : ""}"${k === pkTab ? ' aria-current="page"' : ""} tabindex="${k === pkTab ? 0 : -1}">${pkSvg(k)}${k === "mis" && ready ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}</button>`).join("")}</div>
-        <div class="pk-sw"><section class="pk-scr" tabindex="0" aria-label="${pkName(pkTab)}, screen ${PK_TABS.findIndex(x => x[0] === pkTab) + 1} of ${PK_TABS.length}">${pkScreen(r)}</section><span class="pk-more" aria-hidden="true">More${pkSvg("dn")}</span></div>
-        <div class="pk-line"><p class="pk-msg" role="status">${esc(pkSay)}</p><p class="pk-hint" aria-hidden="true"></p></div>
-      </div></div>
-      <div class="pk-keys" role="group" aria-label="Keychain buttons">
-        ${(() => { const b = (k, label, kb, cls) => `<button class="pk-key${cls ? " " + cls : ""}" data-pk="key" data-k="${k}" aria-label="${esc(label)}" aria-keyshortcuts="${kb}">${pkSvg(k)}</button>`;
-          // a cross pad (Up and Down scroll, Left and Right change the screen), a big round Enter, and a small Esc beside it
-          return `<span class="pk-kl"><small aria-hidden="true">Move</small><span class="pk-pad">${b("up", "Up: scroll up", "ArrowUp", "pk-dp")}${b("prev", `Left: ${pkName(pkStep(-1))}`, "ArrowLeft", "pk-dp")}<span class="pk-hub" aria-hidden="true"></span>${b("nxt", `Right: ${pkName(pkStep(1))}`, "ArrowRight", "pk-dp")}${b("dn", "Down: scroll down", "ArrowDown", "pk-dp")}</span></span>
-            <span class="pk-kr"><span class="pk-kb"><small aria-hidden="true">Enter</small><span class="pk-well">${b("ent", "Enter", "Enter")}</span></span><span class="pk-kb"><small aria-hidden="true">Esc</small><span class="pk-well pk-ws">${b("esc", pkTab === "home" ? `Escape: close Pocket ${ON()}` : "Escape: back to the menu", "Escape", "pk-sm")}</span></span><span class="pk-mark" aria-hidden="true">Pocket ${esc(ON())}</span></span>`; })()}
-      </div>
-    </div></div>
-    <nav class="pk-dock t-${p.shell}" aria-label="Pocket ${esc(ON())} links">
-      <a class="pk-dk" href="${esc(pkHref())}" data-pk="book">${pkSvg("book")}<span>Bookmark</span></a>
-      <button class="pk-dk" data-pk="home" aria-label="Starmatic home">${pkSvg("home")}<span>Home</span></button>
-      <button class="pk-dk" data-pk="about" aria-label="About ${esc(ON())}">${pkSvg("about")}<span>About</span></button>
-    </nav>`;
-}
-function pkClaim(id){
-  const t = todayISO(), p = pocket(), m = PK_MIS.find(x => x.id === id);
-  if (!m || !m.ok(t) || p.cl.includes(id)) return;
-  p.cl.push(id);
-  let up = orbGain(PK_XP, PK_FUEL), msg = `Mission claimed! +${PK_XP} XP.`;
-  if (p.cl.length === PK_MIS.length){
-    p.days = p.last && daysBetween(p.last, t) === 1 ? p.days + 1 : 1; p.last = t;
-    up = orbGain(PK_ALL_XP, 100) || up; msg = `Supernova day! +${PK_XP + PK_ALL_XP} XP and a full tank.`;
-  }
-  if (up) msg += ` Level ${up.level}!${up.got ? " " + up.got.say : ""}`;
-  pkSay = msg; persist();
-}
-// A step's button from inside the pocket: close it, then do what the step says.
-function pkGo(to){
+// A button that leaves the keychain: close it, then go there in Starmatic
+function pkLeave(to){
   closeSheet();
-  if (to === "daily") return orbGo("quiz", true);
-  if (to === "feed" || to === "quiz") return orbGo(to);
-  if (to === "study"){ const f = guidePlan(compute()).focus; return f ? guideGo("study:" + f.id) : S.galaxies.length ? guideGo("study:" + S.galaxies[0].id) : galaxyEdit(null); }
-  if (to === "star"){ const f = guidePlan(compute()).focus; if (f) return openGalaxy(f.id); view = "classes"; render(); return scrollTo({top:0}); }
-  guideGo(to);
+  if (to === "build" || to === "about" || to === "home" || to === "classes"){ view = to === "build" ? "guide" : to === "about" ? "orbit" : to === "classes" ? "classes" : "sky"; render(); return scrollTo({top:0}); }
+  if (to === "acct"){ fileSheet(); const d = $("#x-acct-box"); if (d && !d.open){ d.open = true; d.dispatchEvent(new Event("toggle")); } }
 }
 function pocketOpen(tab){
-  pkTab = PK_TABS.some(x => x[0] === tab) ? tab : "home"; pkSay = "";
-  openSheet(`<h3 class="pk-h">Pocket ${esc(ON())}</h3><div id="pk">${pocketHTML()}</div>`, card => {
+  Object.assign(pkS, {tab: PK_TABS().some(x => x[0] === tab) ? tab : "home", pick:false, picked:false, dock:false, msg:"", form:{}, turn:null, study:false, act:null, acct:null, skies:{}, turned:[]});
+  if (pkS.quiz && pkS.quiz.done) pkS.quiz = null;
+  openSheet(`<h3 class="pk-h">Pocket Starla</h3><div id="pk"></div>`, card => {
     const box = card.querySelector("#pk");
-    const label = () => { const e = pkEnter(box), k = box.querySelector('[data-k="ent"]'), h = box.querySelector(".pk-hint");
-      if (k) k.setAttribute("aria-label", "Enter: " + e.t); if (h) h.textContent = "Enter: " + e.t; };
     const draw = keep => {
-      const top = keep === ".pk-scr" ? 0 : null;
-      box.innerHTML = pocketHTML(); pkFab(); label(); pkUrl(); pkFit();
-      const f = keep && box.querySelector(keep); if (f) f.focus({preventScroll:true});
-      if (top !== null) box.querySelector(".pk-scr").scrollTop = 0;
+      const p = pocket(); pkRoll(p); pkAllDone();
+      const sc = box.querySelector(".pk-scr"), top = keep === "stay" && sc ? sc.scrollTop : 0;
+      box.innerHTML = pocketHTML(draw);
+      const e = pkEnter(box, act), k = box.querySelector('[data-k="ent"]'), h = box.querySelector(".pk-hint");
+      if (k) k.setAttribute("aria-label", "Enter: " + e.t); if (h) h.textContent = "Enter: " + e.t;
+      if (keep === "stay") box.querySelector(".pk-scr").scrollTop = top;
+      else if (keep){ const f = box.querySelector(keep); if (f) f.focus({preventScroll:true}); }
+      pkFab(); pkUrl(); if (!pkS.dock) pkFit(); else pkMore(box);
+      persistQuiet();
     };
-    const tabTo = (k, keep) => { pkTab = k; pkSay = ""; draw(keep || `.pk-mi[data-t="${k}"]`); };
-    label(); pkUrl(); pkFit();
+    // the pet's own state (fun, rest, the day's page) is saved without marking the sky as changed for a few drifting meters
+    const persistQuiet = () => { if (!S.example) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+    const goTab = (k, keep) => { pkS.tab = k; pkS.msg = ""; pkS.pick = false; pkS.picked = false; if (k !== "quiz" && pkS.quiz && pkS.quiz.done) pkS.quiz = null; pkS.turn = null; pkS.study = false; draw(keep || `.pk-mi[data-v="${k}"]`); };
+    const act = (a, v, el) => {
+      const p = pocket();
+      if (a === "tab") return goTab(v);
+      if (a === "go"){ if (v === "study"){ pkS.tab = "mis"; pkS.study = true; pkS.msg = ""; return draw("#st-gal"); } return goTab(v, ".pk-scr"); }
+      if (a === "build" || a === "classes" || a === "acct") return pkLeave(a);
+      if (a === "pat"){ pkS.act = "pat"; const t = PK_DYK[p.dykI++ % PK_DYK.length]; pkBump("fun", 3); pkSay("Did you know? " + t.t); return draw(".petbtn"); }
+      if (a === "dyknext"){ p.dykI++; return draw('[data-a="dyknext"]'); }
+      if (a === "dykgo"){ const t = PK_DYK[p.dykI % PK_DYK.length]; if (t.go[0] === "menu"){ pkS.dock = true; return draw("#pk-name"); } if (t.go[1]) pkS.form = {kind:t.go[1]}; return goTab(t.go[0], ".pk-scr"); }
+      if (a === "lights"){ p.lights = p.lights === false; pkSay(p.lights ? "Lights on. Morning already?" : "Lights off. Goodnight!"); return draw('[data-a="lights"]'); }
+      if (a === "kind"){ pkRead(); pkS.form.kind = v; return draw(`[data-a="kind"][data-v="${v}"]`); }
+      if (a === "feed"){ if (pkFeed()) return draw('[data-a="feed"]'); return; }
+      if (a === "qstart"){ pkStartQuiz(v); pkS.msg = ""; return draw(".pk-scr"); }
+      if (a === "qend"){ pkS.quiz = null; return draw(".pk-scr"); }
+      if (a === "qpick"){ const q = pkS.quiz.q; q.pick = +v; pkAnswer(q.opts[+v] === q.ans); return draw('[data-a="qnext"]'); }
+      if (a === "qorder"){ const q = pkS.quiz.q, i = +v;
+        if (i === q.got.length){ q.got.push(i); if (q.got.length === q.items.length) pkAnswer(q.miss === 0, q.miss ? `All in order, with ${q.miss} wrong tap${q.miss > 1 ? "s" : ""}. I’ll bring it back soon.` : null); }
+        else { q.miss++; pkSay("Not that one yet…"); } return draw(q.answered ? '[data-a="qnext"]' : "stay"); }
+      if (a === "qshow"){ pkS.quiz.q.shown = true; return draw('[data-a="qself"]'); }
+      if (a === "qself"){ pkAnswer(v === "1", v === "1" ? null : "A good one to sit with. I’ll bring it back soon."); return draw('[data-a="qnext"]'); }
+      if (a === "qnext"){ pkNextQ(); return draw(".pk-scr"); }
+      if (a === "turnopen"){ pkS.turn = v; return draw(`[id="pts-${v.replace(/"/g, "")}"]`); }
+      if (a === "turncancel"){ pkS.turn = null; return draw("stay"); }
+      if (a === "turnin"){
+        const q = S.courses.flatMap(c => c.quests).find(x => x.id === v), inp = document.getElementById("pts-" + v); if (!q) return draw("stay");
+        const n = Math.max(0, parseFloat(inp && inp.value) || 0);
+        q.score = Math.round(n * 100) / 100; q.done = true; pkS.turn = null; pkS.turned.push(q); pkBump("fun", 4);
+        const up = orbGain(15, 5); persist(); cheer();
+        pkSay(`Turned in! ${fmtN(q.score)} of ${fmtN(q.max)} points. ${q.score ? "Nice work." : "Done is done."}${pkUp(up)}`); return draw(".pk-scr");
+      }
+      if (a === "studyopen"){ pkS.study = true; return draw("#st-gal"); }
+      if (a === "studylog"){
+        const g = $("#st-gal").value, mn = Math.max(1, parseInt($("#st-min").value, 10) || 20);
+        S.study.push({id:newId(), title:`${pkGal(g)} study`, date:todayISO(), kind:"study", hours:Math.round(mn / 60 * 100) / 100, galaxy:g, outcome:null, note:"Logged in Pocket Starla"});
+        pkS.study = false; const up = orbGain(10, 5); persist(); cheer();
+        pkSay(`${mn} minutes of ${pkGal(g)} logged. That counts!${pkUp(up)}`); return draw('[data-a="mistick"][data-v="study"]');
+      }
+      if (a === "mistick"){ const m = PK_MIS.find(x => x.id === v);
+        if (m.ok(todayISO())){ pkSay("You did this one today already!"); return draw(`[data-a="mistick"][data-v="${v}"]`); }
+        if (p.done[v]) delete p.done[v]; else p.done[v] = 1; persist(); return draw(`[data-a="mistick"][data-v="${v}"]`); }
+      if (a === "owntick"){ const o = p.own.find(x => x.id === v); if (o){ o.done = !o.done; persist(); } return draw(`[data-a="owntick"][data-v="${v}"]`); }
+      if (a === "owndel"){ p.own = p.own.filter(x => x.id !== v); persist(); return draw("#own-in"); }
+      if (a === "ownadd"){ const i = $("#own-in"), t = i.value.trim(); if (!t) return i.focus(); p.own.push({id:newId(), text:t.slice(0, 60), done:false}); persist(); pkSay("Goal added. You’ve got this!"); return draw("#own-in"); }
+      if (a === "rename"){ const i = box.querySelector("#pk-name"), n = orbName(i && i.value);
+        if (n && n !== "Starla") S.orbit.name = n; else delete S.orbit.name; persist(); render();
+        pkSay(`Hi! I’m ${ON()} now.`); return draw("#pk-name"); }
+      if (a === "pickopen"){ pkS.pick = !pkS.pick; return draw(pkS.pick ? '.picko[aria-current="true"]' : ".pickb"); }
+      if (a === "pick"){ pkS.pick = false; pkS.picked = true; pkS.sky = v; const it = pkSkyList().find(x => x[0] === v);
+        if (pkS.skies[v] === "err") delete pkS.skies[v];
+        pkS.msg = ""; return draw(".pickb"); }
+      if (a === "dock-toggle"){ pkS.dock = !pkS.dock; return draw(".dtog"); }
+      if (a === "book") return pkBook(el, m => { pkSay(m); draw('[data-a="book"]'); });
+      if (a === "dock") return pkLeave(v);
+      if (a === "key"){
+        if (v === "up" || v === "dn"){ const s = box.querySelector(".pk-scr"); s.scrollTop += Math.round(s.clientHeight * .7) * (v === "dn" ? 1 : -1); return pkMore(box); }
+        if (v === "prev" || v === "nxt") return goTab(pkStep(v === "nxt" ? 1 : -1), `[data-k="${v}"]`);
+        if (v === "esc"){ if (pkS.tab === "home") return closeSheet(); return goTab("home", '[data-k="esc"]'); }
+        const e = pkEnter(box, act); if (e.run) return e.run(); if (e.el) return e.el.click();
+      }
+    };
+    draw();
     box.addEventListener("scroll", () => pkMore(box), true);
     box.addEventListener("click", e => {
-      if (e.target.closest(".pk-more")) return box.querySelector('[data-k="dn"]').click();
-      const b = e.target.closest("[data-pk]"); if (!b) return;
-      const a = b.dataset.pk;
-      if (a === "book"){ e.preventDefault(); return pkBook(b, m => { pkSay = m; draw('[data-pk="book"]'); }); }
-      if (a === "home"){ closeSheet(); view = "sky"; render(); return scrollTo({top:0}); }
-      if (a === "about"){ closeSheet(); view = "orbit"; render(); return scrollTo({top:0}); }
-      if (a === "tab") return tabTo(b.dataset.t);
-      if (a === "key"){
-        const k = b.dataset.k, keep = `[data-k="${k}"]`;
-        if (k === "up" || k === "dn"){ const sc = box.querySelector(".pk-scr"); sc.scrollTop += Math.round(sc.clientHeight * .7) * (k === "dn" ? 1 : -1); return; }
-        if (k === "prev" || k === "nxt") return tabTo(pkStep(k === "nxt" ? 1 : -1), keep);
-        if (k === "esc"){ if (pkTab === "home") return closeSheet(); return tabTo("home"); }
-        const en = pkEnter(box);
-        if (en.el){ const what = en.el.dataset.pk; en.el.click(); if (what !== "go"){ const f = box.querySelector(keep); if (f) f.focus({preventScroll:true}); } return; }
-        const tips = orbTips(compute()); pkSay = pkText(tips[++orbTalkI % tips.length].html); return draw(keep);
-      }
-      if (a === "claim"){ pkClaim(b.dataset.m); return draw(pkTab === "mis" ? '.pk-mi[data-t="mis"]' : null); }
-      if (a === "go") return pkGo(b.dataset.to);
-      if (a === "wear"){ const id = b.dataset.g, w = S.orbit.wear; S.orbit.wear = w.includes(id) ? w.filter(x => x !== id) : [...w, id];
-        pkSay = S.orbit.wear.includes(id) ? ORB_GEAR.find(g => g.id === id).say : "Back to my everyday look."; persist(); return draw(`[data-g="${id}"]`); }
-      if (a === "shell"){ pocket().shell = b.dataset.s; pkSay = `New ${PK_SHELLS.find(s => s[0] === b.dataset.s)[1].toLowerCase()} shell!`; persist(); return draw(`[data-s="${b.dataset.s}"]`); }
+      if (e.target.closest(".pk-more")) return act("key", "dn");
+      const b = e.target.closest("[data-a]"); if (!b || !box.contains(b)) return;
+      if (b.tagName === "A") e.preventDefault();
+      act(b.dataset.a, b.dataset.v || b.dataset.k, b);
     });
-    // Left and Right change the screen, Up and Down scroll it, Home and End jump along the menu. Escape goes back
-    // to the menu on the home screen; from there, it closes. They work anywhere on the page while it's open.
+    box.addEventListener("change", e => {
+      const el = e.target, k = el.dataset && el.dataset.c, p = pocket(); if (!k) return;
+      if (k === "clear"){ p.clear = el.checked; pkSay(p.clear ? "Clear case: you can see my chip!" : "Solid case. Cozy!"); persist(); return draw("#case-clear"); }
+      if (k === "color"){ p.color = el.value; persist(); return draw(`input[name="case-color"][value="${el.value}"]`); }
+    });
+    // Left and Right change the screen, Up and Down scroll it. Escape goes back to the menu; on the home screen, it closes.
     const keys = e => {
+      if (e.key === "Escape" && pkS.dock && e.target.closest && e.target.closest(".dockm")){ e.preventDefault(); e.stopPropagation(); pkS.dock = false; return draw(".dtog"); }
+      if (e.key === "Enter" && e.target.id === "own-in"){ e.preventDefault(); return act("ownadd"); }
+      if (e.key === "Enter" && e.target.id === "pk-name"){ e.preventDefault(); return act("rename"); }
       if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || "") || e.altKey || e.ctrlKey || e.metaKey) return;
-      const mi = e.target.closest && e.target.closest(".pk-mi"), sc = box.querySelector(".pk-scr"), loose = e.target === document.body || e.target === document.documentElement;
-      if (/^(ArrowDown|ArrowUp|PageDown|PageUp)$/.test(e.key) && sc){
-        e.preventDefault(); const by = /Page/.test(e.key) ? Math.round(sc.clientHeight * .85) : 40;
-        sc.scrollTop += /Down/.test(e.key) ? by : -by; return;
+      if (pkS.pick && e.target.closest && e.target.closest(".pick")){
+        if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); pkS.pick = false; return draw(".pickb"); }
+        const os = [...box.querySelectorAll(".picko")], i = os.indexOf(e.target);
+        const j = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? os.length - 1 : null;
+        if (j !== null && os.length){ e.preventDefault(); e.stopPropagation(); return os[Math.max(0, Math.min(os.length - 1, j < 0 && i < 0 ? 0 : j))].focus(); }
       }
-      if (e.key === "Escape" && (pkTab !== "home" || !mi)){ e.preventDefault(); e.stopPropagation(); return tabTo("home"); }
-      if (e.key === "Enter" && loose){ e.preventDefault(); return box.querySelector('[data-k="ent"]').click(); }
+      const ty = e.target.closest && e.target.closest(".ty");
+      if (ty && /^Arrow(Left|Right|Up|Down)$/.test(e.key)){        // the snack kinds are one radio group: arrows move along it
+        e.preventDefault(); e.stopPropagation(); const i = PK_KINDS.indexOf(ty.dataset.v), d = /Right|Down/.test(e.key) ? 1 : -1;
+        pkRead(); pkS.form.kind = PK_KINDS[(i + d + PK_KINDS.length) % PK_KINDS.length]; return draw(`[data-a="kind"][data-v="${pkS.form.kind}"]`);
+      }
+      const inBox = e.target.closest && e.target.closest("#pk"), loose = e.target === document.body || e.target === document.documentElement;
+      if (!inBox && !loose) return;
+      const mi = e.target.closest && e.target.closest(".pk-mi"), sc = box.querySelector(".pk-scr");
+      if (/^(ArrowDown|ArrowUp|PageDown|PageUp)$/.test(e.key) && sc){ e.preventDefault(); sc.scrollTop += (/Page/.test(e.key) ? Math.round(sc.clientHeight * .85) : 40) * (/Down/.test(e.key) ? 1 : -1); return pkMore(box); }
+      if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); return act("key", "esc"); }
+      if (e.key === "Enter" && (loose || e.target.classList.contains("pk-scr"))){ e.preventDefault(); return act("key", "ent"); }
       const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      const to = d ? pkStep(d) : mi && e.key === "Home" ? PK_TABS[0][0] : mi && e.key === "End" ? PK_TABS[PK_TABS.length - 1][0] : null;
+      const to = d ? pkStep(d) : mi && e.key === "Home" ? "home" : mi && e.key === "End" ? "prog" : null;
       if (!to) return;
       e.preventDefault(); e.stopPropagation();
       const key = e.target.closest && e.target.closest(".pk-key");
-      tabTo(to, mi ? null : key ? `[data-k="${key.dataset.k}"]` : ".pk-scr");
+      goTab(to, mi ? null : key ? `[data-k="${key.dataset.k}"]` : ".pk-scr");
     };
     card.addEventListener("keydown", keys); pkKeys = keys;
   });
 }
-// The round button in the corner of every page, with a red dot when a mission is ready to claim.
+// The round button in the corner of every page, with a red dot while missions are left today
 function pkFab(){
   let b = $("#pocket-fab");
   if (!b){ b = document.createElement("button"); b.id = "pocket-fab"; b.className = "pk-fab"; b.onclick = () => pocketOpen(); document.body.appendChild(b); }
-  const n = S ? pkReady().length : 0, name = ON();
-  b.setAttribute("aria-label", `Pocket ${name}${n ? `, ${n} mission${n === 1 ? "" : "s"} ready` : ""}`);
-  b.innerHTML = `<span class="pk-fab-egg s-${pocket().shell}" aria-hidden="true"><span class="pk-fab-lcd">${orbSVG({face: n ? "wow" : "happy", gear:S.orbit.wear})}</span><span class="pk-fab-keys"><i></i><i></i><i></i><i></i></span></span>${n ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}`;
+  const p = pocket(), n = S ? pkLeft() : 0, name = ON();
+  b.setAttribute("aria-label", `Pocket Starla${n ? `, ${n} mission${n === 1 ? "" : "s"} to do` : ""}`);
+  // a tiny copy of the keychain: its loop, case color, screen, cross pad and the two round keys
+  b.innerHTML = `<span class="pk-fab-dev f-${p.color}${p.clear ? " f-clear" : ""}" aria-hidden="true"><span class="pk-fab-loop"></span><span class="pk-fab-lcd">${orbSVG({face: n ? "wow" : "happy", gear:S.orbit.wear})}</span><span class="pk-fab-keys"><span class="pk-fab-pad"></span><span class="pk-fab-btns"><i></i><i></i></span></span></span>${n ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}`;
 }
-
+// On the Starla page: what Pocket Starla is, and how her three meters work
+function pocketAboutHTML(){
+  const p = pocket(), n = esc(ON());
+  return `<details class="orb-pocket"><summary>What is Pocket Starla?</summary>
+    <p>Pocket Starla is ${n} on a little keychain toy. It keeps Starmatic simple: feed her snacks, take her quiz, turn in what’s due and check off today’s missions, all on one screen. Use the arrow keys, Enter and Esc, or just tap.</p>
+    <p><b>Her three meters</b> never stop the game. They show how she’s doing, and she tells you what would help.</p>
+    <ul>
+      <li><b>Fuel</b> is her star fuel. It fills when you learn: feeding snacks, quiz answers, turning in work and logging study time. It drops a little each day you don’t visit.</li>
+      <li><b>Fun</b> goes up when you play together: snacks, quizzes, pats and turned-in work. It slowly drops while she’s awake.</li>
+      <li><b>Rest</b> fills while she sleeps, from 10 at night to 7 in the morning, and slowly drops during the day. At night her screen has a lights-off button too.</li>
+    </ul>
+    <p class="sub" style="margin:0">Right now: Fuel ${Math.round(orbFuel())}%, Fun ${Math.round(p.fun)}%, Rest ${Math.round(p.rest)}%. Finish all of today’s missions for a supernova day.</p>
+    <button type="button" data-orb="pocket">Open Pocket Starla</button>
+  </details>`;
+}
 // ---------------- Taps ----------------
 function openGalaxy(id){ const g = gById(id); if (g) galaxySheet(g); }
 document.addEventListener("click", e => {
