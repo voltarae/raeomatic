@@ -1,6 +1,6 @@
 # Notice
 
-Starmatic
+Raeomatic
 Copyright © 2026 Volta Rae (https://voltarae.com)
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero
@@ -11,12 +11,12 @@ GNU Affero General Public License in [LICENSE](LICENSE) for more details.
 
 ## Names and logo
 
-The license covers the code. It does not give anyone the right to use the names **Starmatic** or **Starla**
-(the star bot), or the Starmatic logo, for their own version, because people should be able to tell Volta
+The license covers the code. It does not give anyone the right to use the names **Raeomatic** or **Starla**
+(the star bot), or the Raeomatic logo, for their own version, because people should be able to tell Volta
 Rae's game apart from a copy. If you publish or run a changed version:
 
 - give the game and its star bot your own names, and your own logo;
-- you may say it is "based on Starmatic by Volta Rae", with a link to https://github.com/voltarae/starmatic;
+- you may say it is "based on Raeomatic by Volta Rae", with a link to https://github.com/voltarae/starmatic;
 - keep the copyright notices and a link to your version's source code, as the license requires.
 
 Playing, sharing links to the game, writing about it and making videos of it are all welcome.

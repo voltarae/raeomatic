@@ -1,6 +1,8 @@
-# Starmatic: read this first
+# Raeomatic: read this first
 
-Starmatic (it was called Goal Galaxy) is a learning game: set a goal, light up the galaxies of skills on the way.
+Raeomatic (it was called Goal Galaxy) is a learning game: set a goal, light up the galaxies of skills on the way.
+The logo writes it Rae-o-matic; everywhere else it's Raeomatic. The code, web paths, storage keys and the repo still
+say starmatic (`X-Starmatic-Token`, the `starmatic/v1` route, voltarae.com/starmatic/): keep those, or saves break.
 It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain things in plain words.
 
 ## How it's built
@@ -13,7 +15,7 @@ It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain th
   (`goal-galaxy-v1`), with safety copies in IndexedDB (`goal-galaxy-safe`).
 - Inside the code the old name stays: the storage keys (`goal-galaxy-…`), the `goalGalaxy:1` mark in
   sky files and the test file name. Renaming them would strand players' skies.
-- Offline, every change is saved on the device. With a Starmatic account connected, changes made offline go up
+- Offline, every change is saved on the device. With a Raeomatic account connected, changes made offline go up
   when the connection is back (the `online` event), or the next time the game opens.
 - Goals are build-your-own. Don't add preset skies to the game. Shared learning maps are Constellations:
   files in `constellations/`, listed in `constellations/index.json` and fetched only when a player opens the
@@ -25,7 +27,7 @@ It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain th
   added (id, version), so adding one twice changes nothing and a newer version shows "Update ready". "Make your
   own" shares only the goal, galaxies, stars and snacks: never progress, grades, classes, the study log or
   pictures. After a merge, `constellations-index.yml` rebuilds `index.json` on `main`.
-- Starmatic accounts are optional: skies saved on voltarae.com (WordPress, in the voltarae.com repo under
+- Raeomatic accounts are optional: skies saved on voltarae.com (WordPress, in the voltarae.com repo under
   `themes/volta/starmatic/`, API `/wp-json/starmatic/v1/`). Connecting sends the player to
   `/starmatic/connect/`, which comes back with a device pass in the address (`#stm_token=…`); the game sends it
   as `X-Starmatic-Token`. Saves carry `base` (the version this copy started from); a `409` means another device
@@ -55,7 +57,9 @@ It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain th
   play. `S.orbit.pocket` (`color, clear, d, done, all, base, days, last, own, fun, rest, t, lights, dykI`) is cleaned by
   `pocketFrom()`, which also reads the old `shell, cl` fields. The menu under the keychain (`.pk-dock`, folded) has
   Bookmark, Home and About, her name, and the case (Clear plus four colors); "Starla on GitHub" and "Thank Volta"
-  (`PK_THANKS`, the voltarae.com pay page) sit under it. The Starla page explains it all (`pocketAboutHTML()`).
+  (`PK_THANKS`, the voltarae.com pay page) sit under it. About opens a panel in the menu (`#pk-about`, `pkS.about`) that
+  says what moves each meter (`pkAboutBody()`); the Starla page has the same under "What is Pocket Starla?"
+  (`pocketAboutHTML()`). Messages show on the screen itself (`.pk-msg` at the top of `.pk-scr`); there's no strip under it.
   Keys (`data-k`): a cross pad (up/prev/nxt/dn round a `.pk-hub` dimple) with Move in its corner, a big round ent and a
   small esc. Up/Down scroll the screen, Left/Right change it, Escape goes back to Home and from there closes; the keys
   work page-wide while it's open (`pkKeys`). Enter's job per screen is `pkEnter()`. The screen's height (`--pk-h`) comes
@@ -69,9 +73,9 @@ It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain th
 
 - The code is AGPL-3.0-or-later (`LICENSE`), copyright Volta Rae. Anyone may use, change and share it; anyone who
   runs a changed copy for others (online included) must share their changed code under the same license.
-- The names Starmatic and Starla and the logo are Volta's (`NOTICE.md`): a changed version needs its own names.
+- The names Raeomatic and Starla and the logo are Volta's (`NOTICE.md`): a changed version needs its own names.
 - AGPL section 13: the game must keep a visible link to its source (the footer's "open source (AGPL)" link).
-- Donations: the footer's "Support Starmatic" goes to voltarae.com/starmatic/support/ (Stripe, run by the
+- Donations: the footer's "Support Raeomatic" goes to voltarae.com/starmatic/support/ (Stripe, run by the
   voltarae.com repo). Never put payment code or keys in this repo.
 
 ## Changing it

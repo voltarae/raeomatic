@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Make your Constellation in Starmatic (**Build → Constellations → Make your own**), tap **Copy the file**, and paste it below.
+        Make your Constellation in Raeomatic (**Build → Constellations → Make your own**), tap **Copy the file**, and paste it below.
         The guide is in [constellations/README.md](https://github.com/voltarae/starmatic/blob/main/constellations/README.md).
   - type: textarea
     id: who

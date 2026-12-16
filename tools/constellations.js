@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Constellations: shared learning maps for Starmatic.
+// Constellations: shared learning maps for Raeomatic.
 //
 // Every file in constellations/ (except ones starting with "_", like the template) is one Constellation.
 // This script checks each one and writes constellations/index.json, the list the game shows on its shelf.

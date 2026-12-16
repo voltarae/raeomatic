@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Starmatic</title>
+<title>Raeomatic</title>
 <meta name="description" content="Set a goal, like Cinematographer. Every class you take and every hour you study earns XP that lights up the galaxies of skills on your way there.">
-<meta property="og:title" content="Starmatic">
+<meta property="og:title" content="Raeomatic">
 <meta property="og:description" content="Set a goal. Light up the galaxies of skills on your way there.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b2725">
@@ -14,11 +14,11 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Starmatic">
+<meta name="apple-mobile-web-app-title" content="Raeomatic">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230b2725'/%3E%3Crect x='7' y='2' width='2' height='12' fill='%239eddd8'/%3E%3Crect x='2' y='7' width='12' height='2' fill='%239eddd8'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23fff'/%3E%3C/svg%3E">
-<!-- Starmatic by Volta Rae (voltarae.com). Copyright (C) 2026 Volta Rae.
+<!-- Raeomatic by Volta Rae (voltarae.com). Copyright (C) 2026 Volta Rae.
      Free and open source under the GNU Affero General Public License v3 or later (see LICENSE and NOTICE.md).
-     The names Starmatic and Starla and the logo are Volta Rae's: a changed version needs its own names.
+     The names Raeomatic and Starla and the logo are Volta Rae's: a changed version needs its own names.
      One self-contained page: everything runs in the visitor's browser. Your sky is kept in this
      browser (localStorage) and can be saved to / opened from a .json file. Nothing is sent anywhere
      unless you connect a Starmatic account (voltarae.com), and nothing loads from other sites except
@@ -89,7 +89,7 @@ textarea{line-height:1.4}
 .life .st.now .ic{outline:2px solid var(--teal);outline-offset:4px}
 .life .st small{display:block;font-weight:400;opacity:.8}
 .hero h1{font-size:clamp(3.4rem,13vw,7rem)}
-.hero h1 span{background:linear-gradient(transparent 62%,var(--teal-soft) 62%)}
+.hero h1 span{background:linear-gradient(transparent 62%,var(--teal-soft) 62%);white-space:nowrap}
 .hero p.lede{max-width:44rem;margin:0;color:var(--gray)}
 
 main{display:flex;flex-direction:column;gap:1.8rem;padding-block:1.2rem 3rem}
@@ -230,7 +230,7 @@ details summary{cursor:pointer;font-weight:700}
 @keyframes glow{50%{opacity:.8}}
 @media (prefers-reduced-motion:reduce){.swarm{display:none}}
 
-/* ---- Starmatic additions ---- */
+/* ---- Raeomatic additions ---- */
 .views{flex:1;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.3rem}
 .views .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:54px;padding:.3rem 0;
   font-size:.72rem;letter-spacing:-.02em;line-height:1.1;border-color:transparent;background:none;min-width:0}
@@ -499,7 +499,7 @@ body.paged .pk-fab{display:none}
 .pk-mi:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 5px #111}
 .pk-i{width:22px;height:22px;flex:none}
 .pk-dot{position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:#e0453a;box-shadow:0 0 0 2px #fff}
-.pk-scr{height:var(--pk-h,220px);max-width:100%;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;overflow-wrap:anywhere;padding-right:2px;font:400 14.5px/1.35 'Courier Prime','Courier New',monospace}
+.pk-scr{height:var(--pk-h,260px);max-width:100%;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;overflow-wrap:anywhere;padding-right:2px;font:400 14.5px/1.35 'Courier Prime','Courier New',monospace}
 .pk-scr:focus-visible{outline:3px solid #1f2618;outline-offset:2px}
 .pk-meter>span{min-width:0}
 .pk-scr h4{margin:.3rem 0 .35rem;font:400 22px/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.05em;border-bottom:2px solid #1f2618}
@@ -532,11 +532,6 @@ body.paged .pk-fab{display:none}
 .pk-seg button{flex:1;min-height:44px;background:#fff;color:#1f2618;border:0;border-radius:0;box-shadow:none;font:400 17px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em;cursor:pointer}
 .pk-seg button+button{border-left:2px solid #1f2618}
 .pk-seg button[aria-pressed="true"]{background:#1f2618;color:#fff}
-.pk-line{display:flex;align-items:center;height:3.1em;margin:4px 0 0;padding:0 .5rem;background:#1f2618;color:#e5ecc8;font:700 12px/1.3 'Courier Prime',monospace;border-radius:4px;overflow:hidden}
-.pk-line>p{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.pk-msg:empty{display:none}
-.pk-msg:not(:empty)+.pk-hint{display:none}
-.pk-hint{opacity:.85}
 /* the keys: Move printed top left beside the cross pad; Enter and Esc printed over their round keys, the pet's name under them */
 .pk-keys{--dp:38px;--side:clamp(4px,calc((100% - 285px) / 2),30px);position:relative;display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.45rem 0 0;padding:0 var(--side)}
 .pk-keys small{font:400 13px/1.15 'Bebas Neue',Impact,sans-serif;letter-spacing:.12em;background:var(--pl,#111);color:var(--pt,#fff);padding:3px 6px 1px;border-radius:5px;white-space:nowrap}
@@ -650,7 +645,8 @@ body.paged .pk-fab{display:none}
 #pk .petbtn .pix.starla{width:auto;height:108px}
 #pk .petbtn .zap-face{width:108px;height:108px}
 #pk .bub{position:absolute;top:0;left:calc(50% + 38px);margin:0!important;display:grid;place-items:center;width:44px;height:40px;background:#fff;border:2px solid #1f2618;border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
-#pk .bub::before{content:"";position:absolute;left:4px;bottom:-9px;width:12px;height:10px;background:#fff;border-left:2px solid #1f2618;border-bottom:2px solid #1f2618;transform:skewX(35deg);clip-path:polygon(0 0,100% 0,0 100%)}
+/* the bubble's point: a small corner under its bottom left, turned to point down toward the pet */
+#pk .bub::before{content:"";position:absolute;left:9px;bottom:-6px;width:9px;height:9px;background:#fff;border-right:2px solid #1f2618;border-bottom:2px solid #1f2618;transform:rotate(55deg)}
 #pk .bub .pix{width:26px;height:26px}
 #pk .bub .bi{width:24px;height:24px;color:#1f2618}
 #pk .zz{position:absolute;top:8px;left:calc(50% - 70px);color:#e5ecc8}
@@ -754,7 +750,7 @@ body.paged .pk-fab{display:none}
 #pk .pk-btn .li{width:16px;height:16px}
 #pk .pk-btn .pix{width:18px;height:18px}
 @media (max-width:360px){#pk .types{grid-template-columns:repeat(4,1fr)}#pk .ty{font-size:9.5px}}
-/* Starmatic's own form, tag and chip styles stay out of the keychain */
+/* Raeomatic's own form, tag and chip styles stay out of the keychain */
 #pk label{color:#1f2618;gap:0}
 #pk .clr,#pk .swl{flex-direction:row;color:#111}
 #pk .chip{padding:0;font-size:0;border:0}
@@ -814,6 +810,20 @@ body.paged .pk-fab{display:none}
 .orb-pocket ul{padding-left:1.2rem}
 .orb-pocket li{margin:.25rem 0}
 .orb-pocket button{margin-top:.3rem}
+/* her message: a card at the top of the screen, every word shown, in place of the old dark strip under it */
+#pk .pk-msg{margin:.1rem 0 .35rem;padding:.35rem .5rem;background:#fff;border:2px solid #1f2618;border-left-width:6px;border-radius:6px;font-weight:700;line-height:1.3}
+#pk .pk-msg:empty{display:none}
+#pk .pk-say,#pk .pk-say>span{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+.orb-meters li{margin:.45rem 0}
+/* her About panel, in the Menu: shows only after About is pressed */
+#pk .aboutp{margin:0 0 .4rem;padding:.45rem .6rem .55rem;border:2px solid var(--pl,#111);border-radius:8px;background:#fff;color:#111;font-size:14px;line-height:1.45}
+#pk .aboutp[hidden]{display:none}
+#pk .aboutp h4{margin:0 0 .3rem;font:400 19px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.06em;color:var(--pl,#111)}
+#pk .aboutp h4:focus-visible{outline:3px solid #111;outline-offset:2px}
+#pk .aboutp p,#pk .aboutp ul{margin:.4rem 0}
+#pk .aboutp ul{padding-left:1.1rem}
+#pk .aboutp .sub{font-size:12.5px;opacity:.75}
+#pk .pk-dk[aria-expanded="true"]{background:#1f2618;color:#fff}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
@@ -827,7 +837,7 @@ body.paged .pk-fab{display:none}
   <div class="hero">
     <div class="hero-text">
       <p class="kick">🎮 A learning game · by Volta Rae</p>
-      <h1><span>Starmatic</span></h1>
+      <h1><span>Rae-o-matic</span></h1>
       <p class="lede">Set a goal, like Cinematographer. Every skill on the way is a galaxy. Your classes and the hours you study earn XP that lights up its stars, and each galaxy that levels up raises your own level.</p>
     </div>
     <div class="scene" id="scene" aria-hidden="true"></div>
@@ -838,7 +848,7 @@ body.paged .pk-fab{display:none}
     <div id="game" style="display:flex;flex-direction:column;gap:1.8rem"></div>
   </main>
 
-  <footer class="foot"><span>Your sky stays in this browser. Save a file to keep a copy or move to another device.</span><span>Free &amp; <a href="https://github.com/voltarae/starmatic">open source (AGPL)</a> · <a href="https://voltarae.com/starmatic/support/">Support Starmatic</a> · &copy; 2026 <a href="https://voltarae.com/">Volta Rae</a></span></footer>
+  <footer class="foot"><span>Your sky stays in this browser. Save a file to keep a copy or move to another device.</span><span>Free &amp; <a href="https://github.com/voltarae/starmatic">open source (AGPL)</a> · <a href="https://voltarae.com/starmatic/support/">Support Raeomatic</a> · &copy; 2026 <a href="https://voltarae.com/">Volta Rae</a></span></footer>
 </div>
 <div id="sheet" hidden></div>
 <div id="toast" class="toast" hidden role="status"></div>
@@ -1210,7 +1220,7 @@ function courseSheet(c){
 }
 
 // =====================================================================
-// Starmatic: the sky of skills
+// Raeomatic: the sky of skills
 // =====================================================================
 // How it plays (like Skyrim's skills):
 // - Your GOAL (say, Cinematographer) sits at the top of the sky.
@@ -2012,7 +2022,7 @@ function studySheet(e, isNew){
 }
 
 // ---------------- Things coming in: a saved sky, a class, an AI's answer, a worksheet ----------------
-const GOAL_PROMPT = `Help me build my learning map for a game called Starmatic.
+const GOAL_PROMPT = `Help me build my learning map for a game called Raeomatic.
 First ask me up to five short questions, one at a time: my goal, why it matters to me, what I can already do, how much time I have each week, and any classes, jobs, licenses or certificates on the way. Then reply with only JSON, in this shape:
 {"goalGalaxy":1,"goal":{"title":"Cinematographer","why":"One sentence, in my words"},
 "galaxies":[{"name":"Lighting","emoji":"💡","color":"Orange","target":40,"after":{"galaxy":"Camera","level":10},"stars":["Light a subject with three-point lighting"]}],
@@ -2028,7 +2038,7 @@ First ask me up to five short questions, one at a time: my goal, why it matters 
 MY GOAL:
 `;
 const WORKSHEET = `GOAL GALAXY WORKSHEET
-Fill in after each colon, then open this page in Starmatic under Guide.
+Fill in after each colon, then open this page in Raeomatic under Guide.
 Lines that start with # are notes and are skipped.
 Copy a GALAXY block for every skill you need.
 
@@ -2165,7 +2175,7 @@ function readIncoming(text){
   text = String(text || "").trim();
   if (!text) throw new Error("Paste a file, an AI's answer or a filled-in worksheet first.");
   const data = jsonIn(text) || readWorksheet(text);
-  if (!data) throw new Error("That isn't a Starmatic file or worksheet. Paste the whole thing, starting with { or GOAL:");
+  if (!data) throw new Error("That isn't a Raeomatic file or worksheet. Paste the whole thing, starting with { or GOAL:");
   if (data.starmaticConstellation) return {sky: cstSky(readConstellation(data))};             // a shared Constellation
   if (data.goalGalaxy || data.goal || Array.isArray(data.galaxies)) return {sky: swapsFrom(data, normalize({...friendly(data), example:false}))};
   const list = Array.isArray(data.courses) ? data.courses : Array.isArray(data.classes) ? data.classes : [data];       // Syllabus Quest file, or one class
@@ -2295,7 +2305,7 @@ function guideSheet(){
     };
     card.querySelector("#gd-ws-dl").onclick = () => {
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([WORKSHEET], {type:"text/plain"}));
-      a.download = "starmatic-worksheet.txt"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+      a.download = "raeomatic-worksheet.txt"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
     card.querySelector("#gd-ws-here").onclick = () => { if (!box.value.trim()) box.value = WORKSHEET; box.rows = 16; box.focus(); fresh(); };
     card.querySelector("#gd-wiz").onclick = () => wizard();
     card.querySelector("#gd-cst").onclick = () => cstShelf();
@@ -2463,7 +2473,7 @@ function wizShow(i, focusSel){
     if (!W.course.name) W.course.name = W.goal;
     const cats = wizLines(W.cats).map(l => l.replace(/[,:\t]\s*[\d.]+\s*%?$/, "").trim()).filter(Boolean);
     html = head(wizT("Graded work", "Classes and due dates"),
-      wizT(`Add the assignments, quizzes and exams, with due dates and points. Students' grades send XP to the galaxies, and I remind them what's due this week. If you don't grade in Starmatic, untick the box.`,
+      wizT(`Add the assignments, quizzes and exams, with due dates and points. Students' grades send XP to the galaxies, and I remind them what's due this week. If you don't grade in Raeomatic, untick the box.`,
         `Is this sky for a class? Add its assignments and due dates, and I'll remind you what's due and how much each one counts. Not for a class? Untick the box and go on.`), "think") + `
       <label class="check"><input type="checkbox" id="wz-graded" data-k="graded" ${W.graded ? "checked" : ""}> ${wizT("This course has graded work", "This sky has a class with graded work")}</label>
       ${W.graded ? `
@@ -2506,7 +2516,7 @@ function wizShow(i, focusSel){
     const empty = sky.galaxies.filter(g => !g.outcomes.length), c = sky.courses[0];
     const dated = c ? c.quests.filter(q => q.due).length : 0;
     html = head("Check it and finish",
-      wizT(`Here's your course sky! Put it in your own Starmatic to try it out, and download the file for your students. They open it from <b>Build</b> or <b>Save</b>, and it becomes their own sky to light up.`,
+      wizT(`Here's your course sky! Put it in your own Raeomatic to try it out, and download the file for your students. They open it from <b>Build</b> or <b>Save</b>, and it becomes their own sky to light up.`,
         `Here's your sky! Once it's in, I'll be on the ${name} tab with your first steps.`), "stars") + `
       <div class="sky">${pic}</div>
       <section class="wiz-sum">
@@ -2574,7 +2584,7 @@ function wizMount(card, key){
     if (dl) dl.onclick = () => {
       const sky = wizSky(), slug = (sky.goal.title || "sky").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "sky";
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({goalGalaxy:1, ...sky}, null, 1)], {type:"application/json"}));
-      a.download = `starmatic-${slug}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      a.download = `raeomatic-${slug}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       bad(""); toast("⬇ Sky file downloaded. Send it to your students.");
     };
     card.querySelector("#wz-done").onclick = () => wizFinish(hasSky() ? "add" : "new");
@@ -2690,7 +2700,7 @@ async function keepLine(el){
   el.innerHTML = `This browser can clear a sky it thinks you've stopped using. A downloaded file is your backup. <a href="#" id="x-keep-ask">Ask it to keep my sky</a>`;
   el.querySelector("#x-keep-ask").onclick = async ev => { ev.preventDefault(); let yes = false; try { yes = await st.persist(); } catch(err){}
     el.textContent = yes ? "🔒 This browser has agreed to keep your sky until you clear it yourself. A downloaded file is still your backup."
-      : "It said not yet. Browsers usually agree once Starmatic is on your home screen or you've used it for a while. Keep a downloaded file."; };
+      : "It said not yet. Browsers usually agree once Raeomatic is on your home screen or you've used it for a while. Keep a downloaded file."; };
 }
 if (isApp() && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
@@ -2759,7 +2769,7 @@ async function historyList(el){
     <span class="actions"><button class="plain" data-save="${c.id}">Save file</button><button class="plain" data-back="${c.id}">Bring back</button></span></div>`).join("");
   el.querySelectorAll("[data-save]").forEach(b => b.onclick = () => { const c = all.find(x => x.id === +b.dataset.save);
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([c.sky], {type:"application/json"}));
-    a.download = `starmatic-${c.at.slice(0, 10)}-copy.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+    a.download = `raeomatic-${c.at.slice(0, 10)}-copy.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
   el.querySelectorAll("[data-back]").forEach(b => b.onclick = () => armed(b, "Tap again: this replaces your sky", () => {
     const c = all.find(x => x.id === +b.dataset.back); let sky; try { sky = readIncoming(c.sky).sky; } catch(err){ return toast("That copy can't be read."); }
     safeCopy("Before bringing back a copy"); openSky(sky); toast(`🕓 Brought back the copy from ${when(c.at)}`); }));
@@ -2771,8 +2781,8 @@ async function safeRescue(){
   } catch(err){}
 }
 
-// ---------------- Starmatic account (optional) ----------------
-// A free Starmatic account on voltarae.com keeps your skies there, so they open on any device. The game
+// ---------------- Raeomatic account (optional) ----------------
+// A free Raeomatic account on voltarae.com keeps your skies there, so they open on any device. The game
 // stays one page on this site: connecting sends you to voltarae.com to log in or sign up, and you come back
 // with a pass for this device (kept in this browser, until you disconnect or sign the device out from your
 // account page). Every change is saved here first; while connected it's sent a few seconds later, or when
@@ -2808,7 +2818,7 @@ function acctReturn(){
   acctClash = null;
   return "connected";
 }
-// The account page's Play button opens Starmatic with ?stm_sky=<id>
+// The account page's Play button opens Raeomatic with ?stm_sky=<id>
 function acctAsked(){
   const q = new URLSearchParams(location.search), id = +q.get("stm_sky");
   if (!q.has("stm_sky")) return 0;
@@ -2817,7 +2827,7 @@ function acctAsked(){
 }
 function acctOff(){ try { localStorage.removeItem(ACCT_TOKEN); } catch(err){} setMeta({acct:null}); acctClash = null; }
 async function acctFetch(path, method = "GET", body){
-  const out = () => Object.assign(new Error("This device was signed out of your Starmatic account."), {signedOut:true});
+  const out = () => Object.assign(new Error("This device was signed out of your Raeomatic account."), {signedOut:true});
   const token = acctToken(); if (!token) throw out();
   const r = await fetch(`${ACCT}/wp-json/starmatic/v1/${path}`, {method, headers:{"X-Starmatic-Token":token, "Content-Type":"application/json"}, body:body === undefined ? undefined : JSON.stringify(body)});
   let j = null; try { j = await r.json(); } catch(err){}
@@ -2827,7 +2837,7 @@ async function acctFetch(path, method = "GET", body){
   return j;
 }
 const acctFile = () => ({goalGalaxy:1, ...S});
-function acctSaw(sky){ acctPatch({sky:sky.id, rev:sky.rev, title:sky.title, savedAt:nowISO()}); backedUp("Starmatic account"); acctClash = null; }
+function acctSaw(sky){ acctPatch({sky:sky.id, rev:sky.rev, title:sky.title, savedAt:nowISO()}); backedUp("Raeomatic account"); acctClash = null; }
 // Send the sky up. If another device saved this sky since this one last did, nothing is sent and
 // {clash} comes back, unless over is the account's version to replace.
 async function acctSave(over){
@@ -2857,9 +2867,9 @@ function acctSoon(){
 }
 function acctNote(){
   const st = acctSet(); if (!st || S.example) return "";
-  if (!navigator.onLine) return `<div class="note"><span>📴 You're offline. Everything is saved on this device${acctPending() ? ", and your latest changes go to your Starmatic account when you're back online" : ""}.</span></div>`;
+  if (!navigator.onLine) return `<div class="note"><span>📴 You're offline. Everything is saved on this device${acctPending() ? ", and your latest changes go to your Raeomatic account when you're back online" : ""}.</span></div>`;
   if (acctClash) return `<div class="note"><span>☁️ Your account has a newer copy of this sky${acctClash.device ? ` from ${esc(acctClash.device)}` : ""}. Nothing has been overwritten.</span><button class="fill" data-view="file">Choose</button></div>`;
-  if (!acctToken()) return `<div class="note"><span>☁️ This device was signed out of your Starmatic account, so changes stay here for now.</span><span class="actions"><button class="plain" data-act="acct-off">Turn off</button><button class="fill" data-act="acct-connect">Connect again</button></span></div>`;
+  if (!acctToken()) return `<div class="note"><span>☁️ This device was signed out of your Raeomatic account, so changes stay here for now.</span><span class="actions"><button class="plain" data-act="acct-off">Turn off</button><button class="fill" data-act="acct-connect">Connect again</button></span></div>`;
   return "";
 }
 // The account part of the Save sheet.
@@ -2882,7 +2892,7 @@ async function acctPanel(el, changed){
     keep: async () => { await acctSave(acctClash.rev); render(); again(); },
     add: async () => { const c = acctClash; safeCopy("Before adding your account's copy"); const n = mergeSky(readIncoming(JSON.stringify(c.data)).sky); commit(); await acctSave(c.rev); closeSheet(); render(); toast(tally(n) ? `🌌 Added ${tally(n)}` : "☁️ Your sky already had everything in your account's copy"); },
   };
-  if (!st) return draw("Keep your skies in a free Starmatic account on voltarae.com and open them on any device. Your sky is still saved on this device too, and works offline.", [["connect", "Connect my account", true]],
+  if (!st) return draw("Keep your skies in a free Raeomatic account on voltarae.com and open them on any device. Your sky is still saved on this device too, and works offline.", [["connect", "Connect my account", true]],
     `<p class="sub" style="margin-top:0">No account yet? You can make one on the next page: it takes a minute, with a code sent to your email.</p>`);
   if (!acctToken()) return draw(`This device was signed out of your account${st.name ? ` (${esc(st.name)})` : ""}. Changes stay on this device until you connect again.`, [["off", "Turn off"], ["connect", "Connect again", true]]);
   if (acctClash) return draw(`Your account has a copy of “${esc(acctClash.title)}” saved ${esc(when(acctClash.updated * 1000))}${acctClash.device ? ` from ${esc(acctClash.device)}` : ""} that this device hasn't opened. Nothing has been overwritten.`,
@@ -2925,15 +2935,15 @@ function fileSheet(){
     <p class="sub" id="x-last" style="margin:0"></p>
     <label>Sky file<textarea id="x-text" rows="7" placeholder="Paste a saved file here to open it…">${esc(text)}</textarea></label>
     <label>Or open a .json file<input id="x-file" type="file" accept=".json,.txt,application/json,text/plain"></label>
-    <details ${acctSet() ? "open" : ""} id="x-acct-box"><summary>☁️ Starmatic account</summary><div id="x-acct"></div></details>
+    <details ${acctSet() ? "open" : ""} id="x-acct-box"><summary>☁️ Raeomatic account</summary><div id="x-acct"></div></details>
     <details id="x-hist"><summary>🕓 History</summary>
       <p class="sub">The last 30 copies of your sky are kept in this browser: one before anything is opened or added, and one about every ten minutes while you play. Bring one back if something goes wrong.</p>
       <div id="x-hist-list" class="sub"></div>
     </details>
     <details><summary>📲 Use it offline, like an app</summary>
-      <p class="sub">After one visit Starmatic opens with no connection, and everything you do offline is saved on this device. With your Starmatic account connected, your changes are sent there when you're back online. To keep it on your home screen: on iPhone or iPad open it in Safari, tap Share, then Add to Home Screen. On Android or a computer, use your browser's Install or Add to Home screen.</p>
+      <p class="sub">After one visit Raeomatic opens with no connection, and everything you do offline is saved on this device. With your Raeomatic account connected, your changes are sent there when you're back online. To keep it on your home screen: on iPhone or iPad open it in Safari, tap Share, then Add to Home Screen. On Android or a computer, use your browser's Install or Add to Home screen.</p>
       <p class="sub">On iPhone and iPad the home-screen app starts with an empty sky of its own. Download your file here first, then open it in the app.</p>
-      <div class="actions" style="justify-content:flex-start"><button class="plain" id="x-install" hidden>Install Starmatic</button></div>
+      <div class="actions" style="justify-content:flex-start"><button class="plain" id="x-install" hidden>Install Raeomatic</button></div>
     </details>
     <div id="x-err" class="err" role="alert"></div>
     <div class="actions"><button class="plain" data-close="1">Close</button><button class="plain" id="x-copy" ${has?"":"disabled"}>Copy</button><button class="plain" id="x-dl" ${has?"":"disabled"}>Download</button>${has ? `<button class="plain" id="x-open">Open this file</button><button class="fill" id="x-add">Add to my sky</button>` : `<button class="fill" id="x-open">Open this file</button>`}</div>`,
@@ -2946,7 +2956,7 @@ function fileSheet(){
       if (box.value === text){ backedUp("copied"); last(); } };
     card.querySelector("#x-dl").onclick = () => {
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type:"application/json"}));
-      a.download = `starmatic-${todayISO()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      a.download = `raeomatic-${todayISO()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       backedUp("downloaded file"); last(); render(); };
     card.querySelector("#x-file").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { box.value = String(r.result); fresh(); }; r.readAsText(f); };
     box.oninput = fresh;
@@ -3229,12 +3239,12 @@ function cstMake(){
     <div class="row"><label>File name<input id="cm-id" value="${v("id")}" placeholder="made from the title" maxlength="60"></label><label>Version<input id="cm-ver" inputmode="numeric" value="${v("version", 1)}"></label></div>
     <p class="sub" style="margin:0">Raise the version when you change a Constellation you've shared: people who added it see "Update ready".</p>
     <label>License<select id="cm-lic">${Object.entries(CST_LICENSES).map(([k, [n]]) => `<option value="${k}" ${k === (d.license || "CC-BY-SA-4.0") ? "selected" : ""}>${n}</option>`).join("")}</select></label>
-    <p class="sub" style="margin:0">CC BY-SA 4.0 lets anyone use and change it as long as they credit you and share their changes the same way, like Starmatic's own license. Share only what you made or have the right to share.</p>
+    <p class="sub" style="margin:0">CC BY-SA 4.0 lets anyone use and change it as long as they credit you and share their changes the same way, like Raeomatic's own license. Share only what you made or have the right to share.</p>
     <details id="cm-gh"><summary>🌐 Send it to the library on GitHub</summary>
       <ol class="cst-steps">
         <li>Tap <b>Open GitHub</b>. Sign in, or make a free GitHub account.</li>
         <li>Your file is already filled in (if it's very long, it's copied instead: paste it into the big box).</li>
-        <li>Tap <b>Commit changes</b>, then <b>Propose changes</b> and <b>Create pull request</b>. GitHub makes your own copy of Starmatic for this by itself.</li>
+        <li>Tap <b>Commit changes</b>, then <b>Propose changes</b> and <b>Create pull request</b>. GitHub makes your own copy of Raeomatic for this by itself.</li>
         <li>A check reads your file and says in plain words if anything needs fixing. Once it's added, your Constellation is on everyone's shelf.</li>
       </ol>
       <p class="sub">Rather not use GitHub's editor? <a id="cm-issue" target="_blank" rel="noopener noreferrer" href="https://github.com/${CST_REPO}/issues/new?template=constellation.yml">Send it as a form</a> and paste the file there. The full guide is in <a target="_blank" rel="noopener noreferrer" href="https://github.com/${CST_REPO}/blob/main/constellations/README.md">constellations/README.md</a>.</p>
@@ -3311,7 +3321,7 @@ function cstOpenAsked(w){
 // one thing worth doing next. You feed her "snacks": short notes of what you learned, each filed under
 // a galaxy. She remembers them and quizzes you; every right answer is Starla Tutor XP for that galaxy
 // (its own kind in the study log, up to TUTOR_CAP a day). Her own level, fuel and gear are just for fun.
-// Everything she knows lives in the sky (S.snacks, S.orbit), so it's in backups and your Starmatic account too.
+// Everything she knows lives in the sky (S.snacks, S.orbit), so it's in backups and your Raeomatic account too.
 const TUTOR_CAP = 50, TUTOR_RIGHT = 5, TUTOR_DAILY = 10, FUEL_DRAIN = 15, DAILY_N = 5;
 const ORB_LEVELS = [0,40,100,180,280,400];
 const orbLevel = xp => { let l = 1; ORB_LEVELS.forEach((t,i) => { if (xp >= t) l = i+1; }); return l; };
@@ -3442,7 +3452,7 @@ function orbGrid({face="happy", pose="idle", gear=[]} = {}){
     wow(){ eye(12); eye(21); rect(17,17,2,3,e); put(16,18,e); put(19,18,e); put(17,18,"K"); put(18,18,"K"); },
     oops(){ rect(12,15,3,1,e); put(13,14,e); rect(21,15,3,1,e); put(22,14,e); rect(16,19,4,1,e); put(15,18,e); put(20,18,e); put(25,13,"l"); put(25,14,"l"); },
     hungry(){ rect(12,15,3,2,e); rect(21,15,3,2,e); put(12,14,e); put(23,14,e); rect(16,18,4,1,e); put(15,19,e); put(20,19,e); put(18,19,"l"); },
-    sleepy(){ rect(12,16,3,1,e); rect(21,16,3,1,e); rect(17,19,2,1,e); put(24,12,"S"); put(25,12,"S"); put(25,13,"S"); put(24,14,"S"); put(25,14,"S"); },
+    sleepy(){ put(12,15,e); put(14,15,e); rect(12,16,3,1,e); put(21,15,e); put(23,15,e); rect(21,16,3,1,e); rect(17,19,2,1,e); put(24,12,"S"); put(25,12,"S"); put(25,13,"S"); put(24,14,"S"); put(25,14,"S"); },
   };
   (faces[face] || faces.happy)();
   return g.map(r => r.join(""));
@@ -3935,11 +3945,11 @@ document.addEventListener("click", e => {
 });
 
 // ---- Pocket Starla: your star bot on a keychain ----
-// A distraction-free way into Starmatic that opens from the round button in the corner of every page. Her speech
+// A distraction-free way into Raeomatic that opens from the round button in the corner of every page. Her speech
 // bubble shows what she's thinking about (your next step, said out loud to screen readers as "I'm thinking about…").
 // Her screens: Snack (take a note; it goes straight into her quiz), Quiz (the daily quiz, inside the keychain), Due
 // (open quests, with a past-due tag, turned in for any points, zero included), Missions (four a day, ticked by the work
-// itself or by hand, plus goals of your own) and My Sky (everything done so far, for any sky in your Starmatic account).
+// itself or by hand, plus goals of your own) and My Sky (everything done so far, for any sky in your Raeomatic account).
 // What she keeps is in S.orbit.pocket, so it rides along with the sky into backups and your account:
 // {color, clear, d, done, all, base, days, last, own, fun, rest, t, lights, dykI}.
 // Thank Volta opens her pay page, set for a thank-you
@@ -4007,7 +4017,7 @@ const PK_LINE = {
 };
 const pkIco = (k, cls) => `<svg class="${cls || "li"}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PK_LINE[k] || ""}</svg>`;
 
-// ---- Did you know: tips about Starmatic's features, on her home screen once every mission is done, and when you pat her ----
+// ---- Did you know: tips about Raeomatic's features, on her home screen once every mission is done, and when you pat her ----
 const PK_DYK = [
   {t:"Type “word: meaning” in the first box of a Moon Cheese, and I split it for you.", go:["snack","term"], b:"Try it"},
   {t:"Paste bullet points into a snack, and I turn them into Nebula Noodles to quiz you on.", go:["snack","list"], b:"Try it"},
@@ -4015,7 +4025,7 @@ const PK_DYK = [
   {t:`Every right answer in my quiz is Starla Tutor XP for that galaxy, up to ${TUTOR_CAP} a day.`, go:["quiz"], b:"Quiz me"},
   {t:"Constellations are skies other people shared. Add one from Build, and its snacks come too.", app:"Build"},
   {t:"You can turn in a quest for any points, even zero. It still counts as done.", go:["due"], b:"See what’s due"},
-  {t:"Connect your Starmatic account in Save, and My Sky can show every sky you keep there.", go:["prog"], b:"See My Sky"},
+  {t:"Connect your Raeomatic account in Save, and My Sky can show every sky you keep there.", go:["prog"], b:"See My Sky"},
   {t:"You can give me a new name in the Menu, right where you pick my case. I won’t mind!", go:["menu"], b:"Open the Menu"},
 ];
 
@@ -4039,7 +4049,7 @@ const pkAddDays = n => { const d = new Date(); d.setDate(d.getDate() + n); retur
 const pkDay = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString(undefined, {month:"short", day:"numeric"}); };
 
 // The running state of the keychain while it's open
-const pkS = {tab:"home", pick:false, picked:false, dock:false, msg:"", quiz:null, form:{}, turn:null, study:false, act:null, sky:"here", acct:null, skies:{}, turned:[]};
+const pkS = {tab:"home", pick:false, picked:false, dock:false, about:false, msg:"", quiz:null, form:{}, turn:null, study:false, act:null, sky:"here", acct:null, skies:{}, turned:[]};
 const PK_TABS = () => [["home", ON()], ["snack","Snack"], ["quiz","Quiz"], ["due","Due"], ["mis","Missions"], ["prog","My Sky"]];
 const pkName = k => (PK_TABS().find(x => x[0] === k) || PK_TABS()[0])[1];
 const pkStep = d => { const t = PK_TABS(), i = t.findIndex(x => x[0] === pkS.tab); return t[(i + d + t.length) % t.length][0]; };
@@ -4220,7 +4230,7 @@ function pkDue(){
       : `<button class="pk-btn${late ? " pri" : ""}" data-a="turnopen" data-v="${esc(q.id)}" aria-label="Turn in ${esc(q.title)}">Turn in</button>`}</li>`; }).join("")}</ul>
     ${done.length ? `<p class="pk-small">Turned in today: ${done.map(q => `${esc(q.title)} (${fmtN(q.score)} of ${fmtN(q.max)})`).join(", ")}</p>` : ""}`;
 }
-// Missions: they tick themselves when you do the work (here or anywhere in Starmatic), and you can tick them by hand too; plus your own goals
+// Missions: they tick themselves when you do the work (here or anywhere in Raeomatic), and you can tick them by hand too; plus your own goals
 function pkMis(){
   const p = pocket(), n = PK_MIS.filter(pkDone).length + p.own.filter(o => o.done).length, all = PK_MIS.length + p.own.length;
   const row = (a, id, name, done, go) => `<li class="chk${done ? " done" : ""}"><button role="checkbox" aria-checked="${!!done}" class="box" data-a="${a}" data-v="${esc(id)}">${done ? pkIco("ok") : ""}<span class="sr-only">${esc(name)}</span></button><span class="mt" aria-hidden="true">${esc(name)}</span>${go || ""}</li>`;
@@ -4236,7 +4246,7 @@ function pkMis(){
   if (p.own.length < 5) h += `<div class="addown"><label class="sr-only" for="own-in">A goal of your own</label><input id="own-in" maxlength="60" placeholder="A goal of your own" enterkeyhint="done"><button class="pk-btn" data-a="ownadd">${pkIco("plus")}Add</button></div>`;
   return h;
 }
-// My Sky: everything done so far, for this device's sky or any sky in your Starmatic account (read only; nothing is changed there)
+// My Sky: everything done so far, for this device's sky or any sky in your Raeomatic account (read only; nothing is changed there)
 const pkTiles = list => `<div class="tiles">${list.map(([n, l]) => `<p class="tile"><b>${esc(String(n))}</b><span>${esc(l)}</span></p>`).join("")}</div>`;
 const pkBar = (n, of, label) => { const pct = of ? Math.round(100 * n / of) : 0; return `<span class="pbar" role="img" aria-label="${esc(label)}: ${n} of ${of}"><i style="width:${pct}%"></i></span>`; };
 const pkAgo = d => { if (!d) return ""; const n = daysBetween(d, todayISO()); return n <= 0 ? "Today" : n === 1 ? "Yesterday" : pkDay(d); };
@@ -4266,7 +4276,7 @@ function pkProg(draw){
   pkAcctLoad(draw);
   const list = pkSkyList(); if (!list.some(x => x[0] === pkS.sky)) pkS.sky = "here";
   const cur = list.find(x => x[0] === pkS.sky), D = pkSkyData(pkS.sky, draw), a = pkS.acct || {};
-  const note = a.state === "off" ? `<p class="pk-small">${pkIco("cloud")}Connect your Starmatic account to see every sky you keep there.</p><button class="pk-btn" data-a="acct">Connect my account</button>`
+  const note = a.state === "off" ? `<p class="pk-small">${pkIco("cloud")}Connect your Raeomatic account to see every sky you keep there.</p><button class="pk-btn" data-a="acct">Connect my account</button>`
     : a.state === "loading" ? `<p class="pk-small">Looking for your other skies…</p>` : a.state === "offline" ? `<p class="pk-small">You’re offline, so this shows the sky on this device.</p>`
     : a.state === "err" ? `<p class="pk-small">Your account didn’t answer just now, so this shows the sky on this device.</p>` : "";
   const head = `${pkPicker("Sky", cur[0], cur[1], list)}${note}`;
@@ -4320,9 +4330,10 @@ function pkDock(p){
       <div id="pk-dockp" class="dockp"${pkS.dock ? "" : " hidden"}>
         <div class="dlinks">
           <a class="pk-dk" href="${esc(pkHref())}" data-a="book">${pkIco("book", "pk-i")}<span>Bookmark</span></a>
-          <button type="button" class="pk-dk" data-a="dock" data-v="home" aria-label="Starmatic home">${pkIco("house", "pk-i")}<span>Home</span></button>
-          <button type="button" class="pk-dk" data-a="dock" data-v="about" aria-label="About ${name}">${pkIco("about", "pk-i")}<span>About</span></button>
+          <button type="button" class="pk-dk" data-a="dock" data-v="home" aria-label="Raeomatic home">${pkIco("house", "pk-i")}<span>Home</span></button>
+          <button type="button" class="pk-dk" id="pk-about-btn" data-a="about" aria-label="About ${name}" aria-expanded="${pkS.about}" aria-controls="pk-about">${pkIco("about", "pk-i")}<span>About</span></button>
         </div>
+        <section id="pk-about" class="aboutp" aria-labelledby="pk-about-h"${pkS.about ? "" : " hidden"}><h4 id="pk-about-h" tabindex="-1">What is Pocket Starla?</h4>${pkS.about ? pkAboutBody() : ""}<button type="button" class="pk-btn" data-a="about">Close</button></section>
         <div class="namef"><label for="pk-name">Her name</label><div class="nmrow"><input id="pk-name" maxlength="24" value="${name}" placeholder="Starla" autocomplete="off" enterkeyhint="done"><button type="button" class="pk-btn" data-a="rename">Save</button></div></div>
         <fieldset class="casef"><legend>Case</legend>
           <label class="clr"><input type="checkbox" id="case-clear" data-c="clear"${p.clear ? " checked" : ""}> Clear, so the chip shows</label>
@@ -4342,8 +4353,7 @@ function pocketHTML(draw){
     <div class="pk-device ${p.clear ? `is-clear c-${p.color}` : `s-${p.color}`}">${p.clear ? pkBoard() : ""}
       <div class="pk-bezel"><div class="pk-lcd${dark ? " lcd-dark" : ""}">
         <div class="pk-menu" role="toolbar" aria-label="${name} screens">${tabs.map(([k, nm]) => `<button type="button" class="pk-mi${k === pkS.tab ? " sel" : ""}" data-a="tab" data-v="${k}" aria-label="${esc(nm)}${k === "mis" && left ? `, ${left} to do` : ""}"${k === pkS.tab ? ' aria-current="page"' : ""} tabindex="${k === pkS.tab ? 0 : -1}" title="${esc(nm)}">${PK_SPR[k]()}${k === "mis" && left ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}</button>`).join("")}</div>
-        <div class="pk-sw"><section class="pk-scr scr" tabindex="0" aria-label="${esc(pkName(pkS.tab))}, screen ${n} of ${tabs.length}">${pkScreen(draw)}</section><span class="pk-more" aria-hidden="true">More${pkIco("dn", "pk-i")}</span></div>
-        <div class="pk-line"><p class="pk-msg" role="status">${esc(pkS.msg)}</p><p class="pk-hint" aria-hidden="true"></p></div>
+        <div class="pk-sw"><section class="pk-scr scr" tabindex="0" aria-label="${esc(pkName(pkS.tab))}, screen ${n} of ${tabs.length}"><p class="pk-msg" role="status">${esc(pkS.msg)}</p>${pkScreen(draw)}</section><span class="pk-more" aria-hidden="true">More${pkIco("dn", "pk-i")}</span></div>
       </div></div>
       <div class="pk-keys" role="group" aria-label="Keychain buttons">
         <span class="pk-kl"><small aria-hidden="true">Move</small><span class="pk-pad">${b("up", "Up: scroll up", "ArrowUp", "pk-dp")}${b("prev", `Left: ${pkName(pkStep(-1))}`, "ArrowLeft", "pk-dp")}<span class="pk-hub" aria-hidden="true"></span>${b("nxt", `Right: ${pkName(pkStep(1))}`, "ArrowRight", "pk-dp")}${b("dn", "Down: scroll down", "ArrowDown", "pk-dp")}</span></span>
@@ -4375,10 +4385,10 @@ function pocketAsked(){
 // The screen takes the height left in the window, so the keychain and its menu fit with nothing to scroll but the screen
 function pkFit(){
   const box = $("#pk"), dock = box && box.querySelector(".pk-dock .dtog"); if (!dock) return;
-  const h = () => { box.style.setProperty("--pk-h", "250px"); return 250 - Math.max(0, dock.getBoundingClientRect().bottom + scrollY + 10 - innerHeight); };
+  const h = () => { box.style.setProperty("--pk-h", "290px"); return 290 - Math.max(0, dock.getBoundingClientRect().bottom + scrollY + 10 - innerHeight); };
   box.classList.remove("pk-tight");
   let got = h();
-  if (got < 150){ box.classList.add("pk-tight"); got = h(); }
+  if (got < 190){ box.classList.add("pk-tight"); got = h(); }
   box.style.setProperty("--pk-h", Math.max(72, got) + "px");
   pkMore(box);
 }
@@ -4393,23 +4403,25 @@ function pkBook(a, say){
 // On Pocket Starla's page the keys work even when nothing in it has the focus
 let pkKeys = null;
 document.addEventListener("keydown", e => { if (pkKeys && $("#pk") && (e.target === document.body || e.target === document.documentElement)) pkKeys(e); }, true);
-// A button that leaves the keychain: close it, then go there in Starmatic
+// A button that leaves the keychain: close it, then go there in Raeomatic
 function pkLeave(to){
   closeSheet();
   if (to === "build" || to === "about" || to === "home" || to === "classes"){ view = to === "build" ? "guide" : to === "about" ? "orbit" : to === "classes" ? "classes" : "sky"; render(); return scrollTo({top:0}); }
   if (to === "acct"){ fileSheet(); const d = $("#x-acct-box"); if (d && !d.open){ d.open = true; d.dispatchEvent(new Event("toggle")); } }
 }
 function pocketOpen(tab){
-  Object.assign(pkS, {tab: PK_TABS().some(x => x[0] === tab) ? tab : "home", pick:false, picked:false, dock:false, msg:"", form:{}, turn:null, study:false, act:null, acct:null, skies:{}, turned:[]});
+  Object.assign(pkS, {tab: PK_TABS().some(x => x[0] === tab) ? tab : "home", pick:false, picked:false, dock:false, about:false, msg:"", form:{}, turn:null, study:false, act:null, acct:null, skies:{}, turned:[]});
   if (pkS.quiz && pkS.quiz.done) pkS.quiz = null;
   openSheet(`<h3 class="pk-h">Pocket Starla</h3><div id="pk"></div>`, card => {
     const box = card.querySelector("#pk");
     const draw = keep => {
       const p = pocket(); pkRoll(p); pkAllDone();
-      const sc = box.querySelector(".pk-scr"), top = keep === "stay" && sc ? sc.scrollTop : 0;
+      // a new message shows at the top of the screen, so the screen scrolls back up to it
+      const sc = box.querySelector(".pk-scr"), said = pkS.msg && pkS.msg !== box.dataset.said, top = keep === "stay" && sc && !said ? sc.scrollTop : 0;
+      box.dataset.said = pkS.msg;
       box.innerHTML = pocketHTML(draw);
-      const e = pkEnter(box, act), k = box.querySelector('[data-k="ent"]'), h = box.querySelector(".pk-hint");
-      if (k) k.setAttribute("aria-label", "Enter: " + e.t); if (h) h.textContent = "Enter: " + e.t;
+      const e = pkEnter(box, act), k = box.querySelector('[data-k="ent"]');
+      if (k) k.setAttribute("aria-label", "Enter: " + e.t);
       if (keep === "stay") box.querySelector(".pk-scr").scrollTop = top;
       else if (keep){ const f = box.querySelector(keep); if (f) f.focus({preventScroll:true}); }
       pkFab(); pkUrl(); if (!pkS.dock) pkFit(); else pkMore(box);
@@ -4467,6 +4479,7 @@ function pocketOpen(tab){
       if (a === "pick"){ pkS.pick = false; pkS.picked = true; pkS.sky = v; const it = pkSkyList().find(x => x[0] === v);
         if (pkS.skies[v] === "err") delete pkS.skies[v];
         pkS.msg = ""; return draw(".pickb"); }
+      if (a === "about"){ pkS.about = !pkS.about; return draw(pkS.about ? "#pk-about-h" : "#pk-about-btn"); }
       if (a === "dock-toggle"){ pkS.dock = !pkS.dock; return draw(".dtog"); }
       if (a === "book") return pkBook(el, m => { pkSay(m); draw('[data-a="book"]'); });
       if (a === "dock") return pkLeave(v);
@@ -4532,18 +4545,21 @@ function pkFab(){
   // a tiny copy of the keychain: its loop, case color, screen, cross pad and the two round keys
   b.innerHTML = `<span class="pk-fab-dev f-${p.color}${p.clear ? " f-clear" : ""}" aria-hidden="true"><span class="pk-fab-loop"></span><span class="pk-fab-lcd">${orbSVG({face: n ? "wow" : "happy", gear:S.orbit.wear})}</span><span class="pk-fab-keys"><span class="pk-fab-pad"></span><span class="pk-fab-btns"><i></i><i></i></span></span></span>${n ? '<span class="pk-dot" aria-hidden="true"></span>' : ""}`;
 }
-// On the Starla page: what Pocket Starla is, and how her three meters work
-function pocketAboutHTML(){
+// What Pocket Starla is, and what makes each of her three meters go up and down: in her About panel and on the Starla page
+function pkAboutBody(){
   const p = pocket(), n = esc(ON());
-  return `<details class="orb-pocket"><summary>What is Pocket Starla?</summary>
-    <p>Pocket Starla is ${n} on a little keychain toy. It keeps Starmatic simple: feed her snacks, take her quiz, turn in what’s due and check off today’s missions, all on one screen. Use the arrow keys, Enter and Esc, or just tap.</p>
-    <p><b>Her three meters</b> never stop the game. They show how she’s doing, and she tells you what would help.</p>
-    <ul>
-      <li><b>Fuel</b> is her star fuel. It fills when you learn: feeding snacks, quiz answers, turning in work and logging study time. It drops a little each day you don’t visit.</li>
-      <li><b>Fun</b> goes up when you play together: snacks, quizzes, pats and turned-in work. It slowly drops while she’s awake.</li>
-      <li><b>Rest</b> fills while she sleeps, from 10 at night to 7 in the morning, and slowly drops during the day. At night her screen has a lights-off button too.</li>
+  const m = (name, now, up, down, low) => `<li><b>${name}</b> <span class="sub">${now}% now</span><br>Goes up when ${up}.<br>Goes down when ${down}.<br>${low}</li>`;
+  return `<p>Pocket Starla is ${n} on a little keychain toy. It keeps Raeomatic simple: feed her snacks, take her quiz, turn in what’s due and check off today’s missions, all on one screen. Use the arrow keys, Enter and Esc, or just tap.</p>
+    <p><b>Her three meters</b> show how she’s doing. They never stop the game, and none of them drops below 8%.</p>
+    <ul class="orb-meters">
+      ${m("Fuel", Math.round(orbFuel()), "you learn: a snack from your notes (+20), a right quiz answer (+8), a try (+4), finishing a quiz (+15), turning in work (+5) or logging study time (+5). Every mission done fills her all the way", "you stay away. She uses 15% a day", "Under 30%, she gets hungry and asks for a snack.")}
+      ${m("Fun", Math.round(p.fun), "you spend time together: a right answer (+6), a try (+2), a snack (+3), a pat for a tip (+3) or turned-in work (+4)", "time passes. She loses 3% an hour while awake and 1% while asleep", "When it’s low, she’d love a quiz or a pat.")}
+      ${m("Rest", Math.round(p.rest), "she sleeps, from 10 at night to 7 in the morning (+9% an hour). Turn her lights off at night to let her sleep", "she’s awake in the day, about 2.5% an hour", "Under 25%, she gets sleepy and her eyes close.")}
     </ul>
-    <p class="sub" style="margin:0">Right now: Fuel ${Math.round(orbFuel())}%, Fun ${Math.round(p.fun)}%, Rest ${Math.round(p.rest)}%. Finish all of today’s missions for a supernova day.</p>
+    <p class="sub" style="margin:0">Finish all of today’s missions for a supernova day.</p>`;
+}
+function pocketAboutHTML(){
+  return `<details class="orb-pocket"><summary>What is Pocket Starla?</summary>${pkAboutBody()}
     <button type="button" data-orb="pocket">Open Pocket Starla</button>
   </details>`;
 }
@@ -4614,7 +4630,7 @@ let bannerT; function banner(big, small){ const b = $("#banner"); b.innerHTML = 
 addEventListener("hashchange", () => { const pk = pocketAsked(); if (pk && $("#sheet").hidden) pocketOpen(pk); });
 // Losing and finding the connection. The sky is saved on this device either way.
 addEventListener("offline", () => { render(); toast("📴 Offline. Everything still saves on this device."); });
-addEventListener("online", () => { render(); if (acctSet() && acctToken() && !acctClash){ acctCheck(); if (acctPending()) toast("☁️ Back online. Sending your changes to your Starmatic account."); } });
+addEventListener("online", () => { render(); if (acctSet() && acctToken() && !acctClash){ acctCheck(); if (acctPending()) toast("☁️ Back online. Sending your changes to your Raeomatic account."); } });
 
 </script>
 </body>
