@@ -44,15 +44,22 @@ It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain th
   or more groups the sky shows chips to look at one at a time (kept in `goal-galaxy-view-group`); a galaxy without one
   has no key for it. A Constellation added from the shelf puts its galaxies in a group named after it.
 - Starla can be renamed (`S.orbit.name`, `ON()` in the code). The category "Starla Tutor XP" keeps its name.
-- Pocket Starla (`pocketOpen()`, the `#pocket-fab` corner button drawn by `pkFab()` in `render()`): a keychain device in `openSheet()`.
-  Missions are checked from the sky itself (`PK_MIS`); claims go through `orbGain()`. It keeps `S.orbit.pocket`
-  (`shell, d, cl, base, days, last`, cleaned by `pocketFrom()` in `orbitFrom()`). The screen scrolls inside and its height (`--pk-h`)
-  comes from `pkFit()`: what's left in the window, the same on every tab (a slimmer `pk-tight` keychain in short windows).
-  Keys (`data-k`): a cross pad `.pk-pad` (up/prev/nxt/dn round a plain `.pk-hub` dimple), a big round ent and a small esc (`.pk-sm`) in their wells;
-  Up/Down scroll the screen (pad buttons and arrow keys), Left/Right change the tab; Escape goes back to the menu on
-  Home and from there closes; the keys work page-wide while it's open (`pkKeys`). Enter's job per screen is `pkEnter()`.
-  Move is printed top left beside the pad, Enter and Esc over their own keys (`.pk-kb`), and the `.pk-mark` name (Pocket Starla) under those two. In a slim footer under the keychain, `.pk-dock` has Bookmark (`pkBook`: share sheet or copied link), Home (Starmatic home) and About (About Starla). Home puts Starla beside her name and meters so the whole screen fits a phone. When the screen has more below, a fade and a "More" tag show at its foot (`pkMore`); tapping the tag does what Down does. `#pocket` or
-  `#pocket-<tab>` opens it (`pocketAsked()` at start and on hashchange); the hash follows the tab and `closeSheet()` drops it.
+- Pocket Starla (`pocketOpen()`, the `#pocket-fab` corner button drawn by `pkFab()` in `render()`, a tiny copy of the keychain):
+  a virtual pet on the original keychain, in `openSheet()`. The device is always called Pocket Starla; only the pet takes
+  her name (`ON()`), shown on her plate as `NAME · LV n`. Six screens (`PK_TABS`): Home (her meters, a thought bubble of the
+  next step, `pkNext()`, read as "I'm thinking about…", and did-you-know tips, `PK_DYK`), Snack (a note for her quiz, saved
+  as a snack in the sky), Quiz (the same questions and rewards as her page), Due (open quests; late ones are tagged
+  "Past due" and turn in for 0 or any points), Missions (`PK_MIS`, ticked by the work or by hand, plus up to five goals of
+  your own) and My Sky (what's done so far, for this device's sky or, read only, any sky in the player's account).
+  Meters: Fuel is her bot fuel (`orbFuel()`); Fun and Rest drift by the hour (`pkRoll()`) and never drop below 8 or block
+  play. `S.orbit.pocket` (`color, clear, d, done, all, base, days, last, own, fun, rest, t, lights, dykI`) is cleaned by
+  `pocketFrom()`, which also reads the old `shell, cl` fields. The menu under the keychain (`.pk-dock`, folded) has
+  Bookmark, Home and About, her name, and the case (Clear plus four colors); "Starla on GitHub" and "Thank Volta"
+  (`PK_THANKS`, the voltarae.com pay page) sit under it. The Starla page explains it all (`pocketAboutHTML()`).
+  Keys (`data-k`): a cross pad (up/prev/nxt/dn round a `.pk-hub` dimple) with Move in its corner, a big round ent and a
+  small esc. Up/Down scroll the screen, Left/Right change it, Escape goes back to Home and from there closes; the keys
+  work page-wide while it's open (`pkKeys`). Enter's job per screen is `pkEnter()`. The screen's height (`--pk-h`) comes
+  from `pkFit()`. `#pocket` or `#pocket-<screen>` opens it (`pocketAsked()`); the hash follows the screen.
   Test: `tests/pocket.spec.js`.
 - The star bot was called Orbit until December 2026. Inside the code and in sky files she is still `orbit`
   (`S.orbit`, `orbitView`, the `orbit` tab id); renaming those would strand players' skies. Study log lines made

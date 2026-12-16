@@ -6,240 +6,218 @@ const plant = async (page, data) => { await page.goto("./"); await page.evaluate
 const SKY = { v: 1, goal: { title: "Gaffer", why: "" },
   galaxies: [{ id: "g-light", name: "Lighting", emoji: "💡", color: "Orange", target: 45, after: null,
     outcomes: [{ id: "o-1", text: "Light a face", mastered: false }, { id: "o-2", text: "Do power math", mastered: false }] }],
-  courses: [], study: [], snacks: [], orbit: { xp: 30, fuel: 50, wear: [], streak: 0, best: 0, daily: { last: null, days: 0 } } };
-const xp = page => page.evaluate(() => S.orbit.xp);
+  courses: [{ id: "c-1", name: "Lighting 101", code: "", instructor: "", term: "", galaxies: ["g-light"], categories: [],
+    quests: [{ id: "q-1", title: "Light a portrait", cat: "", due: "2020-01-10", max: 50, score: null, done: false, extra: false, outcome: null }] }],
+  study: [], snacks: [], orbit: { xp: 30, fuel: 50, wear: [], streak: 0, best: 0, daily: { last: null, days: 0 } } };
+const TABS = ["home", "snack", "quiz", "due", "mis", "prog"];
+const tab = (page, t) => page.locator(`#pk .pk-mi[data-v="${t}"]`).click();
 // a careful look at the keychain, for one screen: the pad is a real cross round its middle dimple, every button is big enough to
-// tap, no words spill out of the screen or the shell, and a map of where everything sits (printed when a check fails)
-const keyAudit = ([p, root, attr]) => {
-  const R = (e) => e.getBoundingClientRect(), q = (s) => document.querySelector(root + ' .' + p + '-' + s);
-  const key = (v) => R(document.querySelector(root + ' .' + p + '-key[data-' + attr + '="' + v + '"]'));
-  const U = key('up'), D = key('dn'), L = key('prev'), Rt = key('nxt'), E = R(q('hub')), pad = R(q('pad'));
+// tap, no words spill out of the screen or the shell, the keys sit apart inside the shell, and a map of where everything sits
+const keyAudit = () => {
+  const R = (e) => e.getBoundingClientRect(), q = (s) => document.querySelector("#pk .pk-" + s), key = (v) => R(document.querySelector(`#pk .pk-key[data-k="${v}"]`));
+  const U = key("up"), D = key("dn"), L = key("prev"), Rt = key("nxt"), E = R(q("hub")), pad = R(q("pad"));
   const cx = (r) => (r.left + r.right) / 2, cy = (r) => (r.top + r.bottom) / 2;
   const cross = Math.abs(cx(U) - cx(E)) < 2 && Math.abs(cx(D) - cx(E)) < 2 && Math.abs(cy(L) - cy(E)) < 2 && Math.abs(cy(Rt) - cy(E)) < 2 &&
     U.bottom <= E.top + 1 && D.top >= E.bottom - 1 && L.right <= E.left + 1 && Rt.left >= E.right - 1 &&
     [U, D, L, Rt, E].every((r) => r.left >= pad.left - 1 && r.right <= pad.right + 1 && r.top >= pad.top - 1 && r.bottom <= pad.bottom + 1);
-  const dev = q('device'), scr = q('scr'), sr = R(scr), dr = R(dev);
-  const shown = (e) => { const r = R(e); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
-  const name = (e) => (e.getAttribute('aria-label') || e.textContent || e.className || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 30);
-  // anything to press, on the keychain or the links under it, is at least 24 by 24 (WCAG 2.5.8); the keys are 30 or more
-  const hits = [...dev.querySelectorAll('button, select, input, a'), ...document.querySelectorAll(root + ' .' + p + '-dock a, ' + root + ' .' + p + '-dock button')].filter(shown);
-  const small = hits.filter((e) => { const r = R(e), min = e.classList.contains(p + '-key') ? 30 : 24; return r.width < min - .5 || r.height < min - .5; }).map((e) => name(e) + ' ' + Math.round(R(e).width) + 'x' + Math.round(R(e).height));
+  const dev = q("device"), scr = q("scr"), sr = R(scr), dr = R(dev);
+  const shown = (e) => { const r = R(e); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden"; };
+  const name = (e) => (e.getAttribute("aria-label") || e.textContent || e.className || e.tagName).trim().replace(/\s+/g, " ").slice(0, 30);
+  // anything to press on the keychain or in the menu under it is at least 24 by 24 (WCAG 2.5.8); the keys are 30 or more
+  const hits = [...document.querySelectorAll("#pk button, #pk select, #pk input, #pk a")].filter(shown);
+  const small = hits.filter((e) => { const r = R(e), min = e.classList.contains("pk-key") ? 30 : 24; return r.width < min - .5 || r.height < min - .5; }).map((e) => name(e) + " " + Math.round(R(e).width) + "x" + Math.round(R(e).height));
   // words: every bit of text on the screen stays inside it from side to side, and the shell's own words stay on the shell
   const spill = [];
-  for (const e of dev.querySelectorAll('*')) {
-    // text kept for screen readers only (.sr-only) is clipped to 1px on purpose, so it is not words on the screen
-    if (!shown(e) || e.closest('.sr-only') || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+  for (const e of dev.querySelectorAll("*")) {
+    if (!shown(e) || e.closest(".sr-only") || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
     const r = R(e), box = scr.contains(e) ? sr : dr;
-    if (r.left < box.left - 1 || r.right > box.right + 1) spill.push(name(e) + ' ' + Math.round(r.left - box.left) + '/' + Math.round(box.right - r.right));
-    const cs = getComputedStyle(e);
-    if (e.scrollWidth > e.clientWidth + 1 && cs.overflowX !== 'visible' && e !== scr && !e.classList.contains(p + '-line')) spill.push(name(e) + ' cut ' + e.scrollWidth + '>' + e.clientWidth);
+    if (r.left < box.left - 1 || r.right > box.right + 1) spill.push(name(e) + " " + Math.round(r.left - box.left) + "/" + Math.round(box.right - r.right));
   }
-  const box = (r) => [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(',');
-  const map = { win: innerWidth + 'x' + innerHeight, device: box(dr), screen: box(sr), line: box(R(q('line'))), pad: box(pad), enter: box(E),
-    esc: box(key('esc')), dock: box(R(q('dock'))), tight: dev.closest('.' + p + '-tight') ? 1 : 0 };
-  return { cross, small, spill: spill.slice(0, 12), map };
-};
-const audit = async (page, at) => Object.assign({ at }, await page.evaluate(keyAudit, ["pk", "#sheet", "k"]));
-const lookOk = (ls, where) => {
-  expect(ls.every(x => x.cross), where + " cross " + JSON.stringify(ls.map(x => x.map))).toBe(true);
-  expect(ls.flatMap(x => x.small.map(s => x.at + ": " + s)), where + " big enough to tap").toEqual([]);
-  expect(ls.flatMap(x => x.spill.map(s => x.at + ": " + s)), where + " no words spill out").toEqual([]);
+  const keys = [...document.querySelectorAll("#pk .pk-key")].map(R);
+  const apart = keys.every((a, i) => keys.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1));
+  const inside = keys.every((b) => b.left >= dr.left - 1 && b.right <= dr.right + 1 && b.top >= dr.top - 1 && b.bottom <= dr.bottom + 1);
+  // Enter sits left of Esc, and Esc is the smaller key
+  const ek = key("ent"), xk = key("esc"), order = ek.right <= xk.left + 1 && xk.width < ek.width;
+  const box = (r) => [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(",");
+  return { cross, small, spill: spill.slice(0, 12), apart, inside, order, scr: Math.round(sr.height),
+    wide: document.documentElement.scrollWidth <= innerWidth, fits: R(document.querySelector("#pk .pk-dock .dtog")).bottom + scrollY <= innerHeight + 1,
+    map: { win: innerWidth + "x" + innerHeight, device: box(dr), screen: box(sr), pad: box(pad), enter: box(ek), esc: box(xk) } };
 };
 
-test("Pocket Starla opens from the corner, and her missions come from real learning", async ({ page }) => {
+test("Pocket Starla opens from the corner on the original keychain, with six screens and her thought bubble", async ({ page }) => {
   const errs = errorsOf(page);
   await plant(page, SKY);
   const fab = page.locator("#pocket-fab");
-  await expect(fab).toHaveAttribute("aria-label", "Pocket Starla");
+  // the corner button is a tiny keychain: loop, screen, cross pad and two round keys
+  await expect(fab.locator(".pk-fab-dev .pk-fab-loop")).toHaveCount(1);
+  await expect(fab.locator(".pk-fab-pad")).toHaveCount(1);
+  await expect(fab).toHaveAttribute("aria-label", "Pocket Starla, 4 missions to do");
   await fab.click();
   await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
-  await expect(page.locator(".pk-mi")).toHaveCount(4);
-  await expect(page.locator(".pk-key")).toHaveCount(6);
-  expect(await page.locator(".pk-key").evaluateAll(a => a.map(k => k.getAttribute("aria-label").split(":")[0]))).toEqual(["Up", "Left", "Right", "Down", "Enter", "Escape"]);
-  await expect(page.locator(".pk-pad .pk-dp")).toHaveCount(4);
-  await expect(page.locator('.pk-scr [role="meter"]')).toHaveCount(2);
-  // the name plate (name and level) sits on her home screen, beside her meters
-  await expect(page.locator(".pk-scr .pk-plate")).toContainText("LV 1");
+  await expect(page.locator("#pk .pk-device")).toHaveClass(/is-clear/);
+  await expect(page.locator("#pk .pk-device .chip")).toHaveCount(1);
+  expect(await page.locator("#pk .pk-mi").evaluateAll(a => a.map(x => x.dataset.v))).toEqual(TABS);
+  await expect(page.locator("#pk .pk-key")).toHaveCount(6);
+  expect(await page.locator("#pk .pk-key").evaluateAll(a => a.map(k => k.getAttribute("aria-label").split(":")[0]))).toEqual(["Up", "Left", "Right", "Down", "Enter", "Escape"]);
+  await expect(page.locator("#pk .pk-mark")).toHaveText("Pocket Starla");
+  // home: her name plate, her three meters and what she's thinking about next
+  await expect(page.locator("#pk .pk-plate")).toHaveText("STARLA · LV 1");
+  await expect(page.locator('#pk .pk-scr [role="meter"]')).toHaveCount(3);
+  await expect(page.locator("#pk .bub")).toHaveAttribute("aria-label", /I’m thinking about/);
 
-  // one screen size on every screen, and the keychain fits inside the window with its keys side by side
-  const sizes = [], looks = [];
-  for (const t of ["home", "now", "mis", "gear"]){
-    await page.locator(`.pk-mi[data-t="${t}"]`).click();
-    sizes.push(await page.evaluate(() => {
-      const r = e => e.getBoundingClientRect(), d = r(document.querySelector(".pk-device")), sc = document.querySelector(".pk-scr");
-      const inside = [...document.querySelectorAll(".pk-key, .pk-keys small, .pk-mark, .pk-menu, .pk-line")].every(e => { const b = r(e); return b.left >= d.left - 1 && b.right <= d.right + 1 && b.top >= d.top - 1 && b.bottom <= d.bottom + 1; });
-      const keys = [...document.querySelectorAll(".pk-key")].map(r), apart = keys.every((a, i) => keys.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1));
-      // Move sits top left beside the cross pad, Enter and Esc sit over their own round keys with Enter to the left,
-      // and the pet's name sits under those two; no name touches a key. The screen, its line, the keys and the footer never overlap
-      const allKeys = [...document.querySelectorAll(".pk-key")].map(r), tags = [...document.querySelectorAll(".pk-keys small, .pk-mark")].map(r);
-      const clear = tags.every(n => allKeys.every(k => n.right <= k.left + 1 || k.right <= n.left + 1 || n.bottom <= k.top + 1 || k.bottom <= n.top + 1));
-      const mv = r(document.querySelector(".pk-kl small")), pad = r(document.querySelector(".pk-pad")), mk = r(document.querySelector(".pk-mark"));
-      const [en, es] = [...document.querySelectorAll(".pk-kb small")].map(r), ek = r(document.querySelector('[data-k="ent"]')), xk = r(document.querySelector('[data-k="esc"]'));
-      const above = clear && mv.right <= pad.left + 1 && mv.top <= pad.top + pad.height / 3 && Math.abs(en.top - mv.top) <= 6 && en.right <= es.left + 1
-        && en.bottom <= ek.top + 1 && es.bottom <= xk.top + 1 && ek.right <= xk.left + 1 && xk.width < ek.width && mk.top >= Math.max(ek.bottom, xk.bottom) - 1;
-      const parts = [".pk-scr", ".pk-line", ".pk-keys", ".pk-dock"].map(q => r(document.querySelector(q)));
-      const stacked = parts.every((a, i) => i === 0 || parts[i - 1].bottom <= a.top + 1);
-      const dock = r(document.querySelector(".pk-dock"));
-      // the screen sits inside the purple shell: each of its rounded top corners is inside the shell's rounded corner
-      const dev = document.querySelector(".pk-device"), cs = getComputedStyle(dev), bz = r(document.querySelector(".pk-bezel"));
-      const rad = v => { const [x, y] = v.split(" ").map(parseFloat); return [x, y === undefined || isNaN(y) ? x : y]; };
-      const inCorner = ([rx, ry], px, py) => px >= rx || py >= ry || ((rx - px) / rx) ** 2 + ((ry - py) / ry) ** 2 <= 1;
-      const k = 30 * (1 - Math.SQRT1_2), inShell = [[rad(cs.borderTopLeftRadius), bz.left + k - d.left], [rad(cs.borderTopRightRadius), d.right - bz.right + k]]
-        .every(([rr, px]) => inCorner(rr, px - 4, bz.top + k - d.top - 4) && inCorner(rr, px - 4, bz.top - d.top + 30) && inCorner(rr, bz.left - d.left + 30 - 4, bz.top - d.top - 4 + 0) );
-      return { inShell, scr: Math.round(r(sc).height), dev: Math.round(d.height), inside, apart, above, stacked, wide: sc.scrollWidth <= sc.clientWidth + 1,
-        whole: sc.scrollHeight <= sc.clientHeight + 1, below: dock.top >= d.bottom,
-        fits: dock.bottom + scrollY <= innerHeight, page: document.documentElement.scrollWidth <= innerWidth };
-    }));
-    looks.push(await audit(page, t));
-  }
-  lookOk(looks, "390x844");
-  expect(new Set(sizes.map(x => x.scr + "/" + x.dev)).size, JSON.stringify(sizes)).toBe(1);
-  expect(sizes.every(x => x.inside && x.inShell && x.apart && x.above && x.stacked && x.wide && x.fits && x.page && x.below), JSON.stringify(sizes)).toBe(true);
-  // on a phone, her whole home screen shows with nothing to scroll: Starla, her meters, her tip and the streak
-  expect(sizes[0].whole, "home fits " + JSON.stringify(sizes[0])).toBe(true);
-  // and inside the Claude app's viewer on a big iPhone, which takes some of the height for its own bar
-  await page.setViewportSize({ width: 430, height: 780 });
-  await page.locator('.pk-mi[data-t="home"]').click();
-  const inApp = await page.evaluate(() => { const sc = document.querySelector(".pk-scr"); return { h: sc.clientHeight, need: sc.scrollHeight }; });
-  expect(inApp.need <= inApp.h + 1, "home fits at 430x780 " + JSON.stringify(inApp)).toBe(true);
-  await page.setViewportSize({ width: 390, height: 844 });
-  expect(await page.locator(".pk-dock .pk-dk").evaluateAll(a => a.map(x => x.getAttribute("aria-label") || x.textContent.trim()))).toEqual(["Bookmark", "Starmatic home", "About Starla"]);
-  // a short window (an iPad on its side, a phone with its bars): it still fits, one screen size, and Up and Down scroll the screen
-  for (const vp of [{ width: 1024, height: 640 }, { width: 390, height: 667 }]){
-    await page.setViewportSize(vp);
-    const fit = [];
-    for (const t of ["home", "gear"]){
-      await page.locator(`.pk-mi[data-t="${t}"]`).click();
-      fit.push(await page.evaluate(() => ({ scr: Math.round(document.querySelector(".pk-scr").getBoundingClientRect().height),
-        fits: document.querySelector(".pk-dock").getBoundingClientRect().bottom + scrollY <= innerHeight, page: document.documentElement.scrollWidth <= innerWidth })));
-      lookOk([await audit(page, t)], JSON.stringify(vp));
-    }
-    expect(fit.every(x => x.fits && x.page && x.scr === fit[0].scr), JSON.stringify(vp) + " " + JSON.stringify(fit)).toBe(true);
-  }
-  await page.locator(".pk-scr").focus();
-  const tall = await page.evaluate(() => { const sc = document.querySelector(".pk-scr"); return sc.scrollHeight > sc.clientHeight + 10; });
-  await page.keyboard.press("ArrowDown"); await page.keyboard.press("ArrowDown");
-  const down = await page.evaluate(() => document.querySelector(".pk-scr").scrollTop);
-  await page.keyboard.press("ArrowUp");
-  const up = await page.evaluate(() => document.querySelector(".pk-scr").scrollTop);
-  expect(tall && down > 0 && up < down, JSON.stringify({ tall, down, up })).toBe(true);
-  // the pad's Down button scrolls the screen too, and stays on it
-  await page.locator('[data-k="dn"]').click(); await page.waitForTimeout(700);
-  const padDown = await page.evaluate(() => document.querySelector(".pk-scr").scrollTop);
-  expect(padDown, JSON.stringify({ up, padDown })).toBeGreaterThan(up);
-  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "gear");
-  // "More" shows while there's more below, and goes at the bottom of the screen
-  await page.evaluate(() => { const sc = document.querySelector(".pk-scr"); sc.scrollTop = 0; sc.dispatchEvent(new Event("scroll")); });
-  await expect(page.locator(".pk-sw")).toHaveClass(/\bmore\b/);
-  await page.evaluate(() => { const sc = document.querySelector(".pk-scr"); sc.scrollTop = sc.scrollHeight; sc.dispatchEvent(new Event("scroll")); });
-  await expect(page.locator(".pk-sw")).not.toHaveClass(/\bmore\b/);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator('.pk-mi[data-t="home"]').click();
-
-  // the menu is a toolbar: arrow keys move through it
-  await page.locator(".pk-mi.sel").focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "now");
-  await expect(page.locator(".pk-mi.sel")).toBeFocused();
-  await expect(page.locator(".pk-scr .pk-card").first()).toContainText("Light a face");
-
-  // Right goes on to Missions, and the address follows so the screen can be bookmarked; nothing is ready before any work
-  await page.locator('[data-k="nxt"]').click();
-  await expect(page).toHaveURL(/#pocket-mis$/);
-  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "mis");
-  await expect(page.locator('.pk-scr [data-pk="claim"]')).toHaveCount(0);
-
-  // learning today: a snack and some study
-  await page.evaluate(() => { S.snacks.push({ id: "s1", type: "fact", galaxy: "g-light", title: "Q", body: "A", box: 0, made: todayISO() });
-    S.study.push({ id: "e1", title: "Read", date: todayISO(), kind: "study", hours: 1, galaxy: "g-light", outcome: null, note: "" }); persist(); render(); });
-  await expect(fab).toHaveAttribute("aria-label", "Pocket Starla, 2 missions ready");
-  await page.locator('.pk-mi[data-t="mis"]').click();
-  await expect(page.locator('.pk-mi[data-t="mis"]')).toHaveAttribute("aria-label", "Missions, 2 ready");
-  await expect(page.locator('.pk-scr [data-pk="claim"]')).toHaveCount(2);
-
-  // Enter claims the first one that's ready
-  await expect(page.locator('[data-k="ent"]')).toHaveAttribute("aria-label", "Enter: Claim this mission");
-  await expect(page.locator(".pk-hint")).toHaveText("Enter: Claim this mission");
-  const before = await xp(page);
-  await page.locator('[data-k="ent"]').click();
-  expect(await xp(page)).toBe(before + 15);
-  await expect(page.locator(".pk-msg")).toContainText("Mission claimed!");
-
-  // a star lit and the daily quiz done finish the day
-  await page.evaluate(() => { S.galaxies[0].outcomes[0].mastered = true; S.orbit.daily.last = todayISO(); persist(); render(); });
-  for (let i = 0; i < 3; i++) await page.locator('.pk-scr [data-pk="claim"]').first().click();
-  await expect(page.locator(".pk-msg")).toContainText("Supernova day!");
-  expect(await page.evaluate(() => [S.orbit.pocket.cl.length, S.orbit.pocket.days, orbFuel()])).toEqual([4, 1, 100]);
-  await expect(fab).toHaveAttribute("aria-label", "Pocket Starla");
-
-  // gear she has earned can be worn, and the shell changes and is kept with the sky
-  await page.locator('.pk-mi[data-t="gear"]').click();
-  await expect(page.locator('[data-pk="wear"]').first()).toBeVisible();
-  await page.locator('[data-pk="shell"][data-s="night"]').click();
-  await expect(page.locator(".pk-device")).toHaveClass(/s-night/);
-  await expect(page.locator('[data-pk="shell"][data-s="night"]')).toHaveAttribute("aria-pressed", "true");
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("goal-galaxy-v1")).orbit.pocket);
-  expect([saved.shell, saved.cl.length]).toEqual(["night", 4]);
-
-  // Escape goes back to the menu on home, then closes and leaves the address as it was; it all comes back after a reload
-  await page.locator('[data-k="esc"]').click();
-  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "home");
-  await expect(page.locator(".pk-mi.sel")).toBeFocused();
-  await page.locator('[data-k="esc"]').click();
-  await expect(page.locator("#sheet")).toBeHidden();
-  expect(new URL(page.url()).hash).toBe("");
-  await page.reload();
-  expect(await page.evaluate(() => [S.orbit.pocket.shell, S.orbit.pocket.cl.length])).toEqual(["night", 4]);
+  // every screen is the same size, fits the window, and the keychain passes a careful look
+  const looks = [];
+  for (const t of TABS){ await tab(page, t); looks.push(Object.assign({ at: t }, await page.evaluate(keyAudit))); }
+  const all = JSON.stringify(looks.map(x => ({ at: x.at, map: x.map, scr: x.scr })));
+  expect(looks.every(x => x.cross && x.apart && x.inside && x.order && x.wide && x.fits), "layout " + JSON.stringify(looks.map(({ small, spill, ...x }) => x))).toBe(true);
+  expect(looks.flatMap(x => x.small.map(s => x.at + ": " + s)), "big enough to tap " + all).toEqual([]);
+  expect(looks.flatMap(x => x.spill.map(s => x.at + ": " + s)), "no words spill out " + all).toEqual([]);
+  expect(new Set(looks.map(x => x.scr)).size, all).toBe(1);
+  // a short window still fits
+  await page.setViewportSize({ width: 390, height: 667 });
+  await tab(page, "home");
+  const short = await page.evaluate(keyAudit);
+  expect(short.fits && short.wide && short.cross, JSON.stringify(short)).toBe(true);
   expect(errs).toEqual([]);
 });
 
-test("A step in the pocket takes you there, and the Starla tab opens the pocket too", async ({ page }) => {
+test("Snacks feed the quiz, past-due work turns in for any points, and missions tick", async ({ page }) => {
+  const errs = errorsOf(page);
+  await plant(page, SKY);
+  await page.locator("#pocket-fab").click();
+
+  // a snack is a note in the sky
+  await tab(page, "snack");
+  await page.locator("#f-title").fill("Butterfly light");
+  await page.locator("#f-body").fill("A soft shadow under the nose");
+  await page.locator('#pk [data-a="feed"]').click();
+  expect(await page.evaluate(() => S.snacks.map(s => s.title))).toEqual(["Butterfly light"]);
+
+  // the quiz asks about it
+  await tab(page, "quiz");
+  await page.locator('#pk [data-a="qstart"]').first().click();
+  await expect(page.locator('#pk [data-a="qpick"], #pk [data-a="qshow"], #pk [data-a="qorder"]').first()).toBeVisible();
+
+  // past-due work is only tagged "Past due", and turns in for 0 points
+  await tab(page, "due");
+  await expect(page.locator("#pk .tag")).toHaveText(["Past due"]);
+  await page.locator('#pk [data-a="turnopen"]').click();
+  await expect(page.locator("#pts-q-1")).toBeFocused();
+  await page.locator('#pk [data-a="turnin"]').click();
+  expect(await page.evaluate(() => { const q = S.courses[0].quests[0]; return [q.done, q.score]; })).toEqual([true, 0]);
+  await expect(page.locator("#pk .pk-msg")).toContainText("Turned in! 0 of 50 points.");
+
+  // missions: the snack and the turn-in ticked theirs; study is logged right here; one is ticked by hand; and an own goal
+  await tab(page, "mis");
+  const box = v => page.locator(`#pk [data-a="mistick"][data-v="${v}"]`);
+  await expect(box("snack")).toHaveAttribute("aria-checked", "true");
+  await expect(box("star")).toHaveAttribute("aria-checked", "true");
+  await page.locator('#pk [data-a="studyopen"]').click();
+  await page.locator("#st-min").fill("30");
+  await page.locator('#pk [data-a="studylog"]').click();
+  expect(await page.evaluate(() => S.study.map(e => [e.hours, e.note]))).toEqual([[0.5, "Logged in Pocket Starla"]]);
+  await expect(box("study")).toHaveAttribute("aria-checked", "true");
+  await box("quiz").click();
+  await expect(box("quiz")).toHaveAttribute("aria-checked", "true");
+  await page.locator("#own-in").fill("Watch one film with the sound off");
+  await page.locator("#own-in").press("Enter");
+  await expect(page.locator('#pk [data-a="owntick"]')).toHaveCount(1);
+  await page.locator('#pk [data-a="owntick"]').click();
+  expect(await page.evaluate(() => [pocket().all, pocket().own[0].done])).toEqual([true, true]);
+  await expect(page.locator("#pocket-fab")).toHaveAttribute("aria-label", "Pocket Starla");
+
+  // My Sky: the sky picker reads "Sky" over the sky's name, and each galaxy's name sits above its bar
+  await tab(page, "prog");
+  await expect(page.locator("#pk .pickb .pkt .pkl")).toHaveText("Sky");
+  await expect(page.locator("#pk .pickb .pkt b")).toHaveText("Gaffer");
+  await expect(page.locator("#pk .grow .gname + .pbar")).toHaveCount(1);
+  await page.locator("#pk .pickb").click();
+  await expect(page.locator("#pk .picko")).toHaveCount(1);
+  await page.locator("#pk .picko").click();
+  await expect(page.locator("#pk")).not.toContainText("Showing");
+  await expect(page.locator("#pk .pk-scr")).toContainText("Turned in Light a portrait, 0 of 50");
+  expect(errs).toEqual([]);
+});
+
+test("The menu sets her case and her name; the device stays Pocket Starla", async ({ page }) => {
+  const errs = errorsOf(page);
+  await plant(page, SKY);
+  await page.locator("#pocket-fab").click();
+  const tog = page.locator("#pk .dtog");
+  await expect(tog).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#pk-dockp")).toBeHidden();
+  // the two links sit side by side under the keychain
+  const out = page.locator("#pk .pk-out a");
+  await expect(out).toHaveText(["Starla on GitHub", "Thank Volta"]);
+  await expect(out.first()).toHaveAttribute("href", "https://github.com/voltarae/starmatic");
+  await expect(out.last()).toHaveAttribute("href", "https://voltarae.com/pay/?for=thanks");
+  const [a, b] = await out.evaluateAll(l => l.map(e => e.getBoundingClientRect().toJSON()));
+  expect(Math.abs(a.top - b.top) < 2 && a.right <= b.left + 1, JSON.stringify([a, b])).toBe(true);
+
+  await tog.click();
+  await expect(tog).toHaveAttribute("aria-expanded", "true");
+  // a solid teal case, then clear again; it's kept with the sky
+  await page.locator("#case-clear").uncheck();
+  await expect(page.locator("#pk .pk-device")).not.toHaveClass(/is-clear/);
+  await page.locator('#pk input[name="case-color"][value="teal"]').check();
+  await expect(page.locator("#pk .pk-device")).toHaveClass(/s-teal/);
+  await page.locator("#case-clear").check();
+  await expect(page.locator("#pk .pk-device")).toHaveClass(/is-clear c-teal/);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("goal-galaxy-v1")).orbit.pocket);
+  expect([saved.color, saved.clear]).toEqual(["teal", true]);
+
+  // rename her: her plate shows her full name and level, and the device keeps its own name
+  await expect(page.locator("#pk-name")).toHaveValue("Starla");
+  await page.locator("#pk-name").fill("Nova Star");
+  await page.locator("#pk-name").press("Enter");
+  expect(await page.evaluate(() => ON())).toBe("Nova Star");
+  await tog.click();
+  await tab(page, "home");
+  await expect(page.locator("#pk .pk-plate")).toHaveText("NOVA STAR · LV 1");
+  await expect(page.locator("#pk .pk-mark")).toHaveText("Pocket Starla");
+  await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
+  await expect(page.locator("#pocket-fab")).toHaveAttribute("aria-label", /^Pocket Starla/);
+  // an empty name goes back to Starla
+  await tog.click();
+  await page.locator("#pk-name").fill("");
+  await page.locator('#pk [data-a="rename"]').click();
+  expect(await page.evaluate(() => [ON(), "name" in S.orbit])).toEqual(["Starla", false]);
+  expect(errs).toEqual([]);
+});
+
+test("The Starla page explains Pocket Starla and her meters, and the keys work like the keychain's", async ({ page }) => {
   const errs = errorsOf(page);
   await plant(page, SKY);
   await page.locator('.views [data-view="orbit"]').click();
-  await page.locator('[data-orb="pocket"]').click();
+  const about = page.locator(".orb-pocket");
+  await expect(about.locator("summary")).toHaveText("What is Pocket Starla?");
+  await about.locator("summary").click();
+  for (const w of ["Fuel", "Fun", "Rest"]) await expect(about).toContainText(w);
+  await expect(page.locator('[data-orb="pocket"]')).toHaveText(["Pocket Starla", "Open Pocket Starla"]);
+  await about.locator('[data-orb="pocket"]').click();
   await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
-  await page.locator('.pk-mi[data-t="mis"]').click();
-  await page.locator('.pk-scr [data-pk="go"][data-to="feed"]').click();
-  await expect(page.locator("#sheet")).toBeHidden();
-  await expect(page.locator('[data-orbtab="feed"]')).toHaveAttribute("aria-selected", "true");
-  expect(errs).toEqual([]);
-});
 
-test("A bookmark opens Pocket Starla on its screen, and the keyboard keys work like the keychain's", async ({ page }) => {
-  const errs = errorsOf(page);
-  await plant(page, SKY);
-  // the corner button shows her on a little screen
-  await expect(page.locator("#pocket-fab .pk-fab-lcd svg")).toHaveCount(1);
-  await page.goto("./#pocket-gear");
-  await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
-  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "gear");
-  await expect(page.locator('.pk-dock [data-pk="book"]')).toHaveAttribute("href", /#pocket-gear$/);
-  // Enter on Gear tries the next shell; Right wraps round to Home
-  await page.locator('[data-k="ent"]').click();
-  await expect(page.locator(".pk-msg")).toContainText("shell!");
-  await page.locator(".pk-scr").focus();
+  // Right changes the screen and the address follows; the pad's Left goes back; Escape comes home, then closes
+  await page.locator("#pk .pk-scr").focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "home");
-  await expect(page).toHaveURL(/#pocket$/);
-  // Enter on Home gives a tip, Left goes back to Gear, Escape comes home and then closes
-  await page.locator('[data-k="ent"]').click();
-  await expect(page.locator(".pk-msg")).not.toBeEmpty();
-  await page.locator(".pk-scr").focus();
-  await page.keyboard.press("ArrowLeft");
-  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "gear");
+  await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "snack");
+  await expect(page).toHaveURL(/#pocket-snack$/);
+  await page.locator('#pk [data-k="prev"]').click();
+  await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "home");
+  await page.locator('#pk [data-k="prev"]').click();
+  await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "prog");
   await page.keyboard.press("Escape");
-  await expect(page.locator(".pk-mi.sel")).toHaveAttribute("data-t", "home");
-  await expect(page.locator(".pk-mi.sel")).toBeFocused();
+  await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "home");
   await expect(page.locator("#sheet")).toBeVisible();
-  // About Starla opens her page; the pocket comes back from the corner
-  await page.locator('.pk-dock [data-pk="about"]').click();
-  await expect(page.locator("#sheet")).toBeHidden();
-  await expect(page.locator('.views [data-view="orbit"]')).toHaveAttribute("aria-current", /page|true/);
-  await page.locator("#pocket-fab").click();
-  await page.locator(".pk-mi.sel").focus();
-  await page.keyboard.press("Escape");
+  await page.locator('#pk [data-k="esc"]').click();
   await expect(page.locator("#sheet")).toBeHidden();
   expect(new URL(page.url()).hash).toBe("");
+
+  // a bookmark opens it on its screen
+  await page.goto("./#pocket-mis");
+  await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
+  await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "mis");
+  await page.locator("#pk .dtog").click();
+  await expect(page.locator('#pk [data-a="book"]')).toHaveAttribute("href", /#pocket-mis$/);
   expect(errs).toEqual([]);
 });
