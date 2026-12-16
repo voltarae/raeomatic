@@ -110,7 +110,7 @@ test("Build shows the AI prompt and a worksheet to fill in", async ({ page }) =>
   await page.locator("#gd-go").click();                                     // a blank worksheet has nothing in it
   await expect(page.locator("#gd-msg")).toContainText("isn't a Raeomatic file or worksheet");
   const [dl] = await Promise.all([page.waitForEvent("download"), page.locator("#gd-ws-dl").click()]);
-  expect(dl.suggestedFilename()).toBe("starmatic-worksheet.txt");
+  expect(dl.suggestedFilename()).toBe("raeomatic-worksheet.txt");
 });
 
 test("a filled-in worksheet becomes a sky", async ({ page }) => {
@@ -226,7 +226,7 @@ test("a downloaded backup brings the whole sky back in another browser", async (
   const mine = await sky(page);
   await tab(page, "file");
   const [dl] = await Promise.all([page.waitForEvent("download"), page.locator("#x-dl").click()]);
-  expect(dl.suggestedFilename()).toMatch(/^starmatic-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(dl.suggestedFilename()).toMatch(/^raeomatic-\d{4}-\d{2}-\d{2}\.json$/);
   const file = fs.readFileSync(await dl.path(), "utf8");
   expect(JSON.parse(file).goalGalaxy).toBe(1);
 
@@ -801,7 +801,7 @@ test("a teacher sets up a course sky from a syllabus with Starla, and downloads 
   await next(page);
   await expect(page.locator(".sheet-body .sky svg")).toBeVisible();
   const [dl] = await Promise.all([page.waitForEvent("download"), page.locator("#wz-dl").click()]);
-  expect(dl.suggestedFilename()).toBe("starmatic-film-101-intro-to-cinematography.json");
+  expect(dl.suggestedFilename()).toBe("raeomatic-film-101-intro-to-cinematography.json");
   const file = JSON.parse(fs.readFileSync(await dl.path(), "utf8"));
   expect(file.goalGalaxy).toBe(1);
   expect(file.galaxies.map(g => g.name)).toEqual(["Camera Basics", "Lighting", "Set Life", "Composition"]);
