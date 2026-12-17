@@ -112,7 +112,7 @@ test("a Constellation made from your sky passes the checks and leaves your progr
   expect(file.galaxies[1].after).toEqual({ galaxy: file.galaxies[0].id, level: 8 });
   expect(file.snacks.map(n => n.title)).toEqual(["Key light"]);
   for (const secret of ["Secret quest", "Private study", "mastered", "score", "\"box\"", "\"made\"", "data:image"]) expect(text).not.toContain(secret);
-  expect(await page.locator("#cm-open-gh").getAttribute("href")).toMatch(/^https:\/\/github\.com\/voltarae\/starmatic\/new\/main\/constellations\?filename=/);
+  expect(await page.locator("#cm-open-gh").getAttribute("href")).toMatch(/^https:\/\/github\.com\/voltarae\/raeomatic\/new\/main\/constellations\?filename=/);
   expect(errs).toEqual([]);
 });
 

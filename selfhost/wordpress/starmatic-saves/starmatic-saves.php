@@ -10,7 +10,7 @@
  * License: AGPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/agpl-3.0.html
  *
- * Part of Raeomatic (https://github.com/voltarae/starmatic). How it works:
+ * Part of Raeomatic (https://github.com/voltarae/raeomatic). How it works:
  *   - The game is in app/ (the starmatic-saves zip from Raeomatic's releases has it, set up to save here).
  *     Play it at <your site>/wp-content/plugins/starmatic-saves/app/ (Settings → Raeomatic saves has the link).
  *   - In the game, Save → Raeomatic account → Connect opens /index.php?starmatic=connect on your site. You log in

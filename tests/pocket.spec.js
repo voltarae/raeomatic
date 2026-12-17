@@ -151,7 +151,7 @@ test("The menu sets her case and her name; the device stays Pocket Starla", asyn
   // the two links sit side by side under the keychain
   const out = page.locator("#pk .pk-out a");
   await expect(out).toHaveText(["Starla on GitHub", "Thank Volta"]);
-  await expect(out.first()).toHaveAttribute("href", "https://github.com/voltarae/starmatic");
+  await expect(out.first()).toHaveAttribute("href", "https://github.com/voltarae/raeomatic");
   await expect(out.last()).toHaveAttribute("href", "https://voltarae.com/pay/?for=thanks");
   const [a, b] = await out.evaluateAll(l => l.map(e => e.getBoundingClientRect().toJSON()));
   expect(Math.abs(a.top - b.top) < 2 && a.right <= b.left + 1, JSON.stringify([a, b])).toBe(true);

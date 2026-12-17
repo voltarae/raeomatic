@@ -26,7 +26,7 @@ your device unless you send the file somewhere.
 
 A copy of Raeomatic plus one file, `starmatic-save.php`, that keeps your skies on your own web hosting.
 
-1. Download **starmatic-selfhost-php.zip** from [Raeomatic's releases](https://github.com/voltarae/starmatic/releases)
+1. Download **starmatic-selfhost-php.zip** from [Raeomatic's releases](https://github.com/voltarae/raeomatic/releases)
    (or make it: `python3 tools/build_selfhost.py`). Unzip it: you get a `starmatic` folder.
 2. Upload the folder to your hosting with your SFTP app (FileZilla, Cyberduck, Transmit…), for example to
    `public_html/starmatic`. Your host needs PHP 7.4 or newer, which nearly every host has.
@@ -67,7 +67,7 @@ window.STARMATIC_SERVER = { kind: "password", name: "my save place",
 
 For a WordPress site. You log in with your WordPress account, so there's no extra password.
 
-1. Download **starmatic-saves.zip** from [Raeomatic's releases](https://github.com/voltarae/starmatic/releases)
+1. Download **starmatic-saves.zip** from [Raeomatic's releases](https://github.com/voltarae/raeomatic/releases)
    (or make it: `python3 tools/build_selfhost.py`).
 2. In your dashboard: **Plugins → Add New → Upload Plugin**, choose the zip, then **Activate**.
 3. **Settings → Raeomatic saves** has the link to your copy of the game

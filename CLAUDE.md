@@ -3,7 +3,7 @@
 Raeomatic (it was called Goal Galaxy) is a learning game: set a goal, light up the galaxies of skills on the way.
 The logo writes it Rae-o-matic; everywhere else it's Raeomatic. The code, web paths, storage keys and the repo still
 say starmatic (`X-Starmatic-Token`, the `starmatic/v1` route, voltarae.com/starmatic/): keep those, or saves break.
-It lives at voltarae.github.io/goal-galaxy. Volta works from an iPad; explain things in plain words.
+It lives at raeomatic.com (DreamHost, uploaded by `.github/workflows/deploy.yml` after each merge); GitHub Pages keeps a copy at voltarae.github.io/raeomatic. Volta works from an iPad; explain things in plain words.
 
 ## How it's built
 

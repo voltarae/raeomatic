@@ -4,7 +4,7 @@ A learning game by [Volta Rae](https://voltarae.com). Set a goal, like *Cinemato
 
 Raeomatic was called Goal Galaxy. Goal Galaxy (and Syllabus Quest) files open in it as they are.
 
-**Play it:** https://voltarae.github.io/goal-galaxy/
+**Play it:** https://raeomatic.com/
 
 ## How it plays
 
@@ -67,7 +67,7 @@ An updated sky file can also swap out what an earlier copy of it gave you. Its `
 ## Constellations: learning maps to share
 
 A Constellation is someone's map of a goal: its galaxies in the order to learn them, their stars, and snacks for
-Starla to quiz you on. Open **Build → Constellations** (or [the shelf](https://voltarae.github.io/starmatic/?constellations))
+Starla to quiz you on. Open **Build → Constellations** (or [the shelf](https://raeomatic.com/?constellations))
 to start a sky from one, or add it to the sky you have. Your progress stays yours.
 
 - **Make your own** from your sky: choose the galaxies to share. Your grades, classes, study log, what you've
@@ -112,7 +112,7 @@ Rather keep them on your own hosting? [`selfhost/`](selfhost/README.md) has one 
 
 Raeomatic is one HTML page plus two fonts, with a manifest, icons and a service worker for offline use. It runs entirely in your browser: your sky is kept in the browser's local storage, and the game needs no server. Nothing is sent anywhere unless you choose to connect a Raeomatic account, and then only to Volta's Arcade (or your own save place). Use **Save** to download a backup file or move your sky to another device. Old Syllabus Quest files open too.
 
-Because it's only static files, it's hosted free on GitHub Pages. To make your own copy, fork this repo and turn on Pages (Settings → Pages → Deploy from branch → `main`, `/ (root)`).
+Because it's only static files, it runs anywhere. raeomatic.com is on DreamHost: after each merge, `.github/workflows/deploy.yml` uploads the changed files there (`tools/deploy.py`), and GitHub Pages keeps a copy too. To make your own copy, fork this repo and turn on Pages (Settings → Pages → Deploy from branch → `main`, `/ (root)`).
 
 ## Tests
 

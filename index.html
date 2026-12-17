@@ -848,7 +848,7 @@ body.paged .pk-fab{display:none}
     <div id="game" style="display:flex;flex-direction:column;gap:1.8rem"></div>
   </main>
 
-  <footer class="foot"><span>Your sky stays in this browser. Save a file to keep a copy or move to another device.</span><span>Free &amp; <a href="https://github.com/voltarae/starmatic">open source (AGPL)</a> · <a href="https://voltarae.com/starmatic/support/">Support Raeomatic</a> · &copy; 2026 <a href="https://voltarae.com/">Volta Rae</a></span></footer>
+  <footer class="foot"><span>Your sky stays in this browser. Save a file to keep a copy or move to another device.</span><span>Free &amp; <a href="https://github.com/voltarae/raeomatic">open source (AGPL)</a> · <a href="https://voltarae.com/starmatic/support/">Support Raeomatic</a> · &copy; 2026 <a href="https://voltarae.com/">Volta Rae</a></span></footer>
 </div>
 <div id="sheet" hidden></div>
 <div id="toast" class="toast" hidden role="status"></div>
@@ -3045,7 +3045,7 @@ function fileSheet(){
 // Adding one goes through mergeSky(), so nothing a player has is removed, and the ids are worked out from the
 // Constellation's own ids and the words of each star, so adding a newer version only adds what's new.
 // S.constellations remembers which ones are in the sky: [{id, title, version, by, added}].
-const CST_REPO = "voltarae/starmatic";
+const CST_REPO = "voltarae/raeomatic";
 const CST_LICENSES = {"CC-BY-SA-4.0":["CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"], "CC-BY-4.0":["CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"], "CC0-1.0":["CC0 (public domain)","https://creativecommons.org/publicdomain/zero/1.0/"]};
 const CST_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CST_DRAFT = "goal-galaxy-cst-draft";
@@ -4401,7 +4401,7 @@ function pkDock(p){
         </fieldset>
       </div>
       <div class="pk-out">
-        <a class="pk-dk" href="https://github.com/voltarae/starmatic" target="_blank" rel="noopener">${pkIco("code", "pk-i")}<span>Starla on GitHub</span></a>
+        <a class="pk-dk" href="https://github.com/voltarae/raeomatic" target="_blank" rel="noopener">${pkIco("code", "pk-i")}<span>Starla on GitHub</span></a>
         <a class="pk-dk" href="${PK_THANKS}" target="_blank" rel="noopener">${pkIco("heart", "pk-i")}<span>Thank Volta</span></a>
       </div>
     </nav>`;
