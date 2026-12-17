@@ -16,7 +16,7 @@ The license covers the code. It does not give anyone the right to use the names 
 Rae's game apart from a copy. If you publish or run a changed version:
 
 - give the game and its star bot your own names, and your own logo;
-- you may say it is "based on Raeomatic by Volta Rae", with a link to https://github.com/voltarae/starmatic;
+- you may say it is "based on Raeomatic by Volta Rae", with a link to https://github.com/voltarae/raeomatic;
 - keep the copyright notices and a link to your version's source code, as the license requires.
 
 Playing, sharing links to the game, writing about it and making videos of it are all welcome.

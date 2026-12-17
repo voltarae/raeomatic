@@ -1,7 +1,7 @@
 <?php
 /**
  * Raeomatic save place: one PHP file that keeps your Raeomatic skies on your own web hosting.
- * Part of Raeomatic by Volta Rae (https://github.com/voltarae/starmatic), AGPL-3.0-or-later.
+ * Part of Raeomatic by Volta Rae (https://github.com/voltarae/raeomatic), AGPL-3.0-or-later.
  *
  * Put it in the same folder as your copy of Raeomatic (the starmatic-selfhost-php zip has both, set up),
  * on any host with PHP 7.4 or newer. Upload it over SFTP, open it in your browser, and it walks you through

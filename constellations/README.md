@@ -5,7 +5,7 @@ learn them), the stars in each galaxy (things you'll be able to do), and optiona
 bot, to quiz you on. Like a game cartridge: pick one off the shelf and it becomes your sky, or a new part of it.
 
 Every `.json` file in this folder is one Constellation, and the game's shelf lists them all:
-**[Open the shelf](https://voltarae.github.io/starmatic/?constellations)**, or in the game: **Build → Constellations**.
+**[Open the shelf](https://raeomatic.com/?constellations)**, or in the game: **Build → Constellations**.
 
 ## Add yours
 
@@ -22,7 +22,7 @@ You don't need to install anything.
 The checks run on your pull request and say in plain words if anything needs fixing. Once it's merged, your
 Constellation is on the shelf for everyone, usually within a few minutes.
 
-No GitHub account, or would rather not? Use **[Share a Constellation](https://github.com/voltarae/starmatic/issues/new?template=constellation.yml)**
+No GitHub account, or would rather not? Use **[Share a Constellation](https://github.com/voltarae/raeomatic/issues/new?template=constellation.yml)**
 (still needs a GitHub sign-in) or send someone your share link from the game: a share link carries the whole
 Constellation, no library needed.
 

@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write
 
 concurrency:
   group: constellations-index
@@ -52,3 +53,6 @@ jobs:
       - name: Publish the site
         if: steps.save.outputs.pushed == 'true'
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --jq '.status'
+      - name: Upload to raeomatic.com
+        if: steps.save.outputs.pushed == 'true'
+        run: gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main || echo "::warning::Couldn't start the upload to raeomatic.com."

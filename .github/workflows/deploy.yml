@@ -1,0 +1,78 @@
+# Upload Raeomatic to raeomatic.com on DreamHost (SFTP), using tools/deploy.py.
+#
+#   • After every merge: "Merge when green" starts this when it merges a pull request (a merge made by a
+#     workflow doesn't start other workflows by itself), and a merge made by hand starts it too.
+#   • When the Constellations list is rebuilt, that workflow starts this as well.
+#   • By hand: Actions → "Deploy to DreamHost" → Run workflow. "Preview only" lists what would change.
+#
+# Safe by design: a file goes up only if it differs from the server's copy, the server's copy is saved to
+# ~/site-backups/raeomatic.com-<date>/ first, and nothing on the server is deleted (WordPress stays).
+#
+# Needs two repository secrets (Settings → Secrets and variables → Actions → New repository secret):
+#   DH_USER      the DreamHost SFTP user for raeomatic.com
+#   DH_PASSWORD  its password (or DH_SSH_KEY, a private deploy key: it wins if both are set)
+# Defaults: server raeomatic.com, folder ~/raeomatic.com. Override with the DH_HOST secret or variable and the
+# DH_PATH / DH_PORT variables. Until the secrets are added, runs skip the upload with a note instead of failing.
+
+name: Deploy to DreamHost
+
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'sw.js', 'manifest.webmanifest', 'fonts/**', 'icons/**', 'constellations/**', 'tools/deploy.py', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only: list what would change, upload nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-raeomatic
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Upload to raeomatic.com
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HAS_LOGIN: ${{ secrets.DH_USER != '' && (secrets.DH_PASSWORD != '' || secrets.DH_SSH_KEY != '') && 'yes' || 'no' }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Is the DreamHost login set up?
+        if: env.HAS_LOGIN != 'yes'
+        run: |
+          msg="Add the DH_USER and DH_PASSWORD repository secrets (Settings → Secrets and variables → Actions) to turn on uploads to raeomatic.com. Nothing was uploaded."
+          echo "::notice title=Upload skipped::$msg"
+          echo "### Upload skipped: $msg" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload (or preview)
+        if: env.HAS_LOGIN == 'yes'
+        env:
+          DH_HOST: ${{ secrets.DH_HOST || vars.DH_HOST || 'raeomatic.com' }}
+          DH_USER: ${{ secrets.DH_USER }}
+          DH_SSH_KEY: ${{ secrets.DH_SSH_KEY }}
+          DH_PASSWORD: ${{ secrets.DH_PASSWORD }}
+          DH_PORT: ${{ vars.DH_PORT || '22' }}
+          DH_PATH: ${{ vars.DH_PATH || 'raeomatic.com' }}
+        run: |
+          pip install -q paramiko
+          python3 tools/deploy.py
+
+      - name: Is the game the home page?
+        if: env.HAS_LOGIN == 'yes' && env.DRY_RUN != 'true'
+        run: |
+          sleep 5
+          if curl -fsSL --max-time 30 https://raeomatic.com/ | grep -q "<title>Raeomatic</title>"; then
+            echo "### raeomatic.com shows the game." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=Not the game yet::raeomatic.com didn't show the game. If the domain is new it may still be starting up (HTTPS can take a while on DreamHost)."
+          fi

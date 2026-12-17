@@ -614,7 +614,7 @@ test("Starla is the star bot's name, and the page links to its source (AGPL) and
   await plant(page, FED);
   await expect(page.locator('.views [data-view="orbit"]')).toContainText("Starla");
   const src = page.locator('footer.foot a', { hasText: "open source (AGPL)" });
-  await expect(src).toHaveAttribute("href", "https://github.com/voltarae/starmatic");
+  await expect(src).toHaveAttribute("href", "https://github.com/voltarae/raeomatic");
   await expect(page.locator('footer.foot a', { hasText: "Support Raeomatic" })).toHaveAttribute("href", "https://voltarae.com/starmatic/support/");
   expect(await page.content()).not.toContain(">Orbit<");
   expect(errs).toEqual([]);
