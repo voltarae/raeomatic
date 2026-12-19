@@ -13,6 +13,10 @@ WordPress's index.php, and this makes sure of it by adding one line, "DirectoryI
 to the top of the folder's .htaccess when it isn't there (the old .htaccess is backed up first).
 WordPress itself stays at raeomatic.com/wp-admin/.
 
+Raeomatic's own accounts (log in, sign up, the account page and skies saved to the account) are a "must-use"
+WordPress plugin in server/: raeomatic-accounts.php and the raeomatic-accounts/ folder go to wp-content/mu-plugins/,
+where WordPress loads them by itself.
+
 Env: DH_HOST, DH_USER, DH_PASSWORD or DH_SSH_KEY, DH_PORT,
      DH_PATH (the site's folder in the DreamHost user's home),
      DRY_RUN (true = preview only, false = upload).
@@ -46,8 +50,24 @@ def local_files():
     return sorted(out)
 
 
+SERVER = "server"
+MU = "wp-content/mu-plugins"
+
+
+def server_files():
+    """The accounts plugin: (path in the repo, path on the server)."""
+    out = []
+    for d, dirs, files in os.walk(SERVER):
+        dirs[:] = sorted(x for x in dirs if not x.startswith("."))
+        for f in sorted(files):
+            if f.endswith(".php"):
+                src = os.path.normpath(os.path.join(d, f)).replace(os.sep, "/")
+                out.append((src, MU + src[len(SERVER):]))
+    return out
+
+
 def all_files():
-    return [(rel, rel) for rel in local_files()]
+    return [(rel, rel) for rel in local_files()] + server_files()
 
 
 def connect():

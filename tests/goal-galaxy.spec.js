@@ -349,7 +349,7 @@ test("a week without a backup shows a reminder, once a day, until there is one",
   await expect(page.locator("#note")).toBeEmpty();
 });
 
-// ---- Raeomatic account (Volta's Arcade, arcade.voltarae.com, is played by the test) ----
+// ---- Raeomatic account (raeomatic.com is played by the test) ----
 // One pretend account shared by every browser in a test: the connect page sends the browser straight back
 // with a device pass, and the saves API keeps each sky with a version number, like the real one.
 function pretendAccount(){
@@ -359,12 +359,12 @@ function pretendAccount(){
   const sum = s => ({ id: s.id, title: s.title, rev: s.rev, updated: s.updated, device: s.device, orbit: (s.data.orbit || {}).name || "", galaxies: (s.data.galaxies || []).length, snacks: (s.data.snacks || []).length });
   a.put = (title, data, device = "") => { const id = a.next++; a.skies[id] = { id, title, rev: 1, updated: 1795800000 + a.next, device, data }; return id; };
   a.attach = async ctx => {
-    await ctx.route("https://arcade.voltarae.com/**", async route => {
+    await ctx.route("https://raeomatic.com/**", async route => {
       const req = route.request(), url = new URL(req.url()), m = req.method();
       const p = (url.searchParams.get("rest_route") || "").replace("/starmatic/v1/", "");
-      a.calls.push(m + " " + (p || url.searchParams.get("arcade") || url.pathname));
+      a.calls.push(m + " " + (p || url.searchParams.get("raeo") || url.pathname));
       expect(url.pathname).toBe("/index.php");                                // works whatever the arcade's permalink setting is
-      if (url.searchParams.get("arcade") === "skylink"){
+      if (url.searchParams.get("raeo") === "skylink"){
         a.devices.push(url.searchParams.get("device"));
         const ret = url.searchParams.get("return"); expect(ret).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/$/);
         return route.fulfill({ status: 303, headers: { location: `${ret}#stm_token=7.ab12cd34.${"f".repeat(48)}&stm_state=${url.searchParams.get("state")}&stm_name=Robin` } });

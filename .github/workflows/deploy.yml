@@ -19,7 +19,7 @@ name: Deploy to DreamHost
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'sw.js', 'manifest.webmanifest', 'fonts/**', 'icons/**', 'constellations/**', 'tools/deploy.py', '.github/workflows/deploy.yml']
+    paths: ['index.html', 'sw.js', 'manifest.webmanifest', 'fonts/**', 'icons/**', 'constellations/**', 'server/**', 'tools/deploy.py', '.github/workflows/deploy.yml']
   workflow_dispatch:
     inputs:
       dry_run:
