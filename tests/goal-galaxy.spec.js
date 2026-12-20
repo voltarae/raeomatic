@@ -650,7 +650,7 @@ test("forms open as their own page, with their buttons in a bar at the top, and 
   await plant(page, MINE);
   // every section is one tap away, in a bar big enough for fingers that stays put while you scroll
   for (const b of await page.locator(".views .tab").all()){ const box = await b.boundingBox(); expect(box.height).toBeGreaterThanOrEqual(44); expect(box.width).toBeGreaterThanOrEqual(44); }
-  await expect(page.locator('.views [aria-current="page"]')).toHaveAttribute("data-view", "sky");
+  await expect(page.locator('.views [aria-current="page"]')).toHaveAttribute("data-view", "home");
   await page.evaluate(() => scrollTo(0, 1500));
   expect((await page.locator(".top").boundingBox()).y).toBeLessThan(1);
   // a galaxy opens as a page: the game steps aside, the page's heading takes focus, its buttons sit at the top
@@ -832,6 +832,7 @@ test("a teacher sets up a course sky from a syllabus with Starla, and downloads 
   const t = await sky(page);
   expect(t.galaxies.length).toBe(4);
   expect(await page.evaluate(() => S.galaxies[0].start + " " + S.galaxies[0].end)).toBe("2027-01-12 2027-01-30");
+  await tab(page, "home");                                                     // the galaxy list is on Home
   await expect(page.locator(".gal").first()).toContainText("📅");
   expect(errs).toEqual([]);
 });
@@ -950,15 +951,20 @@ test("constellations: galaxies can be grouped, and the sky shows one group at a 
   expect(await page.evaluate(() => S.galaxies.map(g => g.group || null))).toEqual(["Film", "Film", "Fashion", "Fashion", null]);
   expect(await page.evaluate(() => "group" in S.galaxies[4])).toBe(false);
   const chips = page.locator(".group-chips [data-vgroup]");
+  await expect(chips).toHaveText(["All", "Film", "Fashion"]);                   // on Home, over the galaxy list
+  await tab(page, "sky");                                                       // and on the Sky tab, over the sky
   await expect(chips).toHaveText(["All", "Film", "Fashion"]);
   await expect(page.locator(".sky svg g[data-g]")).toHaveCount(5);
   await chips.filter({ hasText: "Film" }).click();
   await expect(page.locator(".sky svg g[data-g]")).toHaveCount(2);
-  await expect(page.locator(".gal-list .gal")).toHaveCount(2);
   await expect(chips.filter({ hasText: "Film" })).toHaveAttribute("aria-pressed", "true");
+  await tab(page, "home");
+  await expect(page.locator(".gal-list .gal")).toHaveCount(2);
   // a galaxy that opens after one in another group still shows, on its own row
+  await tab(page, "sky");
   await page.locator(".group-chips [data-vgroup=Fashion]").click();
   await expect(page.locator(".sky svg g[data-g]")).toHaveCount(2);
+  await tab(page, "home");
   await expect(page.locator(".gal-list")).toContainText("Lookbook");
   await page.reload();                                                          // the choice is remembered
   await expect(page.locator(".gal-list .gal")).toHaveCount(2);
@@ -985,6 +991,7 @@ test("constellations: Add to my sky fills in a missing group and never changes o
   // six galaxies with nothing before them need more room than the usual 1000
   const six = { ...GROUPED, galaxies: Array.from({ length: 6 }, (_, i) => ({ id: "r" + i, name: "Root " + i, target: 20, outcomes: [{ id: "o" + i, text: "Star " + i }] })) };
   await plant(page, six);
+  await tab(page, "sky");
   expect(await page.locator(".sky svg").getAttribute("viewBox")).toBe("0 0 1600 440");
 });
 
@@ -994,6 +1001,7 @@ test("a big sky can be moved around by dragging, swiping or the arrow keys, and 
   const wide = { goalGalaxy: 1, v: 1, goal: { title: "DIT" }, courses: [], study: [],
     galaxies: Array.from({ length: 6 }, (_, i) => ({ id: "r" + i, name: "Root " + i, target: 20, outcomes: [{ id: "o" + i, text: "Star " + i }] })) };
   await plant(page, wide);
+  await tab(page, "sky");
   const box = page.locator(".sky");
   await expect(box).toHaveAttribute("tabindex", "0");
   await expect(box).toHaveAttribute("aria-label", /arrow keys/);
@@ -1057,5 +1065,31 @@ test("an updated sky file swaps out what it gave before, but keeps anything work
   expect(await page.evaluate(() => S.snacks.map(x => x.id))).toEqual(["k-new"]);
   // the same file again changes nothing more, and a file without swaps still says nothing is removed
   expect((await page.evaluate(t => mergeSky(readIncoming(t).sky), JSON.stringify(NEW))).swapped).toBe(0);
+  expect(errs).toEqual([]);
+});
+
+test("Home holds the header and the info; the Sky tab is just the sky, and fills the screen", async ({ page }) => {
+  const errs = errorsOf(page);
+  await plant(page, MINE);
+  await expect(page.locator('.views [aria-current="page"]')).toHaveAttribute("data-view", "home");
+  await expect(page.locator(".hero h1")).toBeVisible();
+  for (const w of ["How it plays", "Galaxies"]) await expect(page.locator("#game")).toContainText(w);
+  await tab(page, "sky");
+  await expect(page.locator(".hero")).toBeHidden();
+  await expect(page.locator("#game .goalcard, #game .gal-list, #game .orb-stage")).toHaveCount(0);
+  await expect(page.locator(".sky svg")).toBeVisible();
+  // full screen: the sky box fills the window, the page doesn't scroll, and Esc or the button goes back
+  const fs = page.locator('[data-act="skyfull"]');
+  await fs.click();
+  await expect(fs).toHaveAttribute("aria-pressed", "true");
+  const win = await page.evaluate(() => [innerWidth, innerHeight]), box = await page.locator(".sky-box").boundingBox();
+  expect(Math.round(box.width) >= win[0] - 1 && Math.round(box.height) >= win[1] - 1, JSON.stringify([win, box])).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".sky-box")).not.toHaveClass(/sky-full/);
+  await fs.click(); await fs.click();
+  await expect(fs).toHaveAttribute("aria-pressed", "false");
+  // the tab is remembered on this device
+  await page.reload();
+  await expect(page.locator('.views [aria-current="page"]')).toHaveAttribute("data-view", "sky");
   expect(errs).toEqual([]);
 });

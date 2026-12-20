@@ -4564,7 +4564,7 @@ function pkPanel(){
 }
 function pkTopBar(){
   const bar = $("#pkp-bar"); if (!bar) return; const pin = pkPinned(), n = esc(ON());
-  bar.innerHTML = `<h2 class="pkp-t" id="pkp-h" tabindex="-1">Pocket ${n}</h2>
+  bar.innerHTML = `<h2 class="pkp-t" id="pkp-h" tabindex="-1">Pocket Starla</h2>
     <button type="button" class="pkp-ic" data-a="pin" aria-pressed="${pin}" aria-label="Keep ${n} open">${pkIco(pin ? "lock" : "unlock", "pk-i")}<span class="pkp-l">${pin ? "Locked open" : "Keep open"}</span></button>
     <a class="pkp-ic" href="${esc(pkHref())}" data-a="page" aria-label="${n}’s own page">${pkIco("expand", "pk-i")}</a>
     <button type="button" class="pkp-ic" data-a="close" aria-label="Close ${n}">${pkIco("x", "pk-i")}</button>`;

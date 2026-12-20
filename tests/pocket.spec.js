@@ -53,7 +53,10 @@ test("Pocket Starla opens from the corner on the original keychain, with six scr
   await expect(fab.locator(".pk-fab-pad")).toHaveCount(1);
   await expect(fab).toHaveAttribute("aria-label", "Pocket Starla, 4 missions to do");
   await fab.click();
-  await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
+  // she opens in a panel at the side, like Amp's: the rest of Raeomatic stays in view
+  await expect(page.locator("#pkp-h")).toHaveText("Pocket Starla");
+  await expect(page.locator(".wrap")).toBeVisible();
+  await expect(page.locator("#sheet")).toBeHidden();
   await expect(page.locator("#pk .pk-device")).toHaveClass(/is-clear/);
   await expect(page.locator("#pk .pk-device .chip")).toHaveCount(1);
   expect(await page.locator("#pk .pk-mi").evaluateAll(a => a.map(x => x.dataset.v))).toEqual(TABS);
@@ -145,10 +148,18 @@ test("The menu sets her case and her name; the device stays Pocket Starla", asyn
   const errs = errorsOf(page);
   await plant(page, SKY);
   await page.locator("#pocket-fab").click();
-  const tog = page.locator("#pk .dtog");
+  const tog = page.locator("#pk .dtog"), fold = v => page.locator(`#pk .dsec[data-v="${v}"]`);
   await expect(tog).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator("#pk-dockp")).toBeHidden();
-  // the two links sit side by side under the keychain
+  // the Menu opens over the keychain, which keeps its size
+  const before = await page.locator("#pk .pk-device").boundingBox();
+  await tog.click();
+  await expect(tog).toHaveAttribute("aria-expanded", "true");
+  expect(await page.locator("#pk .pk-device").boundingBox()).toEqual(before);
+  // About, Case and Her name fold open one at a time; there's no Home link
+  expect(await page.locator("#pk .dsec").evaluateAll(a => a.map(x => x.dataset.v))).toEqual(["about", "case", "name"]);
+  await expect(page.locator('#pk [data-a="dock"][data-v="home"]')).toHaveCount(0);
+  // the two links sit side by side at the foot of the Menu
   const out = page.locator("#pk .pk-out a");
   await expect(out).toHaveText(["Starla on GitHub", "Thank Volta"]);
   await expect(out.first()).toHaveAttribute("href", "https://github.com/voltarae/raeomatic");
@@ -156,9 +167,8 @@ test("The menu sets her case and her name; the device stays Pocket Starla", asyn
   const [a, b] = await out.evaluateAll(l => l.map(e => e.getBoundingClientRect().toJSON()));
   expect(Math.abs(a.top - b.top) < 2 && a.right <= b.left + 1, JSON.stringify([a, b])).toBe(true);
 
-  await tog.click();
-  await expect(tog).toHaveAttribute("aria-expanded", "true");
   // a solid teal case, then clear again; it's kept with the sky
+  await fold("case").click();
   await page.locator("#case-clear").uncheck();
   await expect(page.locator("#pk .pk-device")).not.toHaveClass(/is-clear/);
   await page.locator('#pk input[name="case-color"][value="teal"]').check();
@@ -169,6 +179,8 @@ test("The menu sets her case and her name; the device stays Pocket Starla", asyn
   expect([saved.color, saved.clear]).toEqual(["teal", true]);
 
   // rename her: her plate shows her full name and level, and the device keeps its own name
+  await fold("name").click();
+  await expect(page.locator("#pk-sec-case")).toBeHidden();
   await expect(page.locator("#pk-name")).toHaveValue("Starla");
   await page.locator("#pk-name").fill("Nova Star");
   await page.locator("#pk-name").press("Enter");
@@ -177,25 +189,22 @@ test("The menu sets her case and her name; the device stays Pocket Starla", asyn
   await tab(page, "home");
   await expect(page.locator("#pk .pk-plate")).toHaveText("NOVA STAR · LV 1");
   await expect(page.locator("#pk .pk-mark")).toHaveText("Pocket Starla");
-  await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
-  await expect(page.locator("#pocket-fab")).toHaveAttribute("aria-label", /^Pocket Starla/);
+  await expect(page.locator("#pkp-h")).toHaveText("Pocket Starla");
   // an empty name goes back to Starla
   await tog.click();
   await page.locator("#pk-name").fill("");
   await page.locator('#pk [data-a="rename"]').click();
   expect(await page.evaluate(() => [ON(), "name" in S.orbit])).toEqual(["Starla", false]);
 
-  // About opens a panel in the menu that says what moves each meter, and Close puts it away
-  const ab = page.locator("#pk-about-btn");
+  // About folds open in the menu and says what moves each meter; pressed again, it folds away
+  const ab = fold("about");
   await expect(ab).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator("#pk-about")).toBeHidden();
   await ab.click();
-  await expect(page.locator("#pk-about")).toBeVisible();
-  await expect(page.locator("#pk-about-h")).toBeFocused();
-  for (const w of ["Fuel", "Fun", "Rest", "Goes up when"]) await expect(page.locator("#pk-about")).toContainText(w);
-  await page.locator('#pk-about [data-a="about"]').click();
-  await expect(page.locator("#pk-about")).toBeHidden();
-  await expect(page.locator("#pk-about-btn")).toBeFocused();
+  await expect(ab).toHaveAttribute("aria-expanded", "true");
+  await expect(ab).toBeFocused();
+  for (const w of ["Fuel", "Fun", "Rest", "Goes up when"]) await expect(page.locator("#pk-sec-about")).toContainText(w);
+  await ab.click();
+  await expect(page.locator("#pk-sec-about")).toBeHidden();
   expect(errs).toEqual([]);
 });
 
@@ -209,29 +218,68 @@ test("The Starla page explains Pocket Starla and her meters, and the keys work l
   for (const w of ["Fuel", "Fun", "Rest"]) await expect(about).toContainText(w);
   await expect(page.locator('[data-orb="pocket"]')).toHaveText(["Pocket Starla", "Open Pocket Starla"]);
   await about.locator('[data-orb="pocket"]').click();
-  await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
+  await expect(page.locator("#pkp-h")).toHaveText("Pocket Starla");
 
-  // Right changes the screen and the address follows; the pad's Left goes back; Escape comes home, then closes
+  // Right changes the screen (the address stays: #pocket is her own page); the pad's Left goes back; Escape comes home, then closes
   await page.locator("#pk .pk-scr").focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "snack");
-  await expect(page).toHaveURL(/#pocket-snack$/);
+  expect(new URL(page.url()).hash).toBe("");
   await page.locator('#pk [data-k="prev"]').click();
   await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "home");
   await page.locator('#pk [data-k="prev"]').click();
   await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "prog");
   await page.keyboard.press("Escape");
   await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "home");
-  await expect(page.locator("#sheet")).toBeVisible();
+  await expect(page.locator("#pkp")).toBeVisible();
   await page.locator('#pk [data-k="esc"]').click();
-  await expect(page.locator("#sheet")).toBeHidden();
-  expect(new URL(page.url()).hash).toBe("");
+  await expect(page.locator("#pkp")).toBeHidden();
+  await expect(page.locator('[data-orb="pocket"]').last()).toBeFocused();
 
-  // a bookmark opens it on its screen
+  // a bookmark opens her own page on its screen: only the keychain, filling the window, for a small screen that shows just her
   await page.goto("./#pocket-mis");
-  await expect(page.locator("#sheet h3")).toHaveText("Pocket Starla");
+  await expect(page.locator("body")).toHaveClass(/pk-page/);
   await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "mis");
+  await expect(page.locator(".wrap")).toBeHidden();
+  await expect(page.locator("#pkp-bar")).toBeHidden();
+  const win = await page.evaluate(() => [innerWidth, innerHeight]), dev = await page.locator("#pk .pk-device").boundingBox();
+  expect(dev.height > win[1] * .6, JSON.stringify([win, dev])).toBe(true);
+  // the keys work with nothing focused, and Escape never closes her own page
+  await page.locator("body").click({ position: { x: 2, y: 2 } }).catch(() => {});
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "prog");
+  await expect(page).toHaveURL(/#pocket-prog$/);
+  await page.keyboard.press("Escape"); await page.keyboard.press("Escape");
+  await expect(page.locator("#pkp")).toBeVisible();
   await page.locator("#pk .dtog").click();
-  await expect(page.locator('#pk [data-a="book"]')).toHaveAttribute("href", /#pocket-mis$/);
+  await expect(page.locator('#pk [data-a="book"]')).toHaveAttribute("href", /#pocket-prog$/);
+  // her Menu has the way back to Raeomatic
+  await page.locator('#pk [data-a="leavepage"]').click();
+  await expect(page.locator("body")).not.toHaveClass(/pk-page/);
+  await expect(page.locator(".wrap")).toBeVisible();
+  expect(new URL(page.url()).hash).toBe("");
+  expect(errs).toEqual([]);
+});
+
+test("She can be locked open: she stays on every tab and the next time Raeomatic opens", async ({ page }) => {
+  const errs = errorsOf(page);
+  await plant(page, SKY);
+  await page.locator("#pocket-fab").click();
+  const pin = page.locator('#pkp [data-a="pin"]');
+  await expect(pin).toHaveAttribute("aria-pressed", "false");
+  await pin.click();
+  await expect(pin).toHaveAttribute("aria-pressed", "true");
+  await page.locator('.views [data-view="classes"]').click();
+  await expect(page.locator("#pkp")).toBeVisible();
+  await page.locator('#pk [data-k="esc"]').click();
+  await expect(page.locator("#pkp")).toBeVisible();
+  await expect(page.locator("#pk .pk-msg")).toContainText("locked open");
+  await page.reload();
+  await expect(page.locator("#pkp")).toBeVisible();
+  // Close closes her and lets her go
+  await page.locator('#pkp [data-a="close"]').click();
+  await expect(page.locator("#pkp")).toBeHidden();
+  await page.reload();
+  await expect(page.locator("#pkp")).toBeHidden();
   expect(errs).toEqual([]);
 });
