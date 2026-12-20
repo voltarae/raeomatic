@@ -832,6 +832,7 @@ test("a teacher sets up a course sky from a syllabus with Starla, and downloads 
   const t = await sky(page);
   expect(t.galaxies.length).toBe(4);
   expect(await page.evaluate(() => S.galaxies[0].start + " " + S.galaxies[0].end)).toBe("2027-01-12 2027-01-30");
+  await page.evaluate(() => { closeSheet(); view = "home"; render(); });     // the galaxy list is on Home
   await expect(page.locator(".gal").first()).toContainText("📅");
   expect(errs).toEqual([]);
 });
