@@ -21,7 +21,7 @@
      The names Raeomatic and Starla and the logo are Volta Rae's: a changed version needs its own names.
      One self-contained page: everything runs in the visitor's browser. Your sky is kept in this
      browser (localStorage) and can be saved to / opened from a .json file. Nothing is sent anywhere
-     unless you connect a Raeomatic account (Volta's Arcade, or your own save place), and nothing loads from other sites except
+     unless you connect a Raeomatic account (on raeomatic.com, or your own save place), and nothing loads from other sites except
      the two fonts beside this file. -->
 <style>
 @font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(fonts/bebas-neue-latin-400-normal.woff2) format('woff2')}
@@ -824,6 +824,53 @@ body.paged .pk-fab{display:none}
 #pk .aboutp ul{padding-left:1.1rem}
 #pk .aboutp .sub{font-size:12.5px;opacity:.75}
 #pk .pk-dk[aria-expanded="true"]{background:#1f2618;color:#fff}
+
+/* Home holds the header; the Sky tab is just the sky */
+.hero[hidden]{display:none}
+body:not([data-tab="home"]) main{padding-top:1rem}
+.sky-fs{display:inline-flex;align-items:center;gap:.35rem;min-height:44px}
+.sky-fs .li{width:18px;height:18px}
+.sky-box.sky-full{position:fixed;inset:0;z-index:38;margin:0;display:flex;flex-direction:column;gap:.5rem;overflow:hidden;background:var(--paper);border:0;box-shadow:none;border-radius:0;
+  padding:max(.6rem,env(safe-area-inset-top)) max(.6rem,env(safe-area-inset-right)) max(.6rem,env(safe-area-inset-bottom)) max(.6rem,env(safe-area-inset-left))}
+.sky-box.sky-full .sky{flex:1;min-height:0;max-height:none}
+.sky-box.sky-full .box-head,.sky-box.sky-full .bar-row{flex:none}
+body.sky-fulled{overflow:hidden}
+
+/* Pocket Starla's panel: at the side like Amp's, with Raeomatic still in view and working */
+.pkp{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:50;width:min(400px,calc(100vw - 2rem));max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);
+  display:flex;flex-direction:column;background:#fffdf3;color:#111;border:3px solid var(--ink,#111);border-radius:14px;box-shadow:8px 8px 0 rgba(0,0,0,.25)}
+.pkp[hidden]{display:none}
+.pkp-bar{display:flex;align-items:center;gap:.3rem;padding:.35rem .4rem .35rem .75rem;border-bottom:3px solid var(--ink,#111);background:#fff3a8;border-radius:11px 11px 0 0}
+.pkp-t{flex:1;margin:0;font:400 1.35rem/1 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.06em;color:#111;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkp-t:focus{outline:none}.pkp-t:focus-visible{outline:3px solid #111;outline-offset:2px}
+.pkp-ic{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-width:44px;min-height:44px;padding:0 .45rem;margin:0;border:2px solid #111;border-radius:8px;background:#fff;color:#111;box-shadow:0 2px 0 #111;font:700 13px/1 'Courier Prime',monospace;text-decoration:none;cursor:pointer}
+.pkp-ic[aria-pressed="true"]{background:#1f2618;color:#fff3a8}
+.pkp-ic:focus-visible{outline:3px solid #111;outline-offset:2px}
+.pkp-ic .pk-i{width:20px;height:20px}
+.pkp-b{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:.6rem .6rem 0}
+body.pk-open .pk-fab{display:none}
+/* locked open on a wide screen: Raeomatic moves over so nothing is hidden behind her */
+@media (min-width:1100px){body.pk-locked:not(.pk-page) > .wrap{margin-right:calc(min(400px,100vw - 2rem) + 2rem)}}
+/* a phone: she sits low, so the top of the app still shows */
+@media (max-width:560px){.pkp{left:.5rem;right:.5rem;bottom:.5rem;width:auto;max-height:72vh;max-height:72dvh}.pkp-l{display:none}}
+/* her Menu: the button stays at the foot of the panel; what it opens lies over the keychain, so the keychain never changes size */
+#pk .pk-dock.dockm{position:sticky;bottom:0;z-index:5;width:auto;margin:.3rem -.6rem 0;padding:.45rem .6rem .6rem;border-top:0;background:#fffdf3}
+#pk .dockp{position:absolute;left:.4rem;right:.4rem;bottom:calc(100% - .2rem);max-height:min(60vh,440px);overflow:auto;padding:.5rem .5rem .2rem;background:#fff;border:3px solid #111;border-radius:10px;box-shadow:0 -6px 0 rgba(0,0,0,.12)}
+#pk .dsec{width:100%;justify-content:flex-start!important;min-height:44px;margin:0 0 .4rem;padding:.3rem .6rem!important;font-weight:700}
+#pk .dsec>span{flex:1;text-align:left}
+#pk .dsecp{margin:-.3rem 0 .5rem;padding:.4rem .55rem .55rem;border:2px solid var(--pl,#111);border-top:0;border-radius:0 0 8px 8px;background:#fff;color:#111;font-size:14px;line-height:1.45}
+#pk .dsecp[hidden]{display:none}
+#pk .dsecp .casef,#pk .dsecp .namef{margin:0;padding:0;border:0}
+#pk .dsecp p,#pk .dsecp ul{margin:.4rem 0}#pk .dsecp ul{padding-left:1.1rem}
+/* her own page: only the keychain, filling the window (for a small screen that shows just her) */
+body.pk-page{overflow:hidden;background:#1f2618}
+body.pk-page > .wrap,body.pk-page .pk-fab,body.pk-page #sheet{display:none}
+body.pk-page .pkp{inset:0;width:auto;max-height:none;border:0;border-radius:0;box-shadow:none;background:radial-gradient(circle at 50% 30%,#2c3a24,#141a10)}
+body.pk-page .pkp-bar{display:none}
+body.pk-page .pkp-b{display:flex;flex-direction:column;justify-content:center;padding:max(.4rem,env(safe-area-inset-top)) .4rem 0}
+body.pk-page #pk{width:min(100%,520px);margin:0 auto}
+body.pk-page #pk .pk-wrap{width:100%}
+body.pk-page #pk .pk-dock.dockm{background:transparent;margin:.2rem 0 0;padding:.3rem 0 max(.5rem,env(safe-area-inset-bottom))}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
@@ -1144,7 +1191,6 @@ function openSheet(html, mount){
 function closeSheet(){
   const sh = $("#sheet"); if (sh.hidden) return;
   sh.hidden = true; sh.innerHTML = ""; document.body.classList.remove("paged");
-  if (/^#pocket(-\w+)?$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   const from = sheetFrom; sheetFrom = null;
   if (from){ scrollTo(0, from.y); if (from.el && from.el.isConnected && from.el !== document.body) from.el.focus({preventScroll:true}); }
 }
@@ -1248,7 +1294,7 @@ const COLORS = [["Teal","#139a93"],["Blue","#6fb6ff"],["Pink","#ff7fc0"],["Viole
 const STAGE_NAME = {dust:"Stardust", nebula:"Nebula", proto:"Protostar", shine:"Star", giant:"Giant", nova:"Supernova"};
 
 let S = null;                 // the whole sky: {v, example, goal:{title,why}, galaxies:[], courses:[], study:[], snacks:[], orbit:{}}
-let view = "sky", activeCourse = null, filter = "upcoming", target = 100, before = null;
+let view = viewStart(), activeCourse = null, filter = "upcoming", target = 100, before = null;
 
 // ---------------- Math ----------------
 function galaxyLevel(xp){
@@ -1436,41 +1482,39 @@ function exampleSky(){
 }
 
 // ---------------- Drawing: the top tabs ----------------
+// Each device opens on the tab it was last on; the first time, that's Home.
+// (a function, not a const: viewStart() runs before this part of the script)
+function VIEWS_(){ return ["home", "sky", "orbit", "classes", "study"]; }
+function viewStart(){ try { const v = localStorage.getItem("raeomatic-view"); return VIEWS_().includes(v) ? v : "home"; } catch(e){ return "home"; } }
 function render(daily){
   // "guide" is the Build page (build a sky with AI or a worksheet); it was called Guide before Starla became your guide
-  const tabs = [["sky","🌌","Sky"],["orbit","🤖",esc(ON())],["classes","📚","Classes"],["study","📖","Study"],["guide","🛠️","Build"],["file","💾","Save"]];
+  const tabs = [["home","🏠","Home"],["sky","🌌","Sky"],["orbit","🤖",esc(ON())],["classes","📚","Classes"],["study","📖","Study"],["guide","🛠️","Build"],["file","💾","Save"]];
   $("#views").innerHTML = tabs.map(([k,i,n]) => `<button class="tab" data-view="${k}"${k===view ? ` aria-current="page"` : ""}><span class="ic" aria-hidden="true">${i}</span><span class="lb">${n}</span></button>`).join("");
   $("#note").innerHTML = S.example ? `<div class="note"><span>👋 This is an example sky: tap around and try it. Nothing is kept until you start your own.</span><span class="bar-row"><button class="fill" data-act="wizard">Set up my sky</button><button class="plain" data-act="cst">🌠 Constellations</button><button class="plain" data-act="own">Start empty</button></span></div>` : (acctNote() || backupNote());
   const r = compute();
-  $("#game").innerHTML = view === "classes" ? classesView(r) : view === "study" ? studyView(r) : view === "orbit" ? orbitView(r) : skyView(r);
+  // Raeomatic's big header shows on Home only, so every other tab starts with its own work
+  $(".hero").hidden = view !== "home"; document.body.dataset.tab = view;
+  try { if (VIEWS_().includes(view)) localStorage.setItem("raeomatic-view", view); } catch(e){}
+  $("#game").innerHTML = view === "home" ? homeView(r) : view === "classes" ? classesView(r) : view === "study" ? studyView(r) : view === "orbit" ? orbitView(r) : skyView(r);
   if (view === "orbit") orbitMount(daily);
   skyMount();
   pkFab();
 }
 
-// ---------------- The sky ----------------
-function skyView(r){
-  if (!S.galaxies.length) return `
-    ${goalCard(r)}
-    ${orbCard(r)}
-    <div class="empty"><h3>🌌 Your sky is empty</h3>
+// ---------------- Home: the header, your goal, Starla, your galaxies and how it plays ----------------
+const emptySky = () => `<div class="empty"><h3>🌌 Your sky is empty</h3>
       <p style="margin:0">Add a galaxy for each skill your goal needs. For a cinematographer that could be Camera, Lighting, Composition, Color and Set Life. Then add your classes and log your study to light them up.</p>
       <div class="bar-row"><button class="teal" data-act="wizard">🤖 Set it up with ${esc(ON())}</button><button class="plain" data-act="new-galaxy">＋ Add a galaxy</button><button class="plain" data-view="guide">🧭 Build it with AI or a worksheet</button><button class="plain" data-act="cst">🌠 Start from a Constellation</button></div></div>`;
+function homeView(r){
   return `
     ${goalCard(r)}
     ${orbCard(r)}
-    <section class="box">
-      <div class="box-head"><h3><span class="e">🌌</span>Your sky</h3><span class="sub">Tap a galaxy. A dashed line with 🔓 means: reach that level here to open the galaxy above.</span></div>
-      ${groupChips()}
-      <div class="bar-row sky-zoom"><button class="tab" data-zoom="out" aria-label="Zoom out">－</button><button class="tab" data-zoom="in" aria-label="Zoom in">＋</button><button class="tab" data-zoom="fit">Whole sky</button><span class="sub">Drag or scroll to move around.</span></div>
-      <div class="sky" tabindex="0" aria-label="Your sky. Use the arrow keys to move around, and + or − to zoom.">${skySVG(r)}</div>
-      ${r.loose ? `<p class="warn">${r.loose} XP from your classes isn't lighting anything yet. Open <a href="#" data-view="classes">Classes</a> and connect each class to its galaxies.</p>` : ""}
-    </section>
-    <section class="box">
+    ${S.galaxies.length ? `<section class="box">
       <div class="box-head"><h3><span class="e">🪐</span>Galaxies</h3>
-        <div class="bar-row"><button class="tab" data-act="new-galaxy">＋ Galaxy</button><button class="tab" data-act="add-study">＋ Log study</button></div></div>
+        <div class="bar-row"><button class="tab" data-view="sky">🌌 Open my sky</button><button class="tab" data-act="new-galaxy">＋ Galaxy</button><button class="tab" data-act="add-study">＋ Log study</button></div></div>
+      ${groupChips()}
       <div class="gal-list">${shownGalaxies().map(g => galCard(g, r)).join("")}</div>
-    </section>
+    </section>` : emptySky()}
     <section class="box">
       <div class="box-head"><h3><span class="e">🧭</span>How it plays</h3></div>
       <ul class="plan" style="list-style:none;padding:0">
@@ -1478,9 +1522,34 @@ function skyView(r){
         <li>📖 Logged study earns XP by the hour: self-study 20, workshops 30, a certificate 250 more.</li>
         <li>⭐ Each learning outcome is a star. It glows as XP reaches it; tap <b>I've got this</b> when you've mastered it for ${MASTER_BONUS} XP more.</li>
         <li>⬆️ Each time a galaxy levels up, you earn XP equal to its new level, and that raises your level.</li>
-        <li>🔓 Some galaxies open only once another reaches a level. Learning in one area unlocks the next.</li>
+        <li>🔓 A dashed line with 🔓 in the sky means: reach that level there to open the galaxy above. Learning in one area unlocks the next.</li>
       </ul>
     </section>`;
+}
+
+// ---------------- The sky: just the sky, with a button to fill the screen ----------------
+let skyFull = false;
+const FS_ICON = on => `<svg class="li" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${on
+  ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg>`;
+function skyView(r){
+  if (!S.galaxies.length) return emptySky();
+  return `<section class="box sky-box${skyFull ? " sky-full" : ""}" aria-labelledby="sky-h">
+      <div class="box-head"><h3 id="sky-h"><span class="e">🌌</span>Your sky</h3>
+        <button class="tab sky-fs" data-act="skyfull" aria-pressed="${skyFull}">${FS_ICON(skyFull)}<span>${skyFull ? "Exit full screen" : "Full screen"}</span></button></div>
+      ${groupChips()}
+      <div class="bar-row sky-zoom"><button class="tab" data-zoom="out" aria-label="Zoom out">－</button><button class="tab" data-zoom="in" aria-label="Zoom in">＋</button><button class="tab" data-zoom="fit">Whole sky</button><span class="sub">Drag or scroll to move around. Tap a galaxy to open it.</span></div>
+      <div class="sky" tabindex="0" aria-label="Your sky. Use the arrow keys to move around, and + or − to zoom.">${skySVG(r)}</div>
+      ${r.loose ? `<p class="warn">${r.loose} XP from your classes isn't lighting anything yet. Open <a href="#" data-view="classes">Classes</a> and connect each class to its galaxies.</p>` : ""}
+    </section>`;
+}
+// Full screen fills the window with the sky (on phones too); Esc or the same button goes back
+function skyFullSet(on){
+  skyFull = on; document.body.classList.toggle("sky-fulled", on);
+  const box = $(".sky-box"); if (!box) return;
+  box.classList.toggle("sky-full", on);
+  const b = box.querySelector(".sky-fs"); b.setAttribute("aria-pressed", on); b.innerHTML = `${FS_ICON(on)}<span>${on ? "Exit full screen" : "Full screen"}</span>`;
+  skyMount(); b.focus({preventScroll:true});
+  if (!on) box.scrollIntoView({block:"nearest"});
 }
 function goalCard(r){
   const title = S.goal.title || "Set your goal";
@@ -2782,8 +2851,9 @@ async function safeRescue(){
 }
 
 // ---------------- Raeomatic account (optional) ----------------
-// A free account keeps your skies on a server, so they open on any device. By default that's your Volta's Arcade
-// account (arcade.voltarae.com), where all of Volta's learning games keep their saves. Someone who runs their own
+// A free account keeps your skies on a server, so they open on any device. By default that's a Raeomatic account
+// on raeomatic.com (server/raeomatic-accounts/ in this repo). The copy on Volta's Arcade sets its own save place,
+// the player's arcade account (STARMATIC_SERVER, from the arcade's build). Someone who runs their own
 // copy of Raeomatic can point it at their own save place instead (selfhost/README.md):
 //   window.STARMATIC_SERVER = {kind, api, connect, page, name}, set in a <script> before this one, where
 //     kind     "account": connecting goes to the server's connect page to log in, and comes back with a device pass
@@ -2796,7 +2866,7 @@ async function safeRescue(){
 // The game stays one page on its own site. Every change is saved here first; while connected it's sent a few
 // seconds later, or when the connection comes back. If another device saved the same sky since, nothing is
 // overwritten: you choose. Nothing is sent to the save place unless you connect.
-const ARCADE = "https://arcade.voltarae.com";
+const RAEO = /^(www\.)?raeomatic\.com$/.test(location.hostname) ? location.origin : "https://raeomatic.com";
 function acctServer(){
   const w = window, clean = u => typeof u === "string" && /^https?:\/\//.test(u) ? u : "";
   const s = w.STARMATIC_SERVER;
@@ -2807,8 +2877,8 @@ function acctServer(){
     return {kind:"account", api:b + "/wp-json/starmatic/v1/", connect:b + "/starmatic/connect/", page:b + "/starmatic/account/",
       name:b === "https://voltarae.com" ? "your Raeomatic account" : "your Volta\u2019s Arcade account"};
   }
-  return {kind:"account", api:ARCADE + "/index.php?rest_route=/starmatic/v1/", connect:ARCADE + "/index.php?arcade=skylink",
-    page:ARCADE + "/index.php?arcade=account#starmatic", name:"your Volta\u2019s Arcade account"};
+  return {kind:"account", api:RAEO + "/index.php?rest_route=/starmatic/v1/", connect:RAEO + "/index.php?raeo=skylink",
+    page:RAEO + "/index.php?raeo=account", name:"your Raeomatic account"};
 }
 const SERVER = acctServer();
 // The address of one API call: "skies/3?meta=1" added to the api address, which may already have a ?query.
@@ -4073,6 +4143,8 @@ const PK_LINE = {
   prev:'<path d="M15 5l-7 7 7 7"/>', nxt:'<path d="m9 5 7 7-7 7"/>', up:'<path d="m5 15 7-7 7 7"/>', dn:'<path d="m5 9 7 7 7-7"/>', ent:'<path d="M19 5v6a3 3 0 0 1-3 3H6M10 10l-4 4 4 4"/>', esc:'<path d="M6 6l12 12M18 6 6 18"/>',
   book:'<path d="M6 3h12v18l-6-4-6 4z"/>', house:'<path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/>', about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', moon:'<path d="M20 15A8 8 0 1 1 9 4a7 7 0 0 0 11 11z"/>', zz:'<path d="M4 6h6l-6 7h6M13 12h5l-5 6h5"/>', cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
+  expand:'<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>', star:'<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
   code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>', heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
 };
 const pkIco = (k, cls) => `<svg class="${cls || "li"}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PK_LINE[k] || ""}</svg>`;
@@ -4382,28 +4454,32 @@ function pkBoard(){
 }
 const pkTheme = p => p.color === "purple" ? "clear" : p.color;
 const pkHref = () => location.pathname + location.search + "#pocket" + (pkS.tab === "home" ? "" : "-" + pkS.tab);
-const pkUrl = () => { try { history.replaceState(null, "", pkHref()); } catch(e){} };
+const pkUrl = () => { if (pkOnPage()) try { history.replaceState(null, "", pkHref()); } catch(e){} };
+function pkFold(id, label, ico, body){
+  const on = pkS.sec === id;
+  return `<button type="button" class="pk-dk dsec" data-a="sec" data-v="${id}" aria-expanded="${on}" aria-controls="pk-sec-${id}">${pkIco(ico, "pk-i")}<span>${label}</span>${pkIco(on ? "up" : "dn", "pk-i")}</button>
+    <div class="dsecp" id="pk-sec-${id}"${on ? "" : " hidden"}>${on ? body() : ""}</div>`;
+}
 function pkDock(p){
-  const cn = (PK_COLORS.find(x => x[0] === p.color) || PK_COLORS[0])[1], name = esc(ON());
+  const name = esc(ON()), page = pkOnPage();
   return `<nav class="pk-dock dockm t-${pkTheme(p)}" aria-label="Pocket Starla menu">
-      <button type="button" class="pk-dk dtog" data-a="dock-toggle" aria-expanded="${pkS.dock}" aria-controls="pk-dockp">${pkIco("menu", "pk-i")}<span>Menu</span><span class="dsub">${pkS.dock ? "" : esc((p.clear ? "Clear " : "") + cn.toLowerCase())}</span>${pkIco(pkS.dock ? "up" : "dn", "pk-i")}</button>
       <div id="pk-dockp" class="dockp"${pkS.dock ? "" : " hidden"}>
         <div class="dlinks">
           <a class="pk-dk" href="${esc(pkHref())}" data-a="book">${pkIco("book", "pk-i")}<span>Bookmark</span></a>
-          <button type="button" class="pk-dk" data-a="dock" data-v="home" aria-label="Raeomatic home">${pkIco("house", "pk-i")}<span>Home</span></button>
-          <button type="button" class="pk-dk" id="pk-about-btn" data-a="about" aria-label="About ${name}" aria-expanded="${pkS.about}" aria-controls="pk-about">${pkIco("about", "pk-i")}<span>About</span></button>
+          ${page ? `<button type="button" class="pk-dk" data-a="leavepage">${pkIco("house", "pk-i")}<span>Raeomatic</span></button>` : ""}
         </div>
-        <section id="pk-about" class="aboutp" aria-labelledby="pk-about-h"${pkS.about ? "" : " hidden"}><h4 id="pk-about-h" tabindex="-1">What is Pocket Starla?</h4>${pkS.about ? pkAboutBody() : ""}<button type="button" class="pk-btn" data-a="about">Close</button></section>
-        <div class="namef"><label for="pk-name">Her name</label><div class="nmrow"><input id="pk-name" maxlength="24" value="${name}" placeholder="Starla" autocomplete="off" enterkeyhint="done"><button type="button" class="pk-btn" data-a="rename">Save</button></div></div>
-        <fieldset class="casef"><legend>Case</legend>
+        ${pkFold("about", "About Pocket Starla", "about", () => pkAboutBody())}
+        ${pkFold("case", "Case", "star", () => `<fieldset class="casef"><legend class="sr-only">Case</legend>
           <label class="clr"><input type="checkbox" id="case-clear" data-c="clear"${p.clear ? " checked" : ""}> Clear, so the chip shows</label>
           <div class="sw" role="radiogroup" aria-label="Case color">${PK_COLORS.map(([k, n, hex]) => `<label class="swl"><input type="radio" name="case-color" value="${k}" data-c="color"${p.color === k ? " checked" : ""}><span class="dotc" style="--sw:${hex}" aria-hidden="true"></span><span>${esc(n)}</span></label>`).join("")}</div>
-        </fieldset>
+        </fieldset>`)}
+        ${pkFold("name", "Her name", "heart", () => `<div class="namef"><label for="pk-name" class="sr-only">Her name</label><div class="nmrow"><input id="pk-name" maxlength="24" value="${name}" placeholder="Starla" autocomplete="off" enterkeyhint="done"><button type="button" class="pk-btn" data-a="rename">Save</button></div></div>`)}
+        <div class="pk-out">
+          <a class="pk-dk" href="https://github.com/voltarae/raeomatic" target="_blank" rel="noopener">${pkIco("code", "pk-i")}<span>Starla on GitHub</span></a>
+          <a class="pk-dk" href="${PK_THANKS}" target="_blank" rel="noopener">${pkIco("heart", "pk-i")}<span>Thank Volta</span></a>
+        </div>
       </div>
-      <div class="pk-out">
-        <a class="pk-dk" href="https://github.com/voltarae/raeomatic" target="_blank" rel="noopener">${pkIco("code", "pk-i")}<span>Starla on GitHub</span></a>
-        <a class="pk-dk" href="${PK_THANKS}" target="_blank" rel="noopener">${pkIco("heart", "pk-i")}<span>Thank Volta</span></a>
-      </div>
+      <button type="button" class="pk-dk dtog" data-a="dock-toggle" aria-expanded="${pkS.dock}" aria-controls="pk-dockp">${pkIco("menu", "pk-i")}<span>Menu</span>${pkIco(pkS.dock ? "dn" : "up", "pk-i")}</button>
     </nav>`;
 }
 function pocketHTML(draw){
@@ -4442,18 +4518,21 @@ function pocketAsked(){
   if (!m) return null;
   return PK_TABS().some(x => x[0] === m[1]) ? m[1] : "home";
 }
-// The screen takes the height left in the window, so the keychain and its menu fit with nothing to scroll but the screen
+// The screen takes the height left in the panel, so the keychain and its Menu button fit with nothing to scroll but
+// the screen. On her own page it grows to fill the window, for a small screen that shows only her.
 function pkFit(){
-  const box = $("#pk"), dock = box && box.querySelector(".pk-dock .dtog"); if (!dock) return;
-  const h = () => { box.style.setProperty("--pk-h", "290px"); return 290 - Math.max(0, dock.getBoundingClientRect().bottom + scrollY + 10 - innerHeight); };
-  box.classList.remove("pk-tight");
-  let got = h();
-  if (got < 190){ box.classList.add("pk-tight"); got = h(); }
-  box.style.setProperty("--pk-h", Math.max(72, got) + "px");
+  const box = $("#pk"), body = box && box.closest(".pkp-b"); if (!body || !box.querySelector(".pk-scr")) return;
+  const page = pkOnPage(), max = page ? Math.max(290, Math.min(900, innerHeight)) : 290, set = v => box.style.setProperty("--pk-h", v + "px");
+  const over = () => body.scrollHeight - body.clientHeight;
+  box.classList.remove("pk-tight"); set(max);
+  let got = max - Math.max(0, over());
+  if (got < 190){ box.classList.add("pk-tight"); set(max); got = max - Math.max(0, over()); }
+  got = Math.max(72, got); set(got);
+  for (let i = 0; i < 3 && got > 72; i++){ const o = over(); if (o <= 0) break; got = Math.max(72, got - o); set(got); }   // fonts or wrapping can change what's left
   pkMore(box);
 }
 function pkMore(box){ const sw = box && box.querySelector(".pk-sw"), sc = sw && sw.querySelector(".pk-scr"); if (!sc) return; sw.classList.toggle("more", sc.scrollTop + sc.clientHeight < sc.scrollHeight - 4); }
-addEventListener("resize", () => { if (!pkS.dock) pkFit(); });
+addEventListener("resize", () => pkFit());
 function pkBook(a, say){
   const url = a.href;
   if (navigator.share) return navigator.share({title:"Pocket Starla", url}).then(() => say("Saved! Pick Add Bookmark there to keep me close."), () => {});
@@ -4462,17 +4541,64 @@ function pkBook(a, say){
 }
 // On Pocket Starla's page the keys work even when nothing in it has the focus
 let pkKeys = null;
-document.addEventListener("keydown", e => { if (pkKeys && $("#pk") && (e.target === document.body || e.target === document.documentElement)) pkKeys(e); }, true);
+document.addEventListener("keydown", e => { if (pkKeys && pkOnPage() && (e.target === document.body || e.target === document.documentElement)) pkKeys(e); }, true);
 // A button that leaves the keychain: close it, then go there in Raeomatic
 function pkLeave(to){
+  if (pkOnPage()) pkPageOff();
+  if (!pkPinned()) pocketClose();
   closeSheet();
-  if (to === "build" || to === "about" || to === "home" || to === "classes"){ view = to === "build" ? "guide" : to === "about" ? "orbit" : to === "classes" ? "classes" : "sky"; render(); return scrollTo({top:0}); }
+  if (to === "build" || to === "about" || to === "home" || to === "classes"){ view = to === "build" ? "guide" : to === "about" ? "orbit" : to === "classes" ? "classes" : "home"; render(); return scrollTo({top:0}); }
   if (to === "acct"){ fileSheet(); const d = $("#x-acct-box"); if (d && !d.open){ d.open = true; d.dispatchEvent(new Event("toggle")); } }
 }
+// ---- Pocket Starla's panel: beside Raeomatic like Amp's, so the rest of the app stays in view and works ----
+// It can be locked open (it stays open on every tab, and the next time Raeomatic opens on this device).
+// #pocket is her own page: just the keychain, filling the window, made for a small screen that shows only her.
+const PK_PIN = "raeomatic-pocket-locked";
+const pkPinned = () => { try { return localStorage.getItem(PK_PIN) === "1"; } catch(e){ return false; } };
+const pkPin = on => { try { on ? localStorage.setItem(PK_PIN, "1") : localStorage.removeItem(PK_PIN); } catch(e){} document.body.classList.toggle("pk-locked", on); };
+const pkOnPage = () => document.body.classList.contains("pk-page");
+let pkDraw = null, pkFrom = null;
+function pkPanel(){
+  let el = $("#pkp");
+  if (!el){ el = document.createElement("aside"); el.id = "pkp"; el.className = "pkp"; el.hidden = true; el.setAttribute("aria-labelledby", "pkp-h"); document.body.appendChild(el); }
+  return el;
+}
+function pkTopBar(){
+  const bar = $("#pkp-bar"); if (!bar) return; const pin = pkPinned(), n = esc(ON());
+  bar.innerHTML = `<h2 class="pkp-t" id="pkp-h" tabindex="-1">Pocket Starla</h2>
+    <button type="button" class="pkp-ic" data-a="pin" aria-pressed="${pin}" aria-label="Keep ${n} open">${pkIco(pin ? "lock" : "unlock", "pk-i")}<span class="pkp-l">${pin ? "Locked open" : "Keep open"}</span></button>
+    <a class="pkp-ic" href="${esc(pkHref())}" data-a="page" aria-label="${n}’s own page">${pkIco("expand", "pk-i")}</a>
+    <button type="button" class="pkp-ic" data-a="close" aria-label="Close ${n}">${pkIco("x", "pk-i")}</button>`;
+}
 function pocketOpen(tab){
-  Object.assign(pkS, {tab: PK_TABS().some(x => x[0] === tab) ? tab : "home", pick:false, picked:false, dock:false, about:false, msg:"", form:{}, turn:null, study:false, act:null, acct:null, skies:{}, turned:[]});
+  Object.assign(pkS, {tab: PK_TABS().some(x => x[0] === tab) ? tab : "home", pick:false, picked:false, dock:false, sec:"", msg:"", form:{}, turn:null, study:false, act:null, acct:null, skies:{}, turned:[]});
   if (pkS.quiz && pkS.quiz.done) pkS.quiz = null;
-  openSheet(`<h3 class="pk-h">Pocket Starla</h3><div id="pk"></div>`, card => {
+  const card = pkPanel(), first = card.hidden;
+  if (first && !pkOnPage()) pkFrom = document.activeElement;
+  card.hidden = false; document.body.classList.add("pk-open"); document.body.classList.toggle("pk-locked", pkPinned());
+  if (!card.dataset.ready){ card.dataset.ready = "1"; pkMount(card); }
+  pkDraw(first ? "#pkp-h" : ".pk-scr");
+}
+function pocketClose(force){
+  const card = $("#pkp"); if (!card || card.hidden) return;
+  if (pkOnPage() && !force) return;
+  card.hidden = true; document.body.classList.remove("pk-open", "pk-locked");
+  const from = pkFrom; pkFrom = null;
+  (from && from.isConnected && from !== document.body ? from : $("#pocket-fab") || document.body).focus({preventScroll:true});
+}
+// her own page: #pocket, or #pocket-<screen>
+function pkPageOn(tab){
+  document.body.classList.add("pk-page"); closeSheet();
+  if (!/^#pocket/.test(location.hash)) try { history.pushState(null, "", pkHref()); } catch(e){}
+  pocketOpen(tab || pkS.tab); scrollTo(0, 0);
+}
+function pkPageOff(){
+  document.body.classList.remove("pk-page");
+  if (/^#pocket(-\w+)?$/.test(location.hash)) try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+  if (!pkPinned()) pocketClose(true); else pkFit();
+}
+function pkMount(card){
+  card.innerHTML = `<div class="pkp-bar" id="pkp-bar"></div><div class="pkp-b"><div id="pk"></div></div>`;
     const box = card.querySelector("#pk");
     const draw = keep => {
       const p = pocket(); pkRoll(p); pkAllDone();
@@ -4484,7 +4610,7 @@ function pocketOpen(tab){
       if (k) k.setAttribute("aria-label", "Enter: " + e.t);
       if (keep === "stay") box.querySelector(".pk-scr").scrollTop = top;
       else if (keep){ const f = box.querySelector(keep); if (f) f.focus({preventScroll:true}); }
-      pkFab(); pkUrl(); if (!pkS.dock) pkFit(); else pkMore(box);
+      pkFab(); pkUrl(); pkTopBar(); pkFit();
       persistQuiet();
     };
     // the pet's own state (fun, rest, the day's page) is saved without marking the sky as changed for a few drifting meters
@@ -4539,22 +4665,26 @@ function pocketOpen(tab){
       if (a === "pick"){ pkS.pick = false; pkS.picked = true; pkS.sky = v; const it = pkSkyList().find(x => x[0] === v);
         if (pkS.skies[v] === "err") delete pkS.skies[v];
         pkS.msg = ""; return draw(".pickb"); }
-      if (a === "about"){ pkS.about = !pkS.about; return draw(pkS.about ? "#pk-about-h" : "#pk-about-btn"); }
+      if (a === "sec"){ pkS.sec = pkS.sec === v ? "" : v; return draw(`[data-a="sec"][data-v="${v}"]`); }
+      if (a === "pin"){ const on = !pkPinned(); pkPin(on); pkSay(on ? "Locked open! I’ll stay right here." : "Unlocked. I’ll close when you’re done."); return draw('[data-a="pin"]'); }
+      if (a === "close"){ pkPin(false); return pocketClose(); }
+      if (a === "page"){ return pkPageOn(); }
+      if (a === "leavepage"){ pkPageOff(); return pocketClose(true); }
       if (a === "dock-toggle"){ pkS.dock = !pkS.dock; return draw(".dtog"); }
       if (a === "book") return pkBook(el, m => { pkSay(m); draw('[data-a="book"]'); });
       if (a === "dock") return pkLeave(v);
       if (a === "key"){
         if (v === "up" || v === "dn"){ const s = box.querySelector(".pk-scr"); s.scrollTop += Math.round(s.clientHeight * .7) * (v === "dn" ? 1 : -1); return pkMore(box); }
         if (v === "prev" || v === "nxt") return goTab(pkStep(v === "nxt" ? 1 : -1), `[data-k="${v}"]`);
-        if (v === "esc"){ if (pkS.tab === "home") return closeSheet(); return goTab("home", '[data-k="esc"]'); }
+        if (v === "esc"){ if (pkS.tab !== "home") return goTab("home", '[data-k="esc"]'); if (pkOnPage()) return; if (pkPinned()){ pkSay("I’m locked open. Tap the lock to let me close."); return draw('[data-k="esc"]'); } return pocketClose(); }
         const e = pkEnter(box, act); if (e.run) return e.run(); if (e.el) return e.el.click();
       }
     };
     draw();
     box.addEventListener("scroll", () => pkMore(box), true);
-    box.addEventListener("click", e => {
+    card.addEventListener("click", e => {
       if (e.target.closest(".pk-more")) return act("key", "dn");
-      const b = e.target.closest("[data-a]"); if (!b || !box.contains(b)) return;
+      const b = e.target.closest("[data-a]"); if (!b || !card.contains(b)) return;
       if (b.tagName === "A") e.preventDefault();
       act(b.dataset.a, b.dataset.v || b.dataset.k, b);
     });
@@ -4565,7 +4695,7 @@ function pocketOpen(tab){
     });
     // Left and Right change the screen, Up and Down scroll it. Escape goes back to the menu; on the home screen, it closes.
     const keys = e => {
-      if (e.key === "Escape" && pkS.dock && e.target.closest && e.target.closest(".dockm")){ e.preventDefault(); e.stopPropagation(); pkS.dock = false; return draw(".dtog"); }
+      if (e.key === "Escape" && pkS.dock){ e.preventDefault(); e.stopPropagation(); pkS.dock = false; return draw(".dtog"); }
       if (e.key === "Enter" && e.target.id === "own-in"){ e.preventDefault(); return act("ownadd"); }
       if (e.key === "Enter" && e.target.id === "pk-name"){ e.preventDefault(); return act("rename"); }
       if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || "") || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -4580,7 +4710,7 @@ function pocketOpen(tab){
         e.preventDefault(); e.stopPropagation(); const i = PK_KINDS.indexOf(ty.dataset.v), d = /Right|Down/.test(e.key) ? 1 : -1;
         pkRead(); pkS.form.kind = PK_KINDS[(i + d + PK_KINDS.length) % PK_KINDS.length]; return draw(`[data-a="kind"][data-v="${pkS.form.kind}"]`);
       }
-      const inBox = e.target.closest && e.target.closest("#pk"), loose = e.target === document.body || e.target === document.documentElement;
+      const inBox = e.target.closest && e.target.closest("#pkp"), loose = pkOnPage() && (e.target === document.body || e.target === document.documentElement);
       if (!inBox && !loose) return;
       const mi = e.target.closest && e.target.closest(".pk-mi"), sc = box.querySelector(".pk-scr");
       if (/^(ArrowDown|ArrowUp|PageDown|PageUp)$/.test(e.key) && sc){ e.preventDefault(); sc.scrollTop += (/Page/.test(e.key) ? Math.round(sc.clientHeight * .85) : 40) * (/Down/.test(e.key) ? 1 : -1); return pkMore(box); }
@@ -4593,8 +4723,8 @@ function pocketOpen(tab){
       const key = e.target.closest && e.target.closest(".pk-key");
       goTab(to, mi ? null : key ? `[data-k="${key.dataset.k}"]` : ".pk-scr");
     };
+    pkDraw = draw;
     card.addEventListener("keydown", keys); pkKeys = keys;
-  });
 }
 // The round button in the corner of every page, with a red dot while missions are left today
 function pkFab(){
@@ -4631,7 +4761,7 @@ document.addEventListener("click", e => {
   const gEl = t.closest("[data-g]");
   if (gEl && !t.closest(".sheet-card")){ openGalaxy(gEl.dataset.g); return; }
   const v = t.closest("[data-view]");
-  if (v && !t.closest(".sheet-card")){ e.preventDefault(); if (v.dataset.view === "file") fileSheet(); else if (v.dataset.view === "guide") guideSheet(); else { view = v.dataset.view; render(); scrollTo({top:0}); } return; }
+  if (v && !t.closest(".sheet-card")){ e.preventDefault(); if (skyFull) skyFullSet(false); if (v.dataset.view === "file") fileSheet(); else if (v.dataset.view === "guide") guideSheet(); else { view = v.dataset.view; render(); scrollTo({top:0}); } return; }
   const b = t.closest("button"); if (!b || b.closest(".sheet-card") && !b.dataset.close) return;
   if (b.dataset.close) return closeSheet();
   if (b.dataset.course){ activeCourse = b.dataset.course; render(); return; }
@@ -4645,6 +4775,7 @@ document.addEventListener("click", e => {
   if (a === "later"){ setMeta({nudgedOn:todayISO()}); render(); return; }
   if (a === "acct-connect") return acctConnect();
   if (a === "acct-off"){ acctOff(); render(); return; }
+  if (a === "skyfull") return skyFullSet(!skyFull);
   if (a === "wizard") wizard();
   else if (a === "cst") cstShelf();
   else if (a === "own") ensureOwn(() => { view = "sky"; render(); galaxyEdit(null); });
@@ -4658,6 +4789,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && !$("#sheet").hidden) closeSheet();
+  else if (e.key === "Escape" && skyFull && !(e.target.closest && e.target.closest("#pkp"))){ e.preventDefault(); skyFullSet(false); }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("g[data-g]")){ e.preventDefault(); openGalaxy(e.target.dataset.g); }
 });
 let toastT; function toast(m){ const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600); }
@@ -4684,10 +4816,11 @@ let bannerT; function banner(big, small){ const b = $("#banner"); b.innerHTML = 
   else if (asked){ acctPatch({sky:asked, rev:-1}); acctConnect(); }   // not connected here yet: connect, then open that sky
   else acctCheck();
   if (cst && !back && !asked) cstOpenAsked(cst);
-  const pk = pocketAsked();                          // a bookmark: #pocket or #pocket-<screen>
-  if (pk && !cst && $("#sheet").hidden) pocketOpen(pk);
+  const pk = pocketAsked();                          // a bookmark: #pocket or #pocket-<screen> opens her own page
+  if (pk && !cst && $("#sheet").hidden) pkPageOn(pk);
+  else if (pkPinned() && !cst) pocketOpen();          // locked open last time: she's still here
 })();
-addEventListener("hashchange", () => { const pk = pocketAsked(); if (pk && $("#sheet").hidden) pocketOpen(pk); });
+addEventListener("hashchange", () => { const pk = pocketAsked(); if (pk && !pkOnPage()) pkPageOn(pk); else if (!pk && pkOnPage()) pkPageOff(); });
 // Losing and finding the connection. The sky is saved on this device either way.
 addEventListener("offline", () => { render(); toast("📴 Offline. Everything still saves on this device."); });
 addEventListener("online", () => { render(); if (acctSet() && acctToken() && !acctClash){ acctCheck(); if (acctPending()) toast(`☁️ Back online. Sending your changes to ${acctName()}.`); } });

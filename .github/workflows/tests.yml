@@ -34,7 +34,7 @@ jobs:
           path: tests/test-results
 
   selfhost:
-    name: Self-host save places (PHP file and WordPress plugin)
+    name: Save places (Raeomatic accounts, PHP file and WordPress plugin)
     runs-on: ubuntu-24.04   # has PHP 8.3
     timeout-minutes: 10
     steps:
@@ -48,3 +48,5 @@ jobs:
         run: |
           sudo apt-get install -y php-sqlite3 >/dev/null 2>&1 || true
           bash selfhost/test/run-wp.sh
+      - name: Raeomatic accounts on raeomatic.com, on a throwaway WordPress
+        run: bash server/test/run.sh

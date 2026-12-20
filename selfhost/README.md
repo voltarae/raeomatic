@@ -1,7 +1,7 @@
 # Keep your Raeomatic skies yourself
 
 Raeomatic always saves your sky in the browser you play in. To open it on another device, it can also keep your
-skies somewhere else. Free accounts on [Volta's Arcade](https://arcade.voltarae.com/) do this for you. If you'd
+skies somewhere else. Free Raeomatic accounts on [raeomatic.com](https://raeomatic.com/) do this for you. If you'd
 rather keep them on your own hosting, here are the ways, easiest first.
 
 | Way | What you need | Opens on any device? |

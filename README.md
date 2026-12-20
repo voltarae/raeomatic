@@ -95,14 +95,15 @@ Your sky lives in one browser on one device. Nothing backs it up for you.
 
 ## Raeomatic account (optional)
 
-**Save → Raeomatic account** keeps your skies in your free [Volta's Arcade](https://arcade.voltarae.com/) account, so they open on any device. Tap **Connect my account**: the arcade asks you to log in, or to make an account (your name and email, a quiet robot check, then a 6-digit code sent to your email and a password). Say yes to connecting this device, and you're back in the game. The same account keeps your saves in all of Volta's learning games.
+**Save → Raeomatic account** keeps your skies in your free Raeomatic account on [raeomatic.com](https://raeomatic.com/), so they open on any device. Tap **Connect my account**: Raeomatic asks you to log in, or to make an account. Sign-up asks your birth month and year first (they aren't kept): players 13 and older go on to their name and email, a quiet robot check, then a 6-digit code sent to their email and a password. Players under 13 keep playing without an account for now. Say yes to connecting this device, and you're back in the game.
 
 - Every change is still saved on the device first, and works offline. While connected, it's sent to your account a few seconds later, or when the connection comes back.
 - If another device saved the same sky since, nothing is overwritten: you choose to open the account's copy, add it to your sky, or keep this device's.
-- Your arcade account page lists your skies (play or delete one) and the devices that save there (sign one out), and can download all your data or delete your account.
-- The game and the account are on different sites, so the game doesn't use the site's log-in. Connecting gives this device a pass of its own (kept in this browser) that only works for Raeomatic saves.
+- Your account page lists your skies (play or delete one) and the devices that save there (sign one out), and can download all your data or delete your account.
+- Connecting gives this device a pass of its own (kept in this browser) that only works for Raeomatic saves.
+- The copy of Raeomatic on [Volta's Arcade](https://arcade.voltarae.com/) saves to arcade accounts instead.
 
-The account side lives in the [volta-arcade](https://github.com/voltarae/volta-arcade) repo. Nothing is sent there unless a player connects.
+The account side is a WordPress plugin in [`server/`](server/), uploaded to raeomatic.com with the game. Nothing is sent there unless a player connects.
 
 ### Keep your skies yourself
 

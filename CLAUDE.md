@@ -27,9 +27,15 @@ It lives at raeomatic.com (DreamHost, uploaded by `.github/workflows/deploy.yml`
   added (id, version), so adding one twice changes nothing and a newer version shows "Update ready". "Make your
   own" shares only the goal, galaxies, stars and snacks: never progress, grades, classes, the study log or
   pictures. After a merge, `constellations-index.yml` rebuilds `index.json` on `main`.
-- Raeomatic accounts are optional. By default they're Volta's Arcade accounts (arcade.voltarae.com, WordPress, in the
-  voltarae/volta-arcade repo, `wp/mu-plugins/arcade-accounts/starmatic.php`): API
-  `/index.php?rest_route=/starmatic/v1/`, connect page `/index.php?arcade=skylink`, which comes back with a device pass
+- Raeomatic accounts are optional. By default they're Raeomatic's own accounts on raeomatic.com: a must-use
+  WordPress plugin in `server/` (`raeomatic-accounts.php` and `raeomatic-accounts/`: `core.php` sign-up and the account
+  API at `/index.php?rest_route=/raeomatic/v1/`, `pages.php` the log in, sign up, account and privacy pages at
+  `/index.php?raeo=<page>` in the game's look, `skies.php` the saves, adapted from the arcade's). `tools/deploy.py`
+  uploads it to `wp-content/mu-plugins/`; `server/test/run.sh` tests it on a throwaway WordPress. Sign-up asks the
+  birth month and year first (never kept): 13 or older go on (name, email, an emailed code, a password); under 13
+  play without an account for now. A parent's permission is the planned later step (`raeo_kids()`). The copy on
+  Volta's Arcade (arcade.voltarae.com/starmatic/) sets `STARMATIC_SERVER` to arcade accounts, in the arcade's look.
+  Saves API `/index.php?rest_route=/starmatic/v1/`, connect page `/index.php?raeo=skylink`, which comes back with a device pass
   in the address (`#stm_token=…`); the game sends it in `X-Starmatic-Token`. Saves carry the version they started
   from, and a 409 means another device saved since: nothing is overwritten, the player chooses. Nothing may be sent
   to a save place before a player connects. voltarae.com no longer has Raeomatic accounts (Volta keeps her site for
@@ -40,7 +46,11 @@ It lives at raeomatic.com (DreamHost, uploaded by `.github/workflows/deploy.yml`
   zips, `node --test selfhost/test/php-save.test.mjs` and `selfhost/test/run-wp.sh` test them). Every save place
   answers the same API, described at the end of `selfhost/README.md`; change them together.
 - The service worker never handles saves: a request with `X-Starmatic-Token`, outside the game's folder, or to a
-  `.php` file goes straight to the network.
+  `.php` file goes straight to the network. It keeps only the game's own page: WordPress shares the folder on
+  raeomatic.com, so other pages (`/wp-admin/` and the like) are never kept.
+- Tabs: Home (the Rae-o-matic header, the goal, Starla's card, the galaxy list and How it plays) and Sky (just the sky,
+  with a Full screen button, `skyFullSet()`), then Starla, Classes, Study, Build and Save. The header shows on Home only.
+  Each device opens on the tab it was last on (`raeomatic-view` in localStorage); the first time, Home.
 - Google Drive was removed: Volta doesn't want players' skies in Google. A player's own GitHub repo is the next
   self-host option she wants; Drive maybe last, and only as the player's own choice.
 - No pop-ups: forms and details open as their own page through `openSheet()`. Write a page with its buttons in a
@@ -57,7 +67,12 @@ It lives at raeomatic.com (DreamHost, uploaded by `.github/workflows/deploy.yml`
   has no key for it. A Constellation added from the shelf puts its galaxies in a group named after it.
 - Starla can be renamed (`S.orbit.name`, `ON()` in the code). The category "Starla Tutor XP" keeps its name.
 - Pocket Starla (`pocketOpen()`, the `#pocket-fab` corner button drawn by `pkFab()` in `render()`, a tiny copy of the keychain):
-  a virtual pet on the original keychain, in `openSheet()`. The device is always called Pocket Starla; only the pet takes
+  a virtual pet on the original keychain, in a panel at the side (`#pkp`, like Amp's in Voltamatic) so the rest of the
+  game stays in view and works. The panel's bar has a lock (`pkPinned()`, `raeomatic-pocket-locked` in localStorage on
+  this device): locked, she stays open on every tab and opens with the game next time, and Escape doesn't close her;
+  Close unlocks. `#pocket` or `#pocket-<screen>` is her own page (`body.pk-page`, `pkPageOn()`): only the keychain,
+  filling the window, for a small screen that will show just her; the keys work with nothing focused there, Escape
+  never closes it, and her Menu has the way back to Raeomatic. The device is always called Pocket Starla; only the pet takes
   her name (`ON()`), shown on her plate as `NAME · LV n`. Six screens (`PK_TABS`): Home (her meters, a thought bubble of the
   next step, `pkNext()`, read as "I'm thinking about…", and did-you-know tips, `PK_DYK`), Snack (a note for her quiz, saved
   as a snack in the sky), Quiz (the same questions and rewards as her page), Due (open quests; late ones are tagged
@@ -65,15 +80,16 @@ It lives at raeomatic.com (DreamHost, uploaded by `.github/workflows/deploy.yml`
   your own) and My Sky (what's done so far, for this device's sky or, read only, any sky in the player's account).
   Meters: Fuel is her bot fuel (`orbFuel()`); Fun and Rest drift by the hour (`pkRoll()`) and never drop below 8 or block
   play. `S.orbit.pocket` (`color, clear, d, done, all, base, days, last, own, fun, rest, t, lights, dykI`) is cleaned by
-  `pocketFrom()`, which also reads the old `shell, cl` fields. The menu under the keychain (`.pk-dock`, folded) has
-  Bookmark, Home and About, her name, and the case (Clear plus four colors); "Starla on GitHub" and "Thank Volta"
-  (`PK_THANKS`, the voltarae.com pay page) sit under it. About opens a panel in the menu (`#pk-about`, `pkS.about`) that
-  says what moves each meter (`pkAboutBody()`); the Starla page has the same under "What is Pocket Starla?"
+  `pocketFrom()`, which also reads the old `shell, cl` fields. The Menu button stays at the foot of the panel and what it
+  opens lies over the keychain, so the keychain never changes size: Bookmark, then About Pocket Starla, Case (Clear plus
+  four colors) and Her name, folding open one at a time (`pkFold()`, `pkS.sec`), then "Starla on GitHub" and "Thank
+  Volta" (`PK_THANKS`, the voltarae.com pay page). About says what moves each meter (`pkAboutBody()`); the Starla page
+  has the same under "What is Pocket Starla?"
   (`pocketAboutHTML()`). Messages show on the screen itself (`.pk-msg` at the top of `.pk-scr`); there's no strip under it.
   Keys (`data-k`): a cross pad (up/prev/nxt/dn round a `.pk-hub` dimple) with Move in its corner, a big round ent and a
-  small esc. Up/Down scroll the screen, Left/Right change it, Escape goes back to Home and from there closes; the keys
-  work page-wide while it's open (`pkKeys`). Enter's job per screen is `pkEnter()`. The screen's height (`--pk-h`) comes
-  from `pkFit()`. `#pocket` or `#pocket-<screen>` opens it (`pocketAsked()`); the hash follows the screen.
+  small esc. Up/Down scroll the screen, Left/Right change it, Escape goes back to Home and from there closes (unless
+  locked). Enter's job per screen is `pkEnter()`. The screen's height (`--pk-h`) comes from `pkFit()`: what's left in
+  the panel, or the whole window on her page, where the hash follows the screen (`pocketAsked()`).
   Test: `tests/pocket.spec.js`.
 - The star bot was called Orbit until December 2026. Inside the code and in sky files she is still `orbit`
   (`S.orbit`, `orbitView`, the `orbit` tab id); renaming those would strand players' skies. Study log lines made

@@ -6,7 +6,7 @@ const { serve, ROOT } = require("./serve.js");
 // ---- helpers ----
 const errorsOf = page => { const errs = []; page.on("pageerror", e => errs.push(String(e))); page.on("console", m => { if (m.type() === "error") errs.push(m.text()); }); return errs; };
 // A banner ("Level 2!") covers the tabs for a moment after progress; wait it out, then tap the tab.
-const tab = async (page, name) => { await page.locator("#banner").waitFor({ state: "hidden" }); await page.locator(`.views [data-view="${name}"]`).click(); };
+const tab = async (page, name) => { await page.locator("#banner").waitFor({ state: "hidden", timeout: 10000 }); await page.locator(`.views [data-view="${name}"]`).click({ timeout: 10000 }); };
 // What the game holds, with ids turned into names so the tests read plainly.
 const sky = page => page.evaluate(() => {
   const gname = id => (S.galaxies.find(g => g.id === id) || {}).name, r = compute();
@@ -70,7 +70,7 @@ QUESTS:
 test("opens on the example sky with nothing broken", async ({ page }) => {
   const errs = errorsOf(page);
   await page.goto("./");
-  await expect(page.locator(".views .tab")).toHaveText(["🌌Sky", "🤖Starla", "📚Classes", "📖Study", "🛠️Build", "💾Save"]);
+  await expect(page.locator(".views .tab")).toHaveText(["🏠Home", "🌌Sky", "🤖Starla", "📚Classes", "📖Study", "🛠️Build", "💾Save"]);
   const s = await sky(page);
   expect(s.example).toBe(true);
   expect(s.galaxies.length).toBeGreaterThan(2);
@@ -254,7 +254,7 @@ test("opens with no connection after the first visit, sky and all", async ({ bro
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await new Promise(done => { server.closeAllConnections(); server.close(done); });   // the site is gone
   await page.reload();
-  await expect(page.locator(".views .tab")).toHaveCount(6);
+  await expect(page.locator(".views .tab")).toHaveCount(7);
   expect((await sky(page)).goal).toBe("Gaffer");
   expect(await page.evaluate(() => fetch("fonts/bebas-neue-latin-400-normal.woff2").then(r => r.ok))).toBe(true);
   expect(await page.evaluate(() => fetch("manifest.webmanifest").then(r => r.json()).then(m => m.name))).toBe("Raeomatic");
@@ -349,7 +349,7 @@ test("a week without a backup shows a reminder, once a day, until there is one",
   await expect(page.locator("#note")).toBeEmpty();
 });
 
-// ---- Raeomatic account (Volta's Arcade, arcade.voltarae.com, is played by the test) ----
+// ---- Raeomatic account (raeomatic.com is played by the test) ----
 // One pretend account shared by every browser in a test: the connect page sends the browser straight back
 // with a device pass, and the saves API keeps each sky with a version number, like the real one.
 function pretendAccount(){
@@ -359,12 +359,12 @@ function pretendAccount(){
   const sum = s => ({ id: s.id, title: s.title, rev: s.rev, updated: s.updated, device: s.device, orbit: (s.data.orbit || {}).name || "", galaxies: (s.data.galaxies || []).length, snacks: (s.data.snacks || []).length });
   a.put = (title, data, device = "") => { const id = a.next++; a.skies[id] = { id, title, rev: 1, updated: 1795800000 + a.next, device, data }; return id; };
   a.attach = async ctx => {
-    await ctx.route("https://arcade.voltarae.com/**", async route => {
+    await ctx.route("https://raeomatic.com/**", async route => {
       const req = route.request(), url = new URL(req.url()), m = req.method();
       const p = (url.searchParams.get("rest_route") || "").replace("/starmatic/v1/", "");
-      a.calls.push(m + " " + (p || url.searchParams.get("arcade") || url.pathname));
+      a.calls.push(m + " " + (p || url.searchParams.get("raeo") || url.pathname));
       expect(url.pathname).toBe("/index.php");                                // works whatever the arcade's permalink setting is
-      if (url.searchParams.get("arcade") === "skylink"){
+      if (url.searchParams.get("raeo") === "skylink"){
         a.devices.push(url.searchParams.get("device"));
         const ret = url.searchParams.get("return"); expect(ret).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/$/);
         return route.fulfill({ status: 303, headers: { location: `${ret}#stm_token=7.ab12cd34.${"f".repeat(48)}&stm_state=${url.searchParams.get("state")}&stm_name=Robin` } });
@@ -393,7 +393,7 @@ test("Raeomatic account: offered in Save, and nothing goes to the arcade until t
   await tab(page, "file");
   await expect(page.locator(".sheet-card")).toContainText("Raeomatic account");
   await page.locator("#x-acct-box summary").click();
-  await expect(page.locator("#x-acct")).toContainText("Keep your skies in your Volta’s Arcade account. It's free");
+  await expect(page.locator("#x-acct")).toContainText("Keep your skies in your Raeomatic account. It's free");
   await expect(page.locator('#x-acct [data-a="connect"]')).toHaveText("Connect my account");
   await page.evaluate(() => { S.galaxies[0].outcomes[0].mastered = true; commit(); });
   await page.waitForTimeout(500);
@@ -416,7 +416,7 @@ test("Raeomatic account: connect, the sky goes up and saves by itself, and a sig
   await expect.poll(() => acct.only().data.galaxies[0].outcomes[0].mastered, { timeout: 10000 }).toBe(true);
   acct.signedOut = true;                                                     // signed out from the account page
   await page.evaluate(() => { S.galaxies[0].outcomes[1].mastered = true; commit(); });
-  await expect(page.locator("#note")).toContainText("signed out of your Volta’s Arcade account", { timeout: 10000 });
+  await expect(page.locator("#note")).toContainText("signed out of your Raeomatic account", { timeout: 10000 });
   expect(acct.only().data.galaxies[0].outcomes[1].mastered).toBe(false);
   acct.signedOut = false;
   await page.locator('#note [data-act="acct-connect"]').click();             // Connect again goes to the arcade and comes back
@@ -439,7 +439,7 @@ test("offline: changes save on the device and go to the Raeomatic account when t
   await context.setOffline(true);
   await expect(page.locator("#toast")).toContainText("Offline");
   await page.evaluate(() => { S.galaxies[0].outcomes[0].mastered = true; commit(); });
-  await expect(page.locator("#note")).toContainText("You're offline. Everything is saved on this device, and your latest changes go to your Volta’s Arcade account");
+  await expect(page.locator("#note")).toContainText("You're offline. Everything is saved on this device, and your latest changes go to your Raeomatic account");
   await page.waitForTimeout(4500);
   expect(acct.saves).toBe(saves);                                            // nothing tried while offline
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("goal-galaxy-v1")).galaxies[0].outcomes[0].mastered)).toBe(true);     // but it's kept on the device
@@ -650,7 +650,7 @@ test("forms open as their own page, with their buttons in a bar at the top, and 
   await plant(page, MINE);
   // every section is one tap away, in a bar big enough for fingers that stays put while you scroll
   for (const b of await page.locator(".views .tab").all()){ const box = await b.boundingBox(); expect(box.height).toBeGreaterThanOrEqual(44); expect(box.width).toBeGreaterThanOrEqual(44); }
-  await expect(page.locator('.views [aria-current="page"]')).toHaveAttribute("data-view", "sky");
+  await expect(page.locator('.views [aria-current="page"]')).toHaveAttribute("data-view", "home");
   await page.evaluate(() => scrollTo(0, 1500));
   expect((await page.locator(".top").boundingBox()).y).toBeLessThan(1);
   // a galaxy opens as a page: the game steps aside, the page's heading takes focus, its buttons sit at the top
@@ -803,7 +803,7 @@ test("a teacher sets up a course sky from a syllabus with Starla, and downloads 
   await expect(page.locator("#wz-math")).toContainText("250 XP");
   await next(page);
   await expect(page.locator(".sheet-body .sky svg")).toBeVisible();
-  const [dl] = await Promise.all([page.waitForEvent("download"), page.locator("#wz-dl").click()]);
+  const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 10000 }), page.locator("#wz-dl").click({ timeout: 10000 })]);
   expect(dl.suggestedFilename()).toBe("raeomatic-film-101-intro-to-cinematography.json");
   const file = JSON.parse(fs.readFileSync(await dl.path(), "utf8"));
   expect(file.goalGalaxy).toBe(1);
@@ -832,6 +832,7 @@ test("a teacher sets up a course sky from a syllabus with Starla, and downloads 
   const t = await sky(page);
   expect(t.galaxies.length).toBe(4);
   expect(await page.evaluate(() => S.galaxies[0].start + " " + S.galaxies[0].end)).toBe("2027-01-12 2027-01-30");
+  await page.evaluate(() => { closeSheet(); view = "home"; render(); });     // the galaxy list is on Home
   await expect(page.locator(".gal").first()).toContainText("📅");
   expect(errs).toEqual([]);
 });
@@ -950,15 +951,20 @@ test("constellations: galaxies can be grouped, and the sky shows one group at a 
   expect(await page.evaluate(() => S.galaxies.map(g => g.group || null))).toEqual(["Film", "Film", "Fashion", "Fashion", null]);
   expect(await page.evaluate(() => "group" in S.galaxies[4])).toBe(false);
   const chips = page.locator(".group-chips [data-vgroup]");
+  await expect(chips).toHaveText(["All", "Film", "Fashion"]);                   // on Home, over the galaxy list
+  await tab(page, "sky");                                                       // and on the Sky tab, over the sky
   await expect(chips).toHaveText(["All", "Film", "Fashion"]);
   await expect(page.locator(".sky svg g[data-g]")).toHaveCount(5);
   await chips.filter({ hasText: "Film" }).click();
   await expect(page.locator(".sky svg g[data-g]")).toHaveCount(2);
-  await expect(page.locator(".gal-list .gal")).toHaveCount(2);
   await expect(chips.filter({ hasText: "Film" })).toHaveAttribute("aria-pressed", "true");
+  await tab(page, "home");
+  await expect(page.locator(".gal-list .gal")).toHaveCount(2);
   // a galaxy that opens after one in another group still shows, on its own row
+  await tab(page, "sky");
   await page.locator(".group-chips [data-vgroup=Fashion]").click();
   await expect(page.locator(".sky svg g[data-g]")).toHaveCount(2);
+  await tab(page, "home");
   await expect(page.locator(".gal-list")).toContainText("Lookbook");
   await page.reload();                                                          // the choice is remembered
   await expect(page.locator(".gal-list .gal")).toHaveCount(2);
@@ -985,6 +991,7 @@ test("constellations: Add to my sky fills in a missing group and never changes o
   // six galaxies with nothing before them need more room than the usual 1000
   const six = { ...GROUPED, galaxies: Array.from({ length: 6 }, (_, i) => ({ id: "r" + i, name: "Root " + i, target: 20, outcomes: [{ id: "o" + i, text: "Star " + i }] })) };
   await plant(page, six);
+  await tab(page, "sky");
   expect(await page.locator(".sky svg").getAttribute("viewBox")).toBe("0 0 1600 440");
 });
 
@@ -994,6 +1001,7 @@ test("a big sky can be moved around by dragging, swiping or the arrow keys, and 
   const wide = { goalGalaxy: 1, v: 1, goal: { title: "DIT" }, courses: [], study: [],
     galaxies: Array.from({ length: 6 }, (_, i) => ({ id: "r" + i, name: "Root " + i, target: 20, outcomes: [{ id: "o" + i, text: "Star " + i }] })) };
   await plant(page, wide);
+  await tab(page, "sky");
   const box = page.locator(".sky");
   await expect(box).toHaveAttribute("tabindex", "0");
   await expect(box).toHaveAttribute("aria-label", /arrow keys/);
@@ -1057,5 +1065,31 @@ test("an updated sky file swaps out what it gave before, but keeps anything work
   expect(await page.evaluate(() => S.snacks.map(x => x.id))).toEqual(["k-new"]);
   // the same file again changes nothing more, and a file without swaps still says nothing is removed
   expect((await page.evaluate(t => mergeSky(readIncoming(t).sky), JSON.stringify(NEW))).swapped).toBe(0);
+  expect(errs).toEqual([]);
+});
+
+test("Home holds the header and the info; the Sky tab is just the sky, and fills the screen", async ({ page }) => {
+  const errs = errorsOf(page);
+  await plant(page, MINE);
+  await expect(page.locator('.views [aria-current="page"]')).toHaveAttribute("data-view", "home");
+  await expect(page.locator(".hero h1")).toBeVisible();
+  for (const w of ["How it plays", "Galaxies"]) await expect(page.locator("#game")).toContainText(w);
+  await tab(page, "sky");
+  await expect(page.locator(".hero")).toBeHidden();
+  await expect(page.locator("#game .goalcard, #game .gal-list, #game .orb-stage")).toHaveCount(0);
+  await expect(page.locator(".sky svg")).toBeVisible();
+  // full screen: the sky box fills the window, the page doesn't scroll, and Esc or the button goes back
+  const fs = page.locator('[data-act="skyfull"]');
+  await fs.click();
+  await expect(fs).toHaveAttribute("aria-pressed", "true");
+  const win = await page.evaluate(() => [innerWidth, innerHeight]), box = await page.locator(".sky-box").boundingBox();
+  expect(Math.round(box.width) >= win[0] - 1 && Math.round(box.height) >= win[1] - 1, JSON.stringify([win, box])).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".sky-box")).not.toHaveClass(/sky-full/);
+  await fs.click(); await fs.click();
+  await expect(fs).toHaveAttribute("aria-pressed", "false");
+  // the tab is remembered on this device
+  await page.reload();
+  await expect(page.locator('.views [aria-current="page"]')).toHaveAttribute("data-view", "sky");
   expect(errs).toEqual([]);
 });

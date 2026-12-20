@@ -5,7 +5,7 @@
 // Your sky never passes through here: it lives in the browser's localStorage, and saves to an account or a save
 // place go straight to it.
 //  - The Constellation library is fetched fresh when there's a connection, and kept for when there isn't.
-const CACHE = "goal-galaxy-shell-v1";
+const CACHE = "goal-galaxy-shell-v2";
 const SHELL = [
   "./",
   "manifest.webmanifest",
@@ -33,7 +33,9 @@ self.addEventListener("fetch", e => {
   // Saves go straight to the save place, never through the kept copies: a call with the device pass, or anything
   // outside the game's own folder (the arcade's /index.php?rest_route=…, a WordPress site's API).
   if (req.headers.has("X-Starmatic-Token") || !url.href.startsWith(self.registration.scope) || url.pathname.endsWith(".php")) return;
-  const isPage = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+  // On raeomatic.com the game shares its folder with WordPress: only the game's own page is kept, never /wp-admin/ or another page
+  const home = new URL(self.registration.scope).pathname, isPage = url.pathname === home || url.pathname === home + "index.html";
+  if (!isPage && (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.startsWith(home + "wp-"))) return;
   e.respondWith(isPage ? page(req) : url.pathname.includes("/constellations/") ? fresh(req) : kept(req));
 });
 
