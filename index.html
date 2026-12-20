@@ -1483,8 +1483,9 @@ function exampleSky(){
 
 // ---------------- Drawing: the top tabs ----------------
 // Each device opens on the tab it was last on; the first time, that's Home.
-const VIEWS = ["home", "sky", "orbit", "classes", "study"];
-function viewStart(){ try { const v = localStorage.getItem("raeomatic-view"); return VIEWS.includes(v) ? v : "home"; } catch(e){ return "home"; } }
+// (a function, not a const: viewStart() runs before this part of the script)
+function VIEWS_(){ return ["home", "sky", "orbit", "classes", "study"]; }
+function viewStart(){ try { const v = localStorage.getItem("raeomatic-view"); return VIEWS_().includes(v) ? v : "home"; } catch(e){ return "home"; } }
 function render(daily){
   // "guide" is the Build page (build a sky with AI or a worksheet); it was called Guide before Starla became your guide
   const tabs = [["home","🏠","Home"],["sky","🌌","Sky"],["orbit","🤖",esc(ON())],["classes","📚","Classes"],["study","📖","Study"],["guide","🛠️","Build"],["file","💾","Save"]];
@@ -1493,7 +1494,7 @@ function render(daily){
   const r = compute();
   // Raeomatic's big header shows on Home only, so every other tab starts with its own work
   $(".hero").hidden = view !== "home"; document.body.dataset.tab = view;
-  try { if (VIEWS.includes(view)) localStorage.setItem("raeomatic-view", view); } catch(e){}
+  try { if (VIEWS_().includes(view)) localStorage.setItem("raeomatic-view", view); } catch(e){}
   $("#game").innerHTML = view === "home" ? homeView(r) : view === "classes" ? classesView(r) : view === "study" ? studyView(r) : view === "orbit" ? orbitView(r) : skyView(r);
   if (view === "orbit") orbitMount(daily);
   skyMount();

@@ -245,7 +245,7 @@ test("The Starla page explains Pocket Starla and her meters, and the keys work l
   const win = await page.evaluate(() => [innerWidth, innerHeight]), dev = await page.locator("#pk .pk-device").boundingBox();
   expect(dev.height > win[1] * .6, JSON.stringify([win, dev])).toBe(true);
   // the keys work with nothing focused, and Escape never closes her own page
-  await page.locator("body").click({ position: { x: 2, y: 2 } }).catch(() => {});
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "prog");
   await expect(page).toHaveURL(/#pocket-prog$/);
