@@ -249,10 +249,12 @@ test("The Starla page explains Pocket Starla and her meters, and the keys work l
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "prog");
   await expect(page).toHaveURL(/#pocket-prog$/);
+  // Escape comes back to her home screen and, pressed again, still never closes her own page
   await page.keyboard.press("Escape"); await page.keyboard.press("Escape");
+  await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "home");
   await expect(page.locator("#pkp")).toBeVisible();
   await page.locator("#pk .dtog").click();
-  await expect(page.locator('#pk [data-a="book"]')).toHaveAttribute("href", /#pocket-prog$/);
+  await expect(page.locator('#pk [data-a="book"]')).toHaveAttribute("href", /#pocket$/);
   // her Menu has the way back to Raeomatic
   await page.locator('#pk [data-a="leavepage"]').click();
   await expect(page.locator("body")).not.toHaveClass(/pk-page/);
