@@ -26,10 +26,16 @@ No GitHub account, or would rather not? Use **[Share a Constellation](https://gi
 (still needs a GitHub sign-in) or send someone your share link from the game: a share link carries the whole
 Constellation, no library needed.
 
+## Make it for everyone
+
+Write for someone starting from zero, in plain words. Say what each short name (like CPR or IEP) means in a snack. Go wider than the
+skill itself: the certificates, costs, paperwork, people skills and life skills someone will need along the way. If steps
+depend on where people live, say so in the summary.
+
 ## The file
 
 Start from [`_template.json`](_template.json) if you'd rather write one by hand. Name the file after its id:
-`dit-basics.json` has `"id": "dit-basics"`. [`dit-basics.json`](dit-basics.json) is a full example.
+`electrician.json` has `"id": "electrician"`. [`electrician.json`](electrician.json), [`registered-nurse.json`](registered-nurse.json) and [`school-teacher.json`](school-teacher.json) are full examples.
 
 | Field | What it is |
 |---|---|
@@ -45,7 +51,7 @@ Start from [`_template.json`](_template.json) if you'd rather write one by hand.
 | `galaxies` | 1 to 30 skills, in the order to learn them. Each has an `id`, `name`, `emoji`, `color`, `target` level (1 to 100), `after` (`null`, or `{"galaxy": "<id>", "level": 5}` to open once another galaxy reaches a level) and 1 to 40 `stars`. |
 | `snacks` | Optional, up to 300. Each has a `galaxy` id, a `type` and a `title`. `fact`, `term`, `formula`, `person` and `think` (a question to think through, with a way to think about it as its `body`) have a `body`; `list` and `steps` have 2 to 20 `items`; `date` has a `date` like `1969-07-20`. Any snack may have a `note`. |
 
-Write stars as things you can be seen doing: "Light a face with one lamp", not "Understand lighting". Keep facts
+Write stars as things you can be seen doing: "Cook three simple meals", not "Understand cooking". Keep facts
 true and say where they come from in a snack's `note` when it helps.
 
 ## Rules

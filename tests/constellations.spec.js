@@ -10,7 +10,7 @@ const state = page => page.evaluate(() => ({ example: S.example, goal: S.goal.ti
   galaxies: S.galaxies.map(g => ({ name: g.name, stars: g.outcomes.length, after: g.after ? (S.galaxies.find(x => x.id === g.after.id) || {}).name : null })),
   snacks: S.snacks.length, marks: (S.constellations || []).map(m => `${m.id}@${m.version}`) }));
 const files = fs.readdirSync(lib.DIR).filter(f => f.endsWith(".json") && f !== "index.json" && !f.startsWith("_"));
-const DIT = JSON.parse(fs.readFileSync(path.join(lib.DIR, "dit-basics.json"), "utf8"));
+const ELEC = JSON.parse(fs.readFileSync(path.join(lib.DIR, "electrician.json"), "utf8"));
 
 const MINE = { goalGalaxy: 1, v: 1, goal: { title: "Gaffer", why: "Light features" },
   galaxies: [
@@ -32,11 +32,11 @@ test("every Constellation in the library passes the checks, and index.json is up
 });
 
 test("the checks turn away a broken Constellation in plain words", () => {
-  const bad = JSON.parse(JSON.stringify(DIT));
-  bad.license = "All rights reserved"; bad.galaxies[0].after = { galaxy: "looks", level: 3 }; bad.galaxies[1].stars = [];
+  const bad = JSON.parse(JSON.stringify(ELEC));
+  bad.license = "All rights reserved"; bad.galaxies[0].after = { galaxy: "safety", level: 3 }; bad.galaxies[1].stars = [];
   bad.snacks.push({ galaxy: "nowhere", type: "picture", title: "x" }); bad.secret = 1;
   const problems = lib.check(bad, "something-else.json");
-  expect(problems.join("\n")).toMatch(/Name the file dit-basics\.json/);
+  expect(problems.join("\n")).toMatch(/Name the file electrician\.json/);
   expect(problems.join("\n")).toMatch(/license/i);
   expect(problems.join("\n")).toMatch(/circle/i);
   expect(problems.join("\n")).toMatch(/secret/);
@@ -72,21 +72,21 @@ test("a Constellation from the shelf starts a sky, and adding it twice adds noth
   await page.goto("./");
   await page.locator('[data-act="cst"]').first().click();
   await expect(page.locator("#cs-count")).toContainText(`${files.length} Constellation`);
-  await page.locator('[data-cst="dit-basics"]').click();
-  await expect(page.locator("#sheet h3")).toContainText(DIT.title);
-  await expect(page.locator("#cp-url")).toHaveValue(/\?c=dit-basics$/);
+  await page.locator('[data-cst="electrician"]').click();
+  await expect(page.locator("#sheet h3")).toContainText(ELEC.title);
+  await expect(page.locator("#cp-url")).toHaveValue(/\?c=electrician$/);
   await page.locator("#cp-add").click();
   const s = await state(page);
   expect(s.example).toBe(false);
-  expect(s.goal).toBe(DIT.goal.title);
-  expect(s.galaxies.map(g => g.name)).toEqual(DIT.galaxies.map(g => g.name));
-  expect(s.galaxies[1].after).toBe(DIT.galaxies.find(g => g.id === DIT.galaxies[1].after.galaxy).name);
-  expect(s.snacks).toBe(DIT.snacks.length);
-  expect(s.marks).toEqual([`dit-basics@${DIT.version}`]);
+  expect(s.goal).toBe(ELEC.goal.title);
+  expect(s.galaxies.map(g => g.name)).toEqual(ELEC.galaxies.map(g => g.name));
+  expect(s.galaxies[2].after).toBe(ELEC.galaxies.find(g => g.id === ELEC.galaxies[2].after.galaxy).name);
+  expect(s.snacks).toBe(ELEC.snacks.length);
+  expect(s.marks).toEqual([`electrician@${ELEC.version}`]);
   await page.reload();
   expect(await state(page)).toEqual(s);
-  await page.goto("./?c=dit-basics");
-  await expect(page.locator("#sheet h3")).toContainText(DIT.title);
+  await page.goto("./?c=electrician");
+  await expect(page.locator("#sheet h3")).toContainText(ELEC.title);
   await expect(page).toHaveURL(/\/$/);                           // the ?c= is cleared once read
   await page.locator("#cp-add").click();
   await expect(page.locator("#cp-msg")).toContainText("already has everything");
@@ -97,14 +97,14 @@ test("a Constellation from the shelf starts a sky, and adding it twice adds noth
 test("adding a Constellation to your own sky keeps your galaxies and your progress", async ({ page }) => {
   await plant(page, MINE);
   await page.goto("./?constellations");
-  await page.locator("#cs-q").fill("checksum");
+  await page.locator("#cs-q").fill("apprentice");
   await expect(page.locator("#cs-count")).toContainText("1 of");
-  await page.locator('[data-cst="dit-basics"]').click();
+  await page.locator('[data-cst="electrician"]').click();
   await page.locator("#cp-add").click();
   await page.locator("#cp-add").click();                         // the second tap confirms
   const s = await state(page);
   expect(s.goal).toBe("Gaffer");
-  expect(s.galaxies.map(g => g.name)).toEqual(["Lighting", "Grip", "Empty", ...DIT.galaxies.map(g => g.name)]);
+  expect(s.galaxies.map(g => g.name)).toEqual(["Lighting", "Grip", "Empty", ...ELEC.galaxies.map(g => g.name)]);
   expect(await page.evaluate(() => S.galaxies[0].outcomes[0].mastered)).toBe(true);
   expect(await page.evaluate(() => S.courses[0].quests[0].score)).toBe(40);
 });
@@ -156,11 +156,11 @@ test("a share link carries the whole Constellation to another browser", async ({
 
 test("a Constellation added to a sky puts its galaxies in a group named after it, and think snacks pass the checks", async ({ page }) => {
   await page.goto("./");
-  const groups = await page.evaluate(d => cstSky(readConstellation(d)).galaxies.map(g => g.group), DIT);
-  expect(new Set(groups)).toEqual(new Set([DIT.title]));
-  const withThink = JSON.parse(JSON.stringify(DIT));
-  withThink.snacks.push({ galaxy: DIT.galaxies[0].id, type: "think", title: "What would you check first on a new camera?", body: "Its settings and its media.", note: "A way in, not the only one" });
-  expect(lib.check(withThink, "dit-basics.json")).toEqual([]);
+  const groups = await page.evaluate(d => cstSky(readConstellation(d)).galaxies.map(g => g.group), ELEC);
+  expect(new Set(groups)).toEqual(new Set([ELEC.title]));
+  const withThink = JSON.parse(JSON.stringify(ELEC));
+  withThink.snacks.push({ galaxy: ELEC.galaxies[0].id, type: "think", title: "What would you check first on a new camera?", body: "Its settings and its media.", note: "A way in, not the only one" });
+  expect(lib.check(withThink, "electrician.json")).toEqual([]);
   const kept = await page.evaluate(d => readConstellation(d).snacks.at(-1), withThink);
-  expect(kept).toEqual({ galaxy: DIT.galaxies[0].id, type: "think", title: "What would you check first on a new camera?", body: "Its settings and its media.", note: "A way in, not the only one" });
+  expect(kept).toEqual({ galaxy: ELEC.galaxies[0].id, type: "think", title: "What would you check first on a new camera?", body: "Its settings and its media.", note: "A way in, not the only one" });
 });

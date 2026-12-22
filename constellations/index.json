@@ -4,7 +4,7 @@
     {
       "id": "registered-nurse",
       "title": "Become a registered nurse",
-      "summary": "The whole path to RN: picking a school, the science, certs and clearances, bedside skills, the NCLEX, your first job, and the life skills that keep you going. Built on US steps; check your own state's or country's rules.",
+      "summary": "Like helping people? See the whole road to becoming a nurse: choosing a school, paying for it, the science, the certificates, the big exam, your first job, and staying well yourself. Start from zero. Uses US steps, so check the rules where you live.",
       "by": "Raeomatic",
       "emoji": "🩺",
       "color": "Teal",
@@ -24,7 +24,7 @@
     {
       "id": "school-teacher",
       "title": "Become a school teacher",
-      "summary": "From first classroom hours to a license and a first job: your subject, lesson planning, running a room, supporting every learner, and life skills. Built on US public school steps; check your own state's or country's rules.",
+      "summary": "Good at explaining things? See the whole road to your own classroom: finding your subject, planning lessons, helping every kind of learner, getting licensed, and living well on a teacher's schedule. Start from zero. Uses US steps, so check the rules where you live.",
       "by": "Raeomatic",
       "emoji": "🍎",
       "color": "Pink",
@@ -44,7 +44,7 @@
     {
       "id": "electrician",
       "title": "Become an electrician",
-      "summary": "From zero to licensed: safety first, math and theory, tools and wiring, the code, a paid apprenticeship, the exam, and the life skills of a trade. Built on US steps; check your own state's or country's rules.",
+      "summary": "Like working with your hands? See the whole road to a skilled trade where you're paid while you learn: safety, math, tools, an apprenticeship, your license, and even your own business. Start from zero. Uses US steps, so check the rules where you live.",
       "by": "Raeomatic",
       "emoji": "⚡",
       "color": "Orange",
@@ -60,26 +60,6 @@
       "stars": 38,
       "snacks": 11,
       "file": "electrician.json"
-    },
-    {
-      "id": "dit-basics",
-      "title": "DIT basics: keeping camera files safe",
-      "summary": "The first skills of a digital imaging technician: offloading camera cards, proving copies with checksums, backups, reports, and simple looks and dailies.",
-      "by": "Raeomatic example",
-      "emoji": "💾",
-      "color": "Teal",
-      "tags": [
-        "film",
-        "camera",
-        "DIT",
-        "data"
-      ],
-      "version": 1,
-      "license": "CC-BY-SA-4.0",
-      "galaxies": 5,
-      "stars": 15,
-      "snacks": 9,
-      "file": "dit-basics.json"
     }
   ]
 }

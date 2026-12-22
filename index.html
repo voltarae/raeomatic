@@ -476,7 +476,7 @@ button.sq{min-width:44px;padding-inline:.4rem}
 .pk-fab-keys i{width:7px;height:7px;border-radius:50%;background:#ffe38a;box-shadow:0 0 0 1.5px #111}
 .pk-fab:focus-visible{outline:4px solid var(--teal);outline-offset:4px}
 .pk-fab .pk-dot{top:2px;right:4px}
-body.paged .pk-fab{display:none}
+body.paged .sheet-body{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))}   /* room to scroll past her corner button */
 .wrap{padding-bottom:5.5rem}
 .pk-wrap{position:relative;width:min(100%,380px);margin:0 auto .75rem;padding-top:14px}
 .pk-nub{position:absolute;top:0;left:50%;width:42px;height:34px;margin-left:-21px;border-radius:21px 21px 9px 9px;background:linear-gradient(160deg,#fff3a8,#f6c35a);box-shadow:0 0 0 3px #111,inset 3px 3px 0 rgba(255,255,255,.6)}
@@ -548,7 +548,6 @@ body.paged .pk-fab{display:none}
 .pk-key.pk-sm svg{width:15px;height:15px}
 .pk-key svg{width:18px;height:18px;color:#5a3d0a;stroke-width:2.6;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
 /* the links: a slim footer under the keychain, each with its icon beside its name */
-.pk-dock{display:flex;justify-content:center;gap:.4rem;width:min(100%,380px);margin:.45rem auto 0;padding-top:.55rem;border-top:2px solid var(--pl,#111)}
 .pk-dk{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:36px;padding:.2rem .3rem;background:#fff;color:var(--pl,#111);border:2px solid var(--pl,#111);border-radius:8px;
   box-shadow:0 2px 0 #111;font:700 13px/1.1 'Courier Prime',monospace;text-decoration:none;cursor:pointer}
 .pk-dk:hover,.pk-dk:focus-visible{background:#f6c35a;color:#111}
@@ -574,7 +573,6 @@ body.paged .pk-fab{display:none}
 .pk-tight .pk-key.pk-sm{width:30px;height:30px}
 .pk-tight .pk-keys{--dp:32px}
 .pk-tight .pk-key{width:40px;height:40px}
-.pk-tight .pk-dock{margin-top:.3rem;padding-top:.3rem}
 .pk-key{display:grid;place-items:center;width:46px;height:46px;min-height:0;border-radius:50%;padding:0;border:2px solid #111;cursor:pointer;transform:translateY(-3px);
   background:radial-gradient(circle at 36% 26%,#fff 0 9%,#fff6cf 18%,#ffe38a 52%,#e9b63e 78%,#b9851c);
   box-shadow:inset 0 2px 1px rgba(255,255,255,.9),inset 0 -4px 5px rgba(120,80,0,.45),0 3px 0 #8f6512,0 5px 4px rgba(0,0,0,.55);transition:transform .06s,box-shadow .06s}
@@ -731,10 +729,6 @@ body.paged .pk-fab{display:none}
 #pk .done .pk-row>span:first-child,#pk .done .vz-row>span:first-child{flex:1;min-width:0}
 #pk .done .pk-small,#pk .done .vz-small{white-space:nowrap}
 /* the menu under the keychain: folded by default, opens on click or Enter */
-#pk .pk-dock.dockm{flex-direction:column;align-items:stretch}
-#pk .dtog{min-height:44px!important;justify-content:flex-start!important;padding:.3rem .6rem!important}
-#pk .dtog>span:first-of-type{font-weight:700}
-#pk .dtog .dsub{flex:1;text-align:right;font-weight:400;opacity:.8}
 #pk .dockp[hidden]{display:none}
 #pk .dlinks{display:flex;gap:.4rem;margin:.4rem 0}
 #pk .dlinks>*{flex:1}
@@ -847,15 +841,19 @@ body.sky-fulled{overflow:hidden}
 .pkp-ic[aria-pressed="true"]{background:#1f2618;color:#fff3a8}
 .pkp-ic:focus-visible{outline:3px solid #111;outline-offset:2px}
 .pkp-ic .pk-i{width:20px;height:20px}
-.pkp-b{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:.6rem .6rem 0}
+.pkp-b{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:.6rem}
 body.pk-open .pk-fab{display:none}
-/* locked open on a wide screen: Raeomatic moves over so nothing is hidden behind her */
-@media (min-width:1100px){body.pk-locked:not(.pk-page) > .wrap{margin-right:calc(min(400px,100vw - 2rem) + 2rem)}}
+/* locked open with room beside her: Raeomatic (and any page it opens, like Build and Save) moves over so nothing is hidden behind her */
+body.pk-locked{--pk-side:calc(400px + 2rem)}
+@media (min-width:1100px){body.pk-locked:not(.pk-page) > .wrap{margin-right:var(--pk-side)}}
+@media (min-width:800px){body.pk-locked:not(.pk-page) > #sheet{margin-right:var(--pk-side);margin-left:max(0px,calc((100% - var(--pk-side) - 760px) / 2))}}
 /* a phone: she sits low, so the top of the app still shows */
-@media (max-width:560px){.pkp{left:.5rem;right:.5rem;bottom:.5rem;width:auto;max-height:72vh;max-height:72dvh}.pkp-l{display:none}}
-/* her Menu: the button stays at the foot of the panel; what it opens lies over the keychain, so the keychain never changes size */
-#pk .pk-dock.dockm{position:sticky;bottom:0;z-index:5;width:auto;margin:.3rem -.6rem 0;padding:.45rem .6rem .6rem;border-top:0;background:#fffdf3}
-#pk .dockp{position:absolute;left:.4rem;right:.4rem;bottom:calc(100% - .2rem);max-height:min(60vh,440px);overflow:auto;padding:.5rem .5rem .2rem;background:#fff;border:3px solid #111;border-radius:10px;box-shadow:0 -6px 0 rgba(0,0,0,.12)}
+@media (max-width:560px){.pkp{left:.5rem;right:.5rem;bottom:.5rem;width:auto;max-height:72vh;max-height:72dvh}}
+/* her Menu: the button sits in the bar at the top, just left of Close; what it opens lies over the keychain and scrolls inside
+   itself, so the keychain never changes size */
+#pk .dockp{position:absolute;z-index:10;top:.4rem;left:.4rem;right:.4rem;max-height:calc(100% - .8rem);overflow:auto;overscroll-behavior:contain;padding:.5rem .5rem .2rem;background:#fff;border:3px solid #111;border-radius:10px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+#pk .dockp[hidden]{display:none}
+.pkp-ic[aria-expanded="true"]{background:#1f2618;color:#fff3a8}
 #pk .dsec{width:100%;justify-content:flex-start!important;min-height:44px;margin:0 0 .4rem;padding:.3rem .6rem!important;font-weight:700}
 #pk .dsec>span{flex:1;text-align:left}
 #pk .dsecp{margin:-.3rem 0 .5rem;padding:.4rem .55rem .55rem;border:2px solid var(--pl,#111);border-top:0;border-radius:0 0 8px 8px;background:#fff;color:#111;font-size:14px;line-height:1.45}
@@ -866,11 +864,11 @@ body.pk-open .pk-fab{display:none}
 body.pk-page{overflow:hidden;background:#1f2618}
 body.pk-page > .wrap,body.pk-page .pk-fab,body.pk-page #sheet{display:none}
 body.pk-page .pkp{inset:0;width:auto;max-height:none;border:0;border-radius:0;box-shadow:none;background:radial-gradient(circle at 50% 30%,#2c3a24,#141a10)}
-body.pk-page .pkp-bar{display:none}
-body.pk-page .pkp-b{display:flex;flex-direction:column;justify-content:center;padding:max(.4rem,env(safe-area-inset-top)) .4rem 0}
-body.pk-page #pk{width:min(100%,520px);margin:0 auto}
+body.pk-page .pkp-bar{justify-content:flex-end;padding:max(.4rem,env(safe-area-inset-top)) max(.4rem,env(safe-area-inset-right)) 0;border:0;background:transparent}
+body.pk-page .pkp-bar > :not(.dtog){display:none}
+body.pk-page .pkp-b{display:flex;flex-direction:column;padding:.2rem .4rem max(.5rem,env(safe-area-inset-bottom))}
+body.pk-page #pk{width:min(100%,520px);margin:auto}
 body.pk-page #pk .pk-wrap{width:100%}
-body.pk-page #pk .pk-dock.dockm{background:transparent;margin:.2rem 0 0;padding:.3rem 0 max(.5rem,env(safe-area-inset-bottom))}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
@@ -1171,6 +1169,7 @@ let sheetFrom = null;
 function openSheet(html, mount){
   const sh = $("#sheet");
   if (sh.hidden) sheetFrom = {y: scrollY, el: document.activeElement};
+  if (!pkPinned() && !pkOnPage()) pocketClose();       // unlocked, Starla tucks into her corner; locked, the page opens beside her
   sh.innerHTML = `<section class="sheet-card" aria-labelledby="sheet-h">
     <div class="sheet-bar"><button class="back" data-close="1">← Back</button><div class="acts" role="group" aria-label="Actions"></div><div class="sheet-msg"></div></div>
     <div class="sheet-body" tabindex="-1">${html}</div></section>`;
@@ -1752,15 +1751,15 @@ function galaxyEdit(g){
   const others = S.galaxies.filter(x => x.id !== g.id);
   openSheet(`
     <p class="kick">${isNew ? "New galaxy" : "Galaxy"}</p><h3>${isNew ? "Add a galaxy" : "Edit " + esc(g.name)}</h3>
-    <p class="sub" style="margin:0">A galaxy is one skill your goal needs, like Lighting, Editing or Spanish.</p>
-    <div class="row"><label>Skill name<input id="g-name" value="${esc(g.name)}" placeholder="Lighting"></label><label>Emoji<input id="g-emoji" value="${esc(g.emoji)}" maxlength="8"></label></div>
+    <p class="sub" style="margin:0">A galaxy is one skill your goal needs, like First aid, Budgeting or Spanish.</p>
+    <div class="row"><label>Skill name<input id="g-name" value="${esc(g.name)}" placeholder="First aid"></label><label>Emoji<input id="g-emoji" value="${esc(g.emoji)}" maxlength="8"></label></div>
     <div class="row"><label>Target level (1 to 100)<input id="g-target" inputmode="numeric" value="${g.target}"></label>
       <label>Color<select id="g-color">${COLORS.map(([n]) => `<option ${n===g.color?"selected":""}>${n}</option>`).join("")}</select></label></div>
     <div class="row"><label>Opens after<select id="g-after"><option value="">Open from the start</option>${others.map(o => `<option value="${esc(o.id)}" ${g.after&&g.after.id===o.id?"selected":""}>${esc(o.emoji)} ${esc(o.name)}</option>`).join("")}</select></label>
       <label>…reaches level<input id="g-alv" inputmode="numeric" value="${g.after ? g.after.level : 10}"></label></div>
     <div class="row"><label>Starts (optional)<input id="g-start" type="date" value="${esc(g.start||"")}"></label><label>Ends (optional)<input id="g-end" type="date" value="${esc(g.end||"")}"></label></div>
-    <label>Constellation (optional, to group galaxies like “Film” or “Fashion”)<input id="g-group" list="g-groups" maxlength="60" value="${esc(g.group||"")}" placeholder="Film"><datalist id="g-groups">${skyGroups().map(n => `<option value="${esc(n)}">`).join("")}</datalist></label>
-    <label>Stars: the learning outcomes, one per line (“Light a scene with three-point lighting”)
+    <label>Constellation (optional, to group galaxies like “Work” or “Home”)<input id="g-group" list="g-groups" maxlength="60" value="${esc(g.group||"")}" placeholder="Work"><datalist id="g-groups">${skyGroups().map(n => `<option value="${esc(n)}">`).join("")}</datalist></label>
+    <label>Stars: the learning outcomes, one per line (“Cook three simple meals”)
       <textarea id="g-out" rows="6">${esc(g.outcomes.map(o => o.text).join("\n"))}</textarea></label>
     <div id="g-err" class="err" role="alert"></div>
     <div class="actions">${isNew ? "" : `<button class="plain" id="g-del">Delete galaxy</button>`}<button class="plain" data-close="1">Cancel</button><button class="fill" id="g-save">Save</button></div>`,
@@ -1904,7 +1903,7 @@ function feedsSheet(c){
     <p class="kick">${esc(c.code||c.name)}</p><h3>Which galaxies does it light?</h3>
     <p class="sub" style="margin:0">The class's XP is shared between the galaxies you tick. A quest tagged to a learning outcome sends its XP to that star's galaxy instead.</p>
     <div class="checks">${S.galaxies.length ? S.galaxies.map(g => `<label class="check"><input type="checkbox" value="${esc(g.id)}" ${(c.galaxies||[]).includes(g.id)?"checked":""}> ${esc(g.emoji)} ${esc(g.name)}</label>`).join("") : `<span class="sub">No galaxies yet. Name one below.</span>`}</div>
-    <label>New galaxy (optional)<input id="f-new" placeholder="Like Lighting"></label>
+    <label>New galaxy (optional)<input id="f-new" placeholder="Like First aid"></label>
     <div class="actions"><button class="plain" data-close="1">Cancel</button><button class="fill" id="f-ok">Save</button></div>`,
   card => card.querySelector("#f-ok").onclick = () => {
     const ids = [...card.querySelectorAll(".checks input:checked")].map(i => i.value);
@@ -1916,7 +1915,7 @@ function feedsSheet(c){
 
 // ---------------- Adding a syllabus ----------------
 const CLAUDE_PROMPT = `Turn the class syllabus below into JSON for a learning game. Reply with only the JSON, in this shape:
-{"name":"Course title","code":"DEPT 101","instructor":"","term":"","outcomes":["Light a subject with three-point lighting"],"categories":[{"name":"Quizzes","weight":20}],"quests":[{"title":"Quiz 1","category":"Quizzes","due":"YYYY-MM-DD","points":20,"extra":false}]}
+{"name":"Course title","code":"DEPT 101","instructor":"","term":"","outcomes":["Explain how plants make food"],"categories":[{"name":"Quizzes","weight":20}],"quests":[{"title":"Quiz 1","category":"Quizzes","due":"YYYY-MM-DD","points":20,"extra":false}]}
 - outcomes: the student learning outcomes (SLOs) or course objectives, each a short "can do" phrase ([] if none).
 - categories: the grading breakdown with percent weights ([] if graded by total points).
 - One quest per graded item; split "10 weekly quizzes" into Quiz 1 to Quiz 10 with their dates.
@@ -2004,9 +2003,9 @@ function reviewSheet(course){
     <div class="row"><label>Class name<input id="r-name" value="${esc(course.name)}"></label><label>Course code<input id="r-code" value="${esc(course.code)}"></label></div>
     <p class="kick" style="margin-top:.4rem">🌌 Galaxies this class lights up</p>
     <div class="checks">${S.galaxies.map(g => `<label class="check"><input type="checkbox" class="r-g" value="${esc(g.id)}"> ${esc(g.emoji)} ${esc(g.name)}</label>`).join("") || `<span class="sub">No galaxies yet. Name one below.</span>`}
-      <label>New galaxy (optional)<input id="r-newg" placeholder="Like Lighting"></label></div>
+      <label>New galaxy (optional)<input id="r-newg" placeholder="Like First aid"></label></div>
     <label>⭐ Learning outcomes: each becomes a star (one per line)
-      <textarea id="r-out" rows="${Math.max(3, Math.min(8, course.outcomes.length+1))}" placeholder="Light a subject with three-point lighting">${esc(course.outcomes.join("\n"))}</textarea></label>
+      <textarea id="r-out" rows="${Math.max(3, Math.min(8, course.outcomes.length+1))}" placeholder="Explain how plants make food">${esc(course.outcomes.join("\n"))}</textarea></label>
     <label>Put the stars in<select id="r-into"><option value="">The first galaxy ticked above</option>${S.galaxies.map(g => `<option value="${esc(g.id)}">${esc(g.emoji)} ${esc(g.name)}</option>`).join("")}</select></label>
     <label>Grade breakdown (“Quizzes, 20”, one per line; empty = graded by total points)
       <textarea id="r-cats" rows="${Math.max(3,course.categories.length+1)}">${esc(course.categories.map(k=>`${k.name}, ${k.weight}`).join("\n"))}</textarea></label>
@@ -2078,7 +2077,7 @@ function studySheet(e, isNew){
   const starOpts = gid => { const g = gById(gid); return `<option value="">The whole galaxy</option>` + (g ? g.outcomes.map(o => `<option value="${esc(o.id)}" ${o.id===e.outcome?"selected":""}>${esc(o.text)}</option>`).join("") : ""); };
   openSheet(`
     <p class="kick">${isNew ? "Log study" : "Study"}</p><h3>${isNew ? "What did you learn?" : esc(e.title)}</h3>
-    <label>What you did<input id="s-title" value="${esc(e.title)}" placeholder="Lighting tutorial: soft vs. hard light"></label>
+    <label>What you did<input id="s-title" value="${esc(e.title)}" placeholder="Watched a first aid video"></label>
     <div class="row"><label>Kind<select id="s-kind">${Object.entries(KINDS).filter(([,v]) => !v.auto).map(([k,v]) => `<option value="${k}" ${k===e.kind?"selected":""}>${v.e} ${v.name}</option>`).join("")}</select></label>
       <label>Date<input id="s-date" type="date" value="${esc(e.date)}"></label></div>
     <p class="sub" id="s-hint" style="margin:0"></p>
@@ -2132,7 +2131,7 @@ WHY:
 
 # A galaxy is one skill your goal needs.
 # TARGET is how deep to go, 1 to 100 (30 = working knowledge, 60 = professional).
-# OPENS AFTER is the galaxy and level that unlock this one, like: Camera 10
+# OPENS AFTER is the galaxy and level that unlock this one, like: Basics 10
 # Leave OPENS AFTER empty for the galaxies you start with.
 # A star is one thing you will be able to do. Start it with a verb.
 
@@ -2360,7 +2359,7 @@ function guideSheet(){
       <div><b>Step by step with ${esc(ON())}</b><span class="sub">For teachers setting up a course, and for students planning skills or a syllabus. About 5 minutes.</span></div>
       <button class="teal" id="gd-wiz">Start</button></div>
     <div class="wiz-door cst-door"><span class="pic cst-pic" aria-hidden="true">🌠</span>
-      <div><b>Constellations</b><span class="sub">Skies other learners made and shared, like game cartridges. Add one to your sky, or make your own to share.</span></div>
+      <div><b>Constellations</b><span class="sub">Ready-made maps, like how to become a nurse, a teacher or an electrician. Add one to your sky, or make your own to share.</span></div>
       <button class="teal" id="gd-cst">Browse</button></div>
     <details open><summary>✨ Let an AI map your goal</summary>
       <p class="sub">Copy this prompt into Claude or another AI assistant and add your goal at the end. It asks a few questions, then answers with your sky. Paste its whole answer below.</p>
@@ -2523,7 +2522,7 @@ function wizShow(i, focusSel){
       wizT(`This goes at the top of the sky, where every student sees it. Name the course, then say in one sentence what students can do by the end. That's the goal every galaxy leads to.`,
         `Your goal shines at the top of your sky. It can be big, like a career, or close, like passing a class. Saying why it matters helps on hard days.`), "stars") + `
       <label>${wizT("Course name", "My goal")}<input id="wz-goal" data-k="goal" value="${esc(W.goal)}" placeholder="${wizT("Anatomy & Physiology 1", "Registered nurse, Pass Biology 101, Speak Spanish")}"></label>
-      <label>${wizT("By the end, students will be able to…", "Why it matters to me (optional)")}<textarea data-k="why" rows="3" placeholder="${wizT("Shoot and light a short scene on their own", "I want to shoot my own films")}">${esc(W.why)}</textarea></label>${err}
+      <label>${wizT("By the end, students will be able to…", "Why it matters to me (optional)")}<textarea data-k="why" rows="3" placeholder="${wizT("Write and share a short story of their own", "I want work that helps people")}">${esc(W.why)}</textarea></label>${err}
       <div class="actions">${prev}${next()}</div>`;
   }
   else if (key === "galaxies"){
@@ -2535,7 +2534,7 @@ function wizShow(i, focusSel){
       <ol class="wiz-gals">${W.gals.map((g, j) => `<li class="wiz-gal" style="--gc:${colorOf(g)}">
         <div class="wiz-gal-top"><span class="kick">${wizT("Unit", "Galaxy")} ${j+1}</span>
           <span class="bar-row"><button class="plain sq" data-wz-move="${j}:-1" ${j ? "" : "disabled"} aria-label="Move ${esc(g.name || unit)} up">↑</button><button class="plain sq" data-wz-move="${j}:1" ${j < W.gals.length - 1 ? "" : "disabled"} aria-label="Move ${esc(g.name || unit)} down">↓</button><button class="plain" data-wz-del="${j}">Remove</button></span></div>
-        <div class="wiz-name"><label>Emoji<input data-k="g.${j}.emoji" value="${esc(g.emoji)}" maxlength="8"></label><label>${wizT("Unit name", "Skill")}<input class="wz-gname" data-k="g.${j}.name" value="${esc(g.name)}" placeholder="${wizT(["Camera basics","Lighting","Composition"][j % 3], ["Lighting","Editing","Spanish"][j % 3])}"></label></div>
+        <div class="wiz-name"><label>Emoji<input data-k="g.${j}.emoji" value="${esc(g.emoji)}" maxlength="8"></label><label>${wizT("Unit name", "Skill")}<input class="wz-gname" data-k="g.${j}.name" value="${esc(g.name)}" placeholder="${wizT(["Getting started","Practice","Final project"][j % 3], ["First aid","Budgeting","Spanish"][j % 3])}"></label></div>
         <div class="row"><label>Starts (optional)<input type="date" data-k="g.${j}.start" value="${esc(g.start)}"></label><label>Ends (optional)<input type="date" data-k="g.${j}.end" value="${esc(g.end)}"></label></div></li>`).join("")}</ol>
       <div class="actions" style="justify-content:flex-start"><button class="teal" id="wz-addg">＋ Add a ${unit}</button></div>${err}
       <div class="actions">${prev}${next()}</div>`;
@@ -2544,8 +2543,8 @@ function wizShow(i, focusSel){
     W.loose.forEach(l => { if (l.to === "" || l.to == null){ const k = guessGal(l.text, W.gals); l.to = k >= 0 ? W.gals[k].id : ""; } });
     const opts = sel => `<option value="" ${sel ? "" : "selected"}>Choose a galaxy…</option>${W.gals.map(g => `<option value="${esc(g.id)}" ${g.id === sel ? "selected" : ""}>${esc(g.emoji)} ${esc(g.name)}</option>`).join("")}<option value="-" ${sel === "-" ? "selected" : ""}>Leave it out</option>`;
     html = head(wizT("Learning outcomes become stars", "Stars: what you'll be able to do"),
-      wizT(`For each unit, write what students will be able to do, one per line. Start with a verb, like “Light a face with three-point lighting.” Each one becomes a star students light up as they learn it.`,
-        `For each skill, list what you want to be able to do, one per line. Small and specific works best, like “Pull focus on a moving subject.” Later I'll walk you through them one at a time.`), "stars") + `
+      wizT(`For each unit, write what students will be able to do, one per line. Start with a verb, like “Explain how plants make food.” Each one becomes a star students light up as they learn it.`,
+        `For each skill, list what you want to be able to do, one per line. Small and specific works best, like “Order a meal in Spanish.” Later I'll walk you through them one at a time.`), "stars") + `
       ${W.loose.length ? `<section class="wiz-loose"><p class="kick">📄 From your syllabus: choose a galaxy for each</p>
         ${W.loose.map((l, j) => `<div class="wiz-lrow"><span>${esc(l.text)}</span><select data-k="l.${j}.to" aria-label="Galaxy for: ${esc(l.text)}">${opts(l.to)}</select></div>`).join("")}
         <div class="actions" style="justify-content:flex-start"><button class="teal" id="wz-place">Put them in</button></div></section>` : ""}
@@ -3263,8 +3262,8 @@ function cstCart(e){
 function cstShelf(){
   openSheet(`
     <p class="kick">Constellations</p><h3>Learn what others mapped</h3>
-    <p style="margin:0">A Constellation is a sky someone made and shared: a goal, the galaxies on the way, their stars, and snacks for ${esc(ON())} to quiz you on. Pick one like a game cartridge. Adding it puts its galaxies and stars in your sky; nothing you have is removed.</p>
-    <label>Find a Constellation<input id="cs-q" type="search" placeholder="Camera, guitar, Spanish…" autocomplete="off"></label>
+    <p style="margin:0">A Constellation is a ready-made map to a goal: the skills on the way, the certificates and life skills people forget to mention, and snacks for ${esc(ON())} to quiz you on. No experience needed. Pick one like a game cartridge. Adding it puts its galaxies and stars in your sky; nothing you have is removed.</p>
+    <label>Find a Constellation<input id="cs-q" type="search" placeholder="Nurse, trades, teaching…" autocomplete="off"></label>
     <p id="cs-count" class="sub" role="status" aria-live="polite" style="margin:0">Loading the library…</p>
     <ul class="cst-shelf" id="cs-list" aria-label="Constellations in the library"></ul>
     <details id="cs-open-box"><summary>📂 Open a Constellation file or link</summary>
@@ -3369,12 +3368,12 @@ function cstMake(){
   openSheet(`
     <p class="kick">Constellations</p><h3>Make a Constellation</h3>
     <p style="margin:0">Share the map of your sky so others can learn the same things. Only the goal, the galaxies you pick, their stars and snacks go in. Your XP, grades, classes, study log and what you've mastered stay private.</p>
-    <label>Title<input id="cm-title" value="${v("title", S.goal.title)}" maxlength="80" placeholder="Intro to lighting"></label>
+    <label>Title<input id="cm-title" value="${v("title", S.goal.title)}" maxlength="80" placeholder="Cook your first ten meals"></label>
     <label>What people will learn<textarea id="cm-summary" rows="3" maxlength="300" placeholder="A sentence or two: who it's for and what they'll be able to do.">${v("summary")}</textarea></label>
     <div class="row"><label>Your name or GitHub name<input id="cm-by" value="${v("by")}" maxlength="60"></label><label>Your link (optional)<input id="cm-link" type="url" value="${v("link")}" placeholder="https://…" maxlength="200"></label></div>
     <div class="row"><label>Emoji<input id="cm-emoji" value="${v("emoji", (gals[0] || {}).emoji || "✨")}" maxlength="8"></label>
       <label>Color<select id="cm-color">${COLORS.map(([n]) => `<option ${n === (d.color || "Teal") ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
-    <label>Tags (optional, with commas)<input id="cm-tags" value="${v("tags")}" placeholder="film, camera, beginner"></label>
+    <label>Tags (optional, with commas)<input id="cm-tags" value="${v("tags")}" placeholder="cooking, home, beginner"></label>
     <label>Goal<input id="cm-goal" value="${v("goal", S.goal.title)}" maxlength="120"></label>
     <label>Why it's worth learning (optional)<textarea id="cm-why" rows="2" maxlength="400">${v("why", S.goal.why)}</textarea></label>
     <fieldset class="cst-pick"><legend>Galaxies to share</legend>
@@ -3784,15 +3783,15 @@ function orbitView(r){
 
 // ---- Feeding ----
 const FORM = {
-  fact:{t:"Question", tp:"What does a lower f-stop do?", b:"Answer", bp:"More light and a shallower depth of field", h:"Starla asks the question and you pick the answer."},
-  term:{t:"Word or idea", tp:"Rack focus", b:"What it means", bp:"Shifting focus from one subject to another during a shot", h:"Tip: type “word: meaning” in the first box and Starla splits it for you."},
-  list:{t:"What the list is about", tp:"Qualities of light", b:"Key points, one per line", bp:"Hardness\nDirection\nColor\nIntensity", h:"Paste bullets as they are; Starla removes the dots and dashes."},
-  steps:{t:"How to…", tp:"Set up three-point lighting", b:"Steps, one per line, in order", bp:"Place the key light\nAdd a softer fill light\nAdd a back light", h:"Numbered notes work too: “1.” and “2)” are cleaned off."},
-  picture:{t:"What it shows", tp:"A waveform monitor", b:"Notes (optional)", bp:"What to look for in it", h:"Starla shows you the picture and asks what it is.", pic:true},
-  formula:{t:"Name", tp:"Depth of field rule of thumb", b:"Formula, then what it means on a second line", bp:"Shutter = 1 ÷ (2 × frame rate)\nThe 180° shutter rule", h:"Starla asks you to pick the right formula for the name."},
-  person:{t:"Name", tp:"Roger Deakins", b:"Who they are and why they matter", bp:"Cinematographer of Blade Runner 2049 and 1917", h:"Starla describes the person and you name them."},
-  think:{t:"Question", tp:"What makes a shot feel lonely?", b:"A way to think about it", bp:"Empty space around the person, a long lens, quiet sound…", h:"Starla asks the question and gives you room to think, then shows a way to think about it. There's no wrong answer."},
-  date:{t:"What happened", tp:"The first color feature film", h:"Starla asks when it happened, or has you put milestones in order.", date:true},
+  fact:{t:"Question", tp:"Why do leaves look green?", b:"Answer", bp:"They hold chlorophyll, which reflects green light", h:"Starla asks the question and you pick the answer."},
+  term:{t:"Word or idea", tp:"Photosynthesis", b:"What it means", bp:"How plants use sunlight to make food", h:"Tip: type “word: meaning” in the first box and Starla splits it for you."},
+  list:{t:"What the list is about", tp:"What a plant needs", b:"Key points, one per line", bp:"Light\nWater\nAir\nNutrients", h:"Paste bullets as they are; Starla removes the dots and dashes."},
+  steps:{t:"How to…", tp:"Wash your hands well", b:"Steps, one per line, in order", bp:"Wet your hands and add soap\nScrub for 20 seconds\nRinse and dry", h:"Numbered notes work too: “1.” and “2)” are cleaned off."},
+  picture:{t:"What it shows", tp:"A circuit diagram", b:"Notes (optional)", bp:"What to look for in it", h:"Starla shows you the picture and asks what it is.", pic:true},
+  formula:{t:"Name", tp:"Ohm's law", b:"Formula, then what it means on a second line", bp:"V = I × R\nVolts = amps × ohms", h:"Starla asks you to pick the right formula for the name."},
+  person:{t:"Name", tp:"Florence Nightingale", b:"Who they are and why they matter", bp:"A founder of modern nursing", h:"Starla describes the person and you name them."},
+  think:{t:"Question", tp:"What makes a good teacher?", b:"A way to think about it", bp:"Patience, clear examples, noticing who is lost…", h:"Starla asks the question and gives you room to think, then shows a way to think about it. There's no wrong answer."},
+  date:{t:"What happened", tp:"The first people walk on the Moon", h:"Starla asks when it happened, or has you put milestones in order.", date:true},
 };
 function feedHTML(){
   const f = FORM[orbType];
@@ -4179,14 +4178,14 @@ const PK_DYK = [
 
 // ---- Snacks: a note you take right here, filed under a galaxy, that goes straight into her quiz ----
 const PK_FORM = {
-  fact:{t:"Question", tp:"What does a lower f-stop do?", b:"Answer", bp:"More light, shallower depth of field"},
-  term:{t:"Word or idea", tp:"Rack focus", b:"What it means", bp:"Shifting focus during a shot"},
-  list:{t:"What the list is about", tp:"Qualities of light", b:"Key points, one per line", bp:"Hardness\nDirection\nColor"},
-  steps:{t:"How to…", tp:"Set up three-point lighting", b:"Steps, one per line, in order", bp:"Key light\nFill light\nBack light"},
-  formula:{t:"Name", tp:"180° shutter rule", b:"Formula, then what it means", bp:"Shutter = 1 ÷ (2 × frame rate)"},
-  person:{t:"Name", tp:"Roger Deakins", b:"Who they are", bp:"Cinematographer of 1917"},
-  think:{t:"Question", tp:"What makes a shot feel lonely?", b:"A way to think about it", bp:"Empty space, a long lens…"},
-  date:{t:"What happened", tp:"The first color feature film", date:true},
+  fact:{t:"Question", tp:"Why do leaves look green?", b:"Answer", bp:"Chlorophyll reflects green light"},
+  term:{t:"Word or idea", tp:"Photosynthesis", b:"What it means", bp:"How plants make food"},
+  list:{t:"What the list is about", tp:"What a plant needs", b:"Key points, one per line", bp:"Light\nWater\nAir"},
+  steps:{t:"How to…", tp:"Wash your hands well", b:"Steps, one per line, in order", bp:"Add soap\nScrub 20 seconds\nRinse and dry"},
+  formula:{t:"Name", tp:"Ohm's law", b:"Formula, then what it means", bp:"V = I × R"},
+  person:{t:"Name", tp:"Florence Nightingale", b:"Who they are", bp:"A founder of modern nursing"},
+  think:{t:"Question", tp:"What makes a good teacher?", b:"A way to think about it", bp:"Patience, clear examples…"},
+  date:{t:"What happened", tp:"The first people walk on the Moon", date:true},
 };
 const PK_KINDS = ["fact","term","list","steps","formula","person","think","date"];
 const pkGal = id => (gById(id) || {}).name || "";
@@ -4478,7 +4477,7 @@ function pkFold(id, label, ico, body){
 }
 function pkDock(p){
   const name = esc(ON()), page = pkOnPage();
-  return `<nav class="pk-dock dockm t-${pkTheme(p)}" aria-label="Pocket Starla menu">
+  return `<nav class="pk-pop t-${pkTheme(p)}" aria-label="Pocket Starla menu">
       <div id="pk-dockp" class="dockp"${pkS.dock ? "" : " hidden"}>
         <div class="dlinks">
           <a class="pk-dk" href="${esc(pkHref())}" data-a="book">${pkIco("book", "pk-i")}<span>Bookmark</span></a>
@@ -4495,7 +4494,6 @@ function pkDock(p){
           <a class="pk-dk" href="${PK_THANKS}" target="_blank" rel="noopener">${pkIco("heart", "pk-i")}<span>Thank Volta</span></a>
         </div>
       </div>
-      <button type="button" class="pk-dk dtog" data-a="dock-toggle" aria-expanded="${pkS.dock}" aria-controls="pk-dockp">${pkIco("menu", "pk-i")}<span>Menu</span>${pkIco(pkS.dock ? "dn" : "up", "pk-i")}</button>
     </nav>`;
 }
 function pocketHTML(draw){
@@ -4534,8 +4532,7 @@ function pocketAsked(){
   if (!m) return null;
   return PK_TABS().some(x => x[0] === m[1]) ? m[1] : "home";
 }
-// The screen takes the height left in the panel, so the keychain and its Menu button fit with nothing to scroll but
-// the screen. On her own page it grows to fill the window, for a small screen that shows only her.
+// The screen takes the height left in the panel, so the keychain fits with nothing to scroll but the screen. On her own page it grows to fill the window, for a small screen that shows only her.
 function pkFit(){
   const box = $("#pk"), body = box && box.closest(".pkp-b"); if (!body || !box.querySelector(".pk-scr")) return;
   const page = pkOnPage(), max = page ? Math.max(290, Math.min(900, innerHeight)) : 290, set = v => box.style.setProperty("--pk-h", v + "px");
@@ -4548,7 +4545,7 @@ function pkFit(){
   pkMore(box);
 }
 function pkMore(box){ const sw = box && box.querySelector(".pk-sw"), sc = sw && sw.querySelector(".pk-scr"); if (!sc) return; sw.classList.toggle("more", sc.scrollTop + sc.clientHeight < sc.scrollHeight - 4); }
-addEventListener("resize", () => pkFit());
+addEventListener("resize", () => { if (!pkS.dock) pkFit(); });      // typing her name in the Menu brings up a keyboard; the keychain stays put
 function pkBook(a, say){
   const url = a.href;
   if (navigator.share) return navigator.share({title:"Pocket Starla", url}).then(() => say("Saved! Pick Add Bookmark there to keep me close."), () => {});
@@ -4563,7 +4560,8 @@ function pkLeave(to){
   if (pkOnPage()) pkPageOff();
   if (!pkPinned()) pocketClose();
   closeSheet();
-  if (to === "build" || to === "about" || to === "home" || to === "classes"){ view = to === "build" ? "guide" : to === "about" ? "orbit" : to === "classes" ? "classes" : "home"; render(); return scrollTo({top:0}); }
+  if (to === "build") return guideSheet();
+  if (to === "about" || to === "home" || to === "classes"){ view = to === "about" ? "orbit" : to === "classes" ? "classes" : "home"; render(); return scrollTo({top:0}); }
   if (to === "acct"){ fileSheet(); const d = $("#x-acct-box"); if (d && !d.open){ d.open = true; d.dispatchEvent(new Event("toggle")); } }
 }
 // ---- Pocket Starla's panel: beside Raeomatic like Amp's, so the rest of the app stays in view and works ----
@@ -4582,8 +4580,9 @@ function pkPanel(){
 function pkTopBar(){
   const bar = $("#pkp-bar"); if (!bar) return; const pin = pkPinned(), n = esc(ON());
   bar.innerHTML = `<h2 class="pkp-t" id="pkp-h" tabindex="-1">Pocket Starla</h2>
-    <button type="button" class="pkp-ic" data-a="pin" aria-pressed="${pin}" aria-label="Keep ${n} open">${pkIco(pin ? "lock" : "unlock", "pk-i")}<span class="pkp-l">${pin ? "Locked open" : "Keep open"}</span></button>
+    <button type="button" class="pkp-ic" data-a="pin" aria-pressed="${pin}" aria-label="Keep ${n} open" title="${pin ? "Locked open" : "Keep open"}">${pkIco(pin ? "lock" : "unlock", "pk-i")}</button>
     <a class="pkp-ic" href="${esc(pkHref())}" data-a="page" aria-label="${n}’s own page">${pkIco("expand", "pk-i")}</a>
+    <button type="button" class="pkp-ic dtog" data-a="dock-toggle" aria-expanded="${pkS.dock}" aria-controls="pk-dockp">${pkIco("menu", "pk-i")}<span>Menu</span></button>
     <button type="button" class="pkp-ic" data-a="close" aria-label="Close ${n}">${pkIco("x", "pk-i")}</button>`;
 }
 function pocketOpen(tab){
@@ -4621,12 +4620,14 @@ function pkMount(card){
       // a new message shows at the top of the screen, so the screen scrolls back up to it
       const sc = box.querySelector(".pk-scr"), said = pkS.msg && pkS.msg !== box.dataset.said, top = keep === "stay" && sc && !said ? sc.scrollTop : 0;
       box.dataset.said = pkS.msg;
-      box.innerHTML = pocketHTML(draw);
+      const mt = (box.querySelector(".dockp") || {}).scrollTop || 0;
+      box.innerHTML = pocketHTML(draw); pkTopBar();
+      if (pkS.dock) box.querySelector(".dockp").scrollTop = mt;
       const e = pkEnter(box, act), k = box.querySelector('[data-k="ent"]');
       if (k) k.setAttribute("aria-label", "Enter: " + e.t);
       if (keep === "stay") box.querySelector(".pk-scr").scrollTop = top;
-      else if (keep){ const f = box.querySelector(keep); if (f) f.focus({preventScroll:true}); }
-      pkFab(); pkUrl(); pkTopBar(); pkFit();
+      else if (keep){ const f = card.querySelector(keep); if (f) f.focus({preventScroll:true}); }
+      pkFab(); pkUrl(); pkFit();
       persistQuiet();
     };
     // the pet's own state (fun, rest, the day's page) is saved without marking the sky as changed for a few drifting meters
@@ -4639,7 +4640,7 @@ function pkMount(card){
       if (a === "build" || a === "classes" || a === "acct") return pkLeave(a);
       if (a === "pat"){ pkS.act = "pat"; const t = PK_DYK[p.dykI++ % PK_DYK.length]; pkBump("fun", 3); pkSay("Did you know? " + t.t); return draw(".petbtn"); }
       if (a === "dyknext"){ p.dykI++; return draw('[data-a="dyknext"]'); }
-      if (a === "dykgo"){ const t = PK_DYK[p.dykI % PK_DYK.length]; if (t.go[0] === "menu"){ pkS.dock = true; return draw("#pk-name"); } if (t.go[1]) pkS.form = {kind:t.go[1]}; return goTab(t.go[0], ".pk-scr"); }
+      if (a === "dykgo"){ const t = PK_DYK[p.dykI % PK_DYK.length]; if (t.go[0] === "menu"){ pkS.dock = true; pkS.sec = "name"; return draw("#pk-name"); } if (t.go[1]) pkS.form = {kind:t.go[1]}; return goTab(t.go[0], ".pk-scr"); }
       if (a === "lights"){ p.lights = p.lights === false; pkSay(p.lights ? "Lights on. Morning already?" : "Lights off. Goodnight!"); return draw('[data-a="lights"]'); }
       if (a === "kind"){ pkRead(); pkS.form.kind = v; return draw(`[data-a="kind"][data-v="${v}"]`); }
       if (a === "feed"){ if (pkFeed()) return draw('[data-a="feed"]'); return; }
@@ -4699,6 +4700,7 @@ function pkMount(card){
     draw();
     box.addEventListener("scroll", () => pkMore(box), true);
     card.addEventListener("click", e => {
+      if (pkS.dock && !e.target.closest(".dockp, .pkp-bar")){ pkS.dock = false; return draw(".dtog"); }      // a tap beside the open Menu puts it away
       if (e.target.closest(".pk-more")) return act("key", "dn");
       const b = e.target.closest("[data-a]"); if (!b || !card.contains(b)) return;
       if (b.tagName === "A") e.preventDefault();

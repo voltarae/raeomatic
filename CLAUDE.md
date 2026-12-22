@@ -22,6 +22,8 @@ It lives at raeomatic.com (DreamHost, uploaded by `.github/workflows/deploy.yml`
   shelf (Build → Constellations, `?constellations`, `?c=<id>`, or a `#cst=` share link). Never put one inside
   `index.html`. The one exception is the example sky (`exampleSky()`), which shows the same goal, galaxies and stars
   as `constellations/registered-nurse.json`: change both together (a test checks).
+- Examples and placeholders are for everyone: everyday skills (first aid, budgeting, Spanish) and the nurse, teacher and
+  electrician Constellations, in plain words. Don't fill them with film terms.
 - Constellations: `readConstellation()` in `index.html` and `tools/constellations.js` read the same format
   (`starmaticConstellation:1`); change both together. In a sky, a Constellation's galaxies get ids
   `cst-<id>-<galaxy>`, stars and snacks get ids hashed from their text, and `S.constellations` lists what was
@@ -63,7 +65,7 @@ It lives at raeomatic.com (DreamHost, uploaded by `.github/workflows/deploy.yml`
   `goal-galaxy-wizard` (localStorage) until the last step, which builds the sky with `wizSky()` and opens it or
   adds it with `mergeSky()`. Galaxies may have optional `start` and `end` dates (`galDates()`); a galaxy without
   dates has no keys for them.
-  Galaxies may also have an optional `group` (`galGroup()`): the constellation they belong to, like "Film". With two
+  Galaxies may also have an optional `group` (`galGroup()`): the constellation they belong to, like "Work". With two
   or more groups the sky shows chips to look at one at a time (kept in `goal-galaxy-view-group`); a galaxy without one
   has no key for it. A Constellation added from the shelf puts its galaxies in a group named after it.
 - Starla can be renamed (`S.orbit.name`, `ON()` in the code). The category "Starla Tutor XP" keeps its name.
@@ -71,7 +73,8 @@ It lives at raeomatic.com (DreamHost, uploaded by `.github/workflows/deploy.yml`
   a virtual pet on the original keychain, in a panel at the side (`#pkp`, like Amp's in Voltamatic) so the rest of the
   game stays in view and works. The panel's bar has a lock (`pkPinned()`, `raeomatic-pocket-locked` in localStorage on
   this device): locked, she stays open on every tab and opens with the game next time, and Escape doesn't close her;
-  Close unlocks. `#pocket` or `#pocket-<screen>` is her own page (`body.pk-page`, `pkPageOn()`): only the keychain,
+  Close unlocks. Opening any page (`openSheet()`, so Build and Save too) closes her when she's unlocked; locked, the page opens
+  to her left (800px and wider; the tabs move over from 1100px). `#pocket` or `#pocket-<screen>` is her own page (`body.pk-page`, `pkPageOn()`): only the keychain,
   filling the window, for a small screen that will show just her; the keys work with nothing focused there, Escape
   never closes it, and her Menu has the way back to Raeomatic. The device is always called Pocket Starla; only the pet takes
   her name (`ON()`), shown on her plate as `NAME · LV n`. Six screens (`PK_TABS`): Home (her meters, a thought bubble of the
@@ -81,8 +84,8 @@ It lives at raeomatic.com (DreamHost, uploaded by `.github/workflows/deploy.yml`
   your own) and My Sky (what's done so far, for this device's sky or, read only, any sky in the player's account).
   Meters: Fuel is her bot fuel (`orbFuel()`); Fun and Rest drift by the hour (`pkRoll()`) and never drop below 8 or block
   play. `S.orbit.pocket` (`color, clear, d, done, all, base, days, last, own, fun, rest, t, lights, dykI`) is cleaned by
-  `pocketFrom()`, which also reads the old `shell, cl` fields. The Menu button stays at the foot of the panel and what it
-  opens lies over the keychain, so the keychain never changes size: Bookmark, then About Pocket Starla, Case (Clear plus
+  `pocketFrom()`, which also reads the old `shell, cl` fields. The Menu button is in the panel's top bar, just left of Close (on her own page the
+  bar shows only Menu), and what it opens lies over the keychain, so the keychain never changes size: Bookmark, then About Pocket Starla, Case (Clear plus
   four colors) and Her name, folding open one at a time (`pkFold()`, `pkS.sec`), then "Starla on GitHub" and "Thank
   Volta" (`PK_THANKS`, the voltarae.com pay page). About says what moves each meter (`pkAboutBody()`); the Starla page
   has the same under "What is Pocket Starla?"
