@@ -2,24 +2,64 @@
   "starmaticLibrary": 1,
   "constellations": [
     {
-      "id": "dit-basics",
-      "title": "DIT basics: keeping camera files safe",
-      "summary": "The first skills of a digital imaging technician: offloading camera cards, proving copies with checksums, backups, reports, and simple looks and dailies.",
-      "by": "Raeomatic example",
-      "emoji": "💾",
+      "id": "registered-nurse",
+      "title": "Become a registered nurse",
+      "summary": "Like helping people? This is the whole road to becoming a nurse: school, costs, science, certificates, the big exam, your first job and looking after yourself. Uses US steps.",
+      "by": "Raeomatic",
+      "emoji": "🩺",
       "color": "Teal",
       "tags": [
-        "film",
-        "camera",
-        "DIT",
-        "data"
+        "nursing",
+        "healthcare",
+        "NCLEX",
+        "career"
       ],
       "version": 1,
       "license": "CC-BY-SA-4.0",
-      "galaxies": 5,
-      "stars": 15,
-      "snacks": 9,
-      "file": "dit-basics.json"
+      "galaxies": 9,
+      "stars": 38,
+      "snacks": 11,
+      "file": "registered-nurse.json"
+    },
+    {
+      "id": "school-teacher",
+      "title": "Become a school teacher",
+      "summary": "Good at explaining things? This is the whole road to your own classroom: your subject, planning lessons, helping every learner, getting licensed and living well. Uses US steps.",
+      "by": "Raeomatic",
+      "emoji": "🍎",
+      "color": "Pink",
+      "tags": [
+        "teaching",
+        "education",
+        "license",
+        "career"
+      ],
+      "version": 1,
+      "license": "CC-BY-SA-4.0",
+      "galaxies": 10,
+      "stars": 38,
+      "snacks": 11,
+      "file": "school-teacher.json"
+    },
+    {
+      "id": "electrician",
+      "title": "Become an electrician",
+      "summary": "Like working with your hands? This is the whole road to a trade that pays you while you learn: safety, math, tools, an apprenticeship and your license. Uses US steps.",
+      "by": "Raeomatic",
+      "emoji": "⚡",
+      "color": "Orange",
+      "tags": [
+        "trades",
+        "electrical",
+        "apprentice",
+        "career"
+      ],
+      "version": 1,
+      "license": "CC-BY-SA-4.0",
+      "galaxies": 10,
+      "stars": 38,
+      "snacks": 11,
+      "file": "electrician.json"
     }
   ]
 }

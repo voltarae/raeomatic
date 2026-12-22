@@ -29,7 +29,7 @@ function check(c, fileName){
   if (!c || typeof c !== "object" || Array.isArray(c)) return ["The file isn't a JSON object."];
   if (c.starmaticConstellation !== 1) say('It needs "starmaticConstellation": 1 at the top.');
   for (const k of Object.keys(c)) if (!TOP.includes(k)) say(`"${k}" isn't something a Constellation has. Remove it (or check the spelling).`);
-  if (typeof c.id !== "string" || !ID.test(c.id) || c.id.length > 60) say('"id" must be lowercase letters, numbers and dashes, like "intro-to-lighting" (60 at most).');
+  if (typeof c.id !== "string" || !ID.test(c.id) || c.id.length > 60) say('"id" must be lowercase letters, numbers and dashes, like "first-aid-basics" (60 at most).');
   else if (fileName && fileName !== c.id + ".json") say(`The file is called ${fileName} but its id is "${c.id}". Name the file ${c.id}.json.`);
   if (!str(c.title, 80)) say('"title" is needed, 80 characters at most.');
   if (!str(c.summary, 300)) say('"summary" is needed: a sentence or two about what you\'ll learn, 300 characters at most.');

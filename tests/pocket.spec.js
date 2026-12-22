@@ -40,7 +40,7 @@ const keyAudit = () => {
   const ek = key("ent"), xk = key("esc"), order = ek.right <= xk.left + 1 && xk.width < ek.width;
   const box = (r) => [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(",");
   return { cross, small, spill: spill.slice(0, 12), apart, inside, order, scr: Math.round(sr.height),
-    wide: document.documentElement.scrollWidth <= innerWidth, fits: R(document.querySelector("#pk .pk-dock .dtog")).bottom + scrollY <= innerHeight + 1,
+    wide: document.documentElement.scrollWidth <= innerWidth, fits: dr.bottom + scrollY <= innerHeight + 1,
     map: { win: innerWidth + "x" + innerHeight, device: box(dr), screen: box(sr), pad: box(pad), enter: box(ek), esc: box(xk) } };
 };
 
@@ -148,13 +148,19 @@ test("The menu sets her case and her name; the device stays Pocket Starla", asyn
   const errs = errorsOf(page);
   await plant(page, SKY);
   await page.locator("#pocket-fab").click();
-  const tog = page.locator("#pk .dtog"), fold = v => page.locator(`#pk .dsec[data-v="${v}"]`);
+  const tog = page.locator("#pkp-bar .dtog"), fold = v => page.locator(`#pk .dsec[data-v="${v}"]`);
   await expect(tog).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator("#pk-dockp")).toBeHidden();
   // the Menu opens over the keychain, which keeps its size
   const before = await page.locator("#pk .pk-device").boundingBox();
+  // it sits in the bar at the top, just left of Close, and nothing is left at the foot
+  expect(await page.locator("#pkp-bar [data-a]").evaluateAll(a => a.map(x => x.dataset.a))).toEqual(["pin", "page", "dock-toggle", "close"]);
+  await expect(page.locator("#pk .dtog")).toHaveCount(0);
+  const pop = async () => { const a = await page.locator("#pk-dockp").boundingBox(), b = await page.locator("#pkp .pkp-b").boundingBox(); return a.y >= b.y && a.y + a.height <= b.y + b.height + 1; };
   await tog.click();
   await expect(tog).toHaveAttribute("aria-expanded", "true");
+  await expect(tog).toBeFocused();
+  for (const v of ["about", "case", "name"]){ await fold(v).click(); expect(await page.locator("#pk .pk-device").boundingBox(), v).toEqual(before); expect(await pop(), v).toBe(true); await fold(v).click(); }
   expect(await page.locator("#pk .pk-device").boundingBox()).toEqual(before);
   // About, Case and Her name fold open one at a time; there's no Home link
   expect(await page.locator("#pk .dsec").evaluateAll(a => a.map(x => x.dataset.v))).toEqual(["about", "case", "name"]);
@@ -241,7 +247,7 @@ test("The Starla page explains Pocket Starla and her meters, and the keys work l
   await expect(page.locator("body")).toHaveClass(/pk-page/);
   await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "mis");
   await expect(page.locator(".wrap")).toBeHidden();
-  await expect(page.locator("#pkp-bar")).toBeHidden();
+  await expect(page.locator("#pkp-bar > :visible")).toHaveText(["Menu"]);       // only her Menu, at the top
   const win = await page.evaluate(() => [innerWidth, innerHeight]), dev = await page.locator("#pk .pk-device").boundingBox();
   expect(dev.height > win[1] * .6, JSON.stringify([win, dev])).toBe(true);
   // the keys work with nothing focused, and Escape never closes her own page
@@ -253,7 +259,7 @@ test("The Starla page explains Pocket Starla and her meters, and the keys work l
   await page.keyboard.press("Escape"); await page.keyboard.press("Escape");
   await expect(page.locator("#pk .pk-mi.sel")).toHaveAttribute("data-v", "home");
   await expect(page.locator("#pkp")).toBeVisible();
-  await page.locator("#pk .dtog").click();
+  await page.locator("#pkp-bar .dtog").click();
   await expect(page.locator('#pk [data-a="book"]')).toHaveAttribute("href", /#pocket$/);
   // her Menu has the way back to Raeomatic
   await page.locator('#pk [data-a="leavepage"]').click();
@@ -283,5 +289,34 @@ test("She can be locked open: she stays on every tab and the next time Raeomatic
   await expect(page.locator("#pkp")).toBeHidden();
   await page.reload();
   await expect(page.locator("#pkp")).toBeHidden();
+  expect(errs).toEqual([]);
+});
+
+test("Build and Save tuck her away when she isn't locked, and open to her left when she is", async ({ page }) => {
+  const errs = errorsOf(page);
+  await page.setViewportSize({ width: 1180, height: 820 });
+  await plant(page, SKY);
+  const pkp = page.locator("#pkp"), sheet = page.locator("#sheet"), card = page.locator("#sheet .sheet-card");
+  for (const v of ["guide", "file"]){
+    await page.locator("#pocket-fab").click();
+    await page.locator(`.views [data-view="${v}"]`).click();
+    await expect(card).toBeVisible();
+    await expect(pkp).toBeHidden();
+    await expect(page.locator("#pocket-fab")).toBeVisible();
+    await expect(page.locator("#sheet-h")).toBeFocused();
+    await page.locator("#sheet .back").click();
+  }
+  await page.locator("#pocket-fab").click();
+  await page.locator('#pkp [data-a="pin"]').click();
+  for (const width of [1366, 1180, 1024, 820]) for (const v of ["guide", "file"]){
+    await page.setViewportSize({ width, height: 820 });
+    await page.locator(`.views [data-view="${v}"]`).click();
+    await expect(pkp).toBeVisible();
+    const s = await card.boundingBox(), p = await pkp.boundingBox();
+    expect(s.x >= 0 && s.x + s.width <= p.x, `${v} at ${width}: ${JSON.stringify([s, p])}`).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${v} at ${width}`).toBe(true);
+    await page.locator("#sheet .back").click();
+  }
+  await expect(sheet).toBeHidden();
   expect(errs).toEqual([]);
 });

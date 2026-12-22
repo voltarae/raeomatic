@@ -1,0 +1,262 @@
+{
+  "starmaticConstellation": 1,
+  "id": "electrician",
+  "title": "Become an electrician",
+  "summary": "Like working with your hands? This is the whole road to a trade that pays you while you learn: safety, math, tools, an apprenticeship and your license. Uses US steps.",
+  "by": "Raeomatic",
+  "link": "https://github.com/voltarae/raeomatic",
+  "license": "CC-BY-SA-4.0",
+  "version": 1,
+  "emoji": "⚡",
+  "color": "Orange",
+  "tags": [
+    "trades",
+    "electrical",
+    "apprentice",
+    "career"
+  ],
+  "goal": {
+    "title": "Licensed journey-level electrician",
+    "why": "You earn while you learn, and everything from homes to hospitals runs on this work."
+  },
+  "galaxies": [
+    {
+      "id": "start",
+      "name": "Get ready",
+      "emoji": "🧭",
+      "color": "Teal",
+      "target": 15,
+      "after": null,
+      "stars": [
+        "Finish a high school diploma or equivalent",
+        "Compare union, non-union and trade school routes",
+        "Get a driver's license and a reliable way to job sites",
+        "Check your color vision, since wires are identified by color"
+      ]
+    },
+    {
+      "id": "math",
+      "name": "Trade math",
+      "emoji": "📐",
+      "color": "Blue",
+      "target": 25,
+      "after": null,
+      "stars": [
+        "Work with fractions, decimals and basic algebra without a phone",
+        "Solve for volts, amps or ohms with Ohm's law",
+        "Measure and mark a conduit bend"
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "Safety & certs",
+      "emoji": "🦺",
+      "color": "Orange",
+      "target": 30,
+      "after": {
+        "galaxy": "start",
+        "level": 3
+      },
+      "stars": [
+        "Earn an OSHA 10-hour construction card",
+        "Earn a First Aid and CPR card",
+        "Explain each step of lockout/tagout",
+        "Choose protective gear for the job",
+        "Set up and climb a ladder safely"
+      ]
+    },
+    {
+      "id": "theory",
+      "name": "Circuits",
+      "emoji": "⚡",
+      "color": "Violet",
+      "target": 35,
+      "after": {
+        "galaxy": "math",
+        "level": 5
+      },
+      "stars": [
+        "Explain the difference between series and parallel circuits",
+        "Explain what grounding and bonding each do",
+        "Describe how breakers, GFCIs and AFCIs protect people and buildings"
+      ]
+    },
+    {
+      "id": "apprentice",
+      "name": "Apprenticeship",
+      "emoji": "🛠️",
+      "color": "Teal",
+      "target": 45,
+      "after": {
+        "galaxy": "safety",
+        "level": 5
+      },
+      "stars": [
+        "Apply to a registered apprenticeship",
+        "Pass the aptitude test and interview",
+        "Log your paid work hours and classroom hours",
+        "Learn a task from a journey-level electrician and repeat it without help"
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Tools & wiring",
+      "emoji": "🔌",
+      "color": "Pink",
+      "target": 40,
+      "after": {
+        "galaxy": "apprentice",
+        "level": 5
+      },
+      "stars": [
+        "Name and care for the basic hand tools",
+        "Use a multimeter correctly with a supervisor",
+        "Wire a practice board with the power disconnected",
+        "Bend and install conduit to a plan",
+        "Troubleshoot a dead circuit step by step under supervision"
+      ]
+    },
+    {
+      "id": "code",
+      "name": "Code & plans",
+      "emoji": "📘",
+      "color": "Blue",
+      "target": 35,
+      "after": {
+        "galaxy": "theory",
+        "level": 5
+      },
+      "stars": [
+        "Find an answer in the National Electrical Code",
+        "Read a blueprint and an electrical symbol list",
+        "Explain when a job needs a permit and an inspection"
+      ]
+    },
+    {
+      "id": "people",
+      "name": "On the job",
+      "emoji": "🤝",
+      "color": "Pink",
+      "target": 25,
+      "after": {
+        "galaxy": "start",
+        "level": 5
+      },
+      "stars": [
+        "Show up early, ready and with your tools",
+        "Explain a problem to a customer without jargon",
+        "Stop work and speak up when something is unsafe"
+      ]
+    },
+    {
+      "id": "life",
+      "name": "Life skills",
+      "emoji": "🌱",
+      "color": "Green",
+      "target": 25,
+      "after": null,
+      "stars": [
+        "Build a budget for tools, boots and slow seasons",
+        "Protect your back, knees and hearing",
+        "Read a pay stub, benefits and a retirement plan"
+      ]
+    },
+    {
+      "id": "license",
+      "name": "License",
+      "emoji": "📜",
+      "color": "Orange",
+      "target": 30,
+      "after": {
+        "galaxy": "code",
+        "level": 8
+      },
+      "stars": [
+        "Look up the hours and exam your state or city requires",
+        "Pass a timed practice exam using the code book",
+        "Pass the exam and receive your license",
+        "Track renewal dates and code update classes",
+        "Compare next steps: specialist, master electrician or your own business"
+      ]
+    }
+  ],
+  "snacks": [
+    {
+      "galaxy": "start",
+      "type": "fact",
+      "title": "How many electrician openings are there in the US each year?",
+      "body": "About 72,700 a year on average from 2025 to 2035.",
+      "note": "US Bureau of Labor Statistics"
+    },
+    {
+      "galaxy": "apprentice",
+      "type": "fact",
+      "title": "How long is a typical electrical apprenticeship?",
+      "body": "Four or five years, with about 2,000 hours of paid training on the job each year.",
+      "note": "US Bureau of Labor Statistics"
+    },
+    {
+      "galaxy": "math",
+      "type": "formula",
+      "title": "Ohm's law",
+      "body": "V = I × R",
+      "note": "Volts = amps × ohms"
+    },
+    {
+      "galaxy": "math",
+      "type": "formula",
+      "title": "Electric power",
+      "body": "P = V × I",
+      "note": "Watts = volts × amps, for simple loads"
+    },
+    {
+      "galaxy": "safety",
+      "type": "term",
+      "title": "Lockout/tagout",
+      "body": "Shutting off a power source, locking it and tagging it so no one can turn it back on while people work."
+    },
+    {
+      "galaxy": "safety",
+      "type": "fact",
+      "title": "Is a switched-off circuit safe to touch?",
+      "body": "Not until it is locked out and a qualified person has tested that it is dead, with a tester they have just proved works."
+    },
+    {
+      "galaxy": "theory",
+      "type": "term",
+      "title": "GFCI",
+      "body": "Ground-fault circuit interrupter: cuts power fast when current leaks, to protect people from shock."
+    },
+    {
+      "galaxy": "theory",
+      "type": "term",
+      "title": "AFCI",
+      "body": "Arc-fault circuit interrupter: cuts power when it senses dangerous arcing, to help prevent fires."
+    },
+    {
+      "galaxy": "code",
+      "type": "term",
+      "title": "NEC",
+      "body": "The National Electrical Code, also called NFPA 70. It is updated every three years, and each place decides which edition it uses."
+    },
+    {
+      "galaxy": "people",
+      "type": "think",
+      "title": "Your boss asks you to skip a safety step to save time. What do you say?",
+      "body": "Say plainly that you will do the job once it is safe, name the step, and offer the quickest safe way."
+    },
+    {
+      "galaxy": "life",
+      "type": "list",
+      "title": "Things to protect on every job",
+      "items": [
+        "Eyes",
+        "Ears",
+        "Hands",
+        "Back",
+        "Knees",
+        "Lungs"
+      ]
+    }
+  ]
+}

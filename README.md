@@ -1,6 +1,6 @@
 # Raeomatic
 
-A learning game by [Volta Rae](https://voltarae.com). Set a goal, like *Cinematographer*. Every skill on the way is a galaxy in your sky. Your classes and the hours you study earn XP that lights up its stars, and every galaxy that levels up raises your own level, the way skills level you up in Skyrim.
+A learning game by [Volta Rae](https://voltarae.com). Set a goal, like *Registered nurse*. Every skill on the way is a galaxy in your sky. Your classes and the hours you study earn XP that lights up its stars, and every galaxy that levels up raises your own level, the way skills level you up in Skyrim.
 
 Raeomatic was called Goal Galaxy. Goal Galaxy (and Syllabus Quest) files open in it as they are.
 
@@ -10,7 +10,7 @@ Raeomatic was called Goal Galaxy. Goal Galaxy (and Syllabus Quest) files open in
 
 - **Goal**: what you're working toward. It shines at the top of your sky.
 - **Moving around**: a big sky scrolls inside its box. Swipe it, drag it with a mouse, or tap it and use the arrow keys. **＋** and **－** zoom (or pinch a trackpad, or press + and −), and **Whole sky** fits all of it in view. Your zoom is kept on that device.
-- **Galaxies**: the skills your goal needs (Camera, Lighting, Color…), each with a target level from 1 to 100. A galaxy can open only after another reaches a level, so learning in one area unlocks the next.
+- **Galaxies**: the skills your goal needs (First aid, Budgeting, Spanish…), each with a target level from 1 to 100. A galaxy can open only after another reaches a level, so learning in one area unlocks the next.
 - **Stars**: the learning outcomes in a galaxy. They glow as XP reaches them; tap *I've got this* when you've mastered one.
 - **Classes** (the old *Syllabus Quest*): paste a syllabus and every assignment, quiz and exam becomes a quest, and its learning outcomes become stars. A class at 100% earns 1,000 XP, shared by the galaxies it feeds.
 - **Study log**: self-study (20 XP an hour), workshops (30 XP an hour), certificates (250 XP more).
@@ -40,7 +40,7 @@ Snacks and Starla are saved in your sky, so they're in your backups and your Rae
 Tap **Set up my sky** (on the example sky), **Set it up with Starla** (on an empty sky) or **Build → Step by step with Starla**. Starla walks you through it, one page per step, with her tips at the top of each:
 
 1. **Who it's for.** *I'm teaching* builds a sky for a class or course: each unit is a galaxy, each learning outcome a star. *I'm learning* plans the skills for a goal, or turns a syllabus into a plan with due dates.
-2. **Syllabus** (optional). Paste a syllabus, course outline or unit plan. Starla finds the units ("Unit 2: Lighting (Feb 2 – Feb 20)", "Module 3, Weeks 7-9"), the learning outcomes, the graded work with dates and points, and the grade breakdown.
+2. **Syllabus** (optional). Paste a syllabus, course outline or unit plan. Starla finds the units ("Unit 2: Plants (Feb 2 – Feb 20)", "Module 3, Weeks 7-9"), the learning outcomes, the graded work with dates and points, and the grade breakdown.
 3. **Goal.** The course name and what students can do by the end, or your own goal and why it matters.
 4. **Galaxies.** One per unit or skill, in order, with optional start and end dates.
 5. **Stars.** What you'll be able to do in each galaxy, one per line. Outcomes from the syllabus go where their words match; the rest you place with one tap.
