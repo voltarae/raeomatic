@@ -1,6 +1,6 @@
 # Raeomatic
 
-A learning game by [Volta Rae](https://voltarae.com). Set a goal, like *Cinematographer*. Every skill on the way is a galaxy in your sky. Your classes and the hours you study earn XP that lights up its stars, and every galaxy that levels up raises your own level, the way skills level you up in Skyrim.
+A learning game by [Volta Rae](https://voltarae.com). Set a goal, like *Registered nurse*. Every skill on the way is a galaxy in your sky. Your classes and the hours you study earn XP that lights up its stars, and every galaxy that levels up raises your own level, the way skills level you up in Skyrim.
 
 Raeomatic was called Goal Galaxy. Goal Galaxy (and Syllabus Quest) files open in it as they are.
 

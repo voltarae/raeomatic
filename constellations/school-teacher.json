@@ -1,0 +1,264 @@
+{
+  "starmaticConstellation": 1,
+  "id": "school-teacher",
+  "title": "Become a school teacher",
+  "summary": "From first classroom hours to a license and a first job: your subject, lesson planning, running a room, supporting every learner, and life skills. Built on US public school steps; check your own state's or country's rules.",
+  "by": "Raeomatic",
+  "link": "https://github.com/voltarae/raeomatic",
+  "license": "CC-BY-SA-4.0",
+  "version": 1,
+  "emoji": "🍎",
+  "color": "Pink",
+  "tags": [
+    "teaching",
+    "education",
+    "license",
+    "career"
+  ],
+  "goal": {
+    "title": "Licensed school teacher",
+    "why": "The world needs tens of millions more teachers, and one good one can change a life."
+  },
+  "galaxies": [
+    {
+      "id": "path",
+      "name": "Pick your path",
+      "emoji": "🧭",
+      "color": "Teal",
+      "target": 20,
+      "after": null,
+      "stars": [
+        "Choose a grade level and subject after watching real classes",
+        "Compare degree, post-graduate and alternative license routes",
+        "Check that a program leads to a license in your state",
+        "Look up scholarships and loan forgiveness for teachers"
+      ]
+    },
+    {
+      "id": "subject",
+      "name": "Your subject",
+      "emoji": "📚",
+      "color": "Blue",
+      "target": 35,
+      "after": null,
+      "stars": [
+        "Explain a hard idea from your subject in three different ways",
+        "Name the mistakes learners often make and why they make them",
+        "Read your state's standards for one grade and subject"
+      ]
+    },
+    {
+      "id": "clear",
+      "name": "Certs & checks",
+      "emoji": "🪪",
+      "color": "Orange",
+      "target": 15,
+      "after": {
+        "galaxy": "path",
+        "level": 3
+      },
+      "stars": [
+        "Pass the fingerprint and background check",
+        "Earn a First Aid and CPR card",
+        "Complete mandated reporter training",
+        "Explain how to keep student records private under FERPA"
+      ]
+    },
+    {
+      "id": "lessons",
+      "name": "Lessons",
+      "emoji": "📝",
+      "color": "Violet",
+      "target": 35,
+      "after": {
+        "galaxy": "subject",
+        "level": 5
+      },
+      "stars": [
+        "Write a clear goal students can show they reached",
+        "Plan a lesson with a start, practice and a check at the end",
+        "Adjust the next lesson using what students got wrong",
+        "Use technology and AI tools responsibly in a lesson"
+      ]
+    },
+    {
+      "id": "room",
+      "name": "Classroom",
+      "emoji": "🏫",
+      "color": "Pink",
+      "target": 35,
+      "after": {
+        "galaxy": "clear",
+        "level": 3
+      },
+      "stars": [
+        "Teach and practice routines in the first week",
+        "Calm a disruption without shaming a student",
+        "Learn every name and how to say it",
+        "Set up a room where everyone can see, hear and move"
+      ]
+    },
+    {
+      "id": "every",
+      "name": "Every learner",
+      "emoji": "🌈",
+      "color": "Green",
+      "target": 30,
+      "after": {
+        "galaxy": "lessons",
+        "level": 5
+      },
+      "stars": [
+        "Follow an IEP or 504 plan in a real lesson",
+        "Support a student who is learning English",
+        "Offer more than one way to take part",
+        "Notice when a student needs help outside the classroom and tell the right person"
+      ]
+    },
+    {
+      "id": "people",
+      "name": "Family & team",
+      "emoji": "🤝",
+      "color": "Teal",
+      "target": 25,
+      "after": {
+        "galaxy": "path",
+        "level": 5
+      },
+      "stars": [
+        "Start a family relationship with good news",
+        "Lead a parent conference about a hard topic",
+        "Ask a mentor to watch you teach and use the feedback"
+      ]
+    },
+    {
+      "id": "life",
+      "name": "Life skills",
+      "emoji": "🌱",
+      "color": "Green",
+      "target": 25,
+      "after": null,
+      "stars": [
+        "Build a budget for unpaid student teaching and exam fees",
+        "Protect your voice, sleep and energy during the school year",
+        "Set a stopping time for grading and email",
+        "Speak comfortably in front of a group"
+      ]
+    },
+    {
+      "id": "license",
+      "name": "Licensing",
+      "emoji": "📜",
+      "color": "Orange",
+      "target": 30,
+      "after": {
+        "galaxy": "room",
+        "level": 8
+      },
+      "stars": [
+        "Complete student teaching with a mentor teacher",
+        "Pass the exams your state requires",
+        "Apply for your teaching license"
+      ]
+    },
+    {
+      "id": "job",
+      "name": "First job",
+      "emoji": "🍎",
+      "color": "Blue",
+      "target": 25,
+      "after": {
+        "galaxy": "license",
+        "level": 5
+      },
+      "stars": [
+        "Build a portfolio with lessons and student growth",
+        "Teach a sample lesson in an interview",
+        "Read a contract: salary schedule, benefits and retirement",
+        "Make a first-month plan",
+        "Track license renewal and training hours"
+      ]
+    }
+  ],
+  "snacks": [
+    {
+      "galaxy": "path",
+      "type": "fact",
+      "title": "How many more teachers does the world need by 2030?",
+      "body": "About 44 million for primary and secondary schools.",
+      "note": "UNESCO Global Report on Teachers, 2024"
+    },
+    {
+      "galaxy": "path",
+      "type": "fact",
+      "title": "How many US high school teacher openings are there each year?",
+      "body": "About 63,500 a year on average from 2025 to 2035, mostly to replace people who leave.",
+      "note": "US Bureau of Labor Statistics"
+    },
+    {
+      "galaxy": "clear",
+      "type": "term",
+      "title": "Mandated reporter",
+      "body": "Someone the law requires to report suspected child abuse or neglect. Teachers are mandated reporters across the US."
+    },
+    {
+      "galaxy": "clear",
+      "type": "term",
+      "title": "FERPA",
+      "body": "The US law that protects the privacy of student education records."
+    },
+    {
+      "galaxy": "every",
+      "type": "term",
+      "title": "IEP",
+      "body": "Individualized Education Program: the written plan for a student who gets special education services."
+    },
+    {
+      "galaxy": "every",
+      "type": "term",
+      "title": "504 plan",
+      "body": "A plan of accommodations that gives a student with a disability equal access to school."
+    },
+    {
+      "galaxy": "lessons",
+      "type": "term",
+      "title": "Formative assessment",
+      "body": "A quick check during learning that shows what to teach next, like an exit ticket."
+    },
+    {
+      "galaxy": "lessons",
+      "type": "steps",
+      "title": "Gradual release",
+      "items": [
+        "I do: the teacher shows it",
+        "We do: the class tries it together",
+        "You do: students try it on their own"
+      ]
+    },
+    {
+      "galaxy": "room",
+      "type": "term",
+      "title": "Wait time",
+      "body": "A pause of three seconds or more after a question, so more students have time to think."
+    },
+    {
+      "galaxy": "people",
+      "type": "think",
+      "title": "A parent is upset about a grade. What do you do first?",
+      "body": "Listen fully, then look at the student's work together and agree on one next step."
+    },
+    {
+      "galaxy": "life",
+      "type": "list",
+      "title": "Costs to plan for before your first paycheck",
+      "items": [
+        "Tuition",
+        "Exam fees",
+        "License fee",
+        "Background check",
+        "Rides to your placement",
+        "Clothes and supplies"
+      ]
+    }
+  ]
+}

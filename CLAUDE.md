@@ -20,7 +20,8 @@ It lives at raeomatic.com (DreamHost, uploaded by `.github/workflows/deploy.yml`
 - Goals are build-your-own. Don't add preset skies to the game. Shared learning maps are Constellations:
   files in `constellations/`, listed in `constellations/index.json` and fetched only when a player opens the
   shelf (Build → Constellations, `?constellations`, `?c=<id>`, or a `#cst=` share link). Never put one inside
-  `index.html`.
+  `index.html`. The one exception is the example sky (`exampleSky()`), which shows the same goal, galaxies and stars
+  as `constellations/registered-nurse.json`: change both together (a test checks).
 - Constellations: `readConstellation()` in `index.html` and `tools/constellations.js` read the same format
   (`starmaticConstellation:1`); change both together. In a sky, a Constellation's galaxies get ids
   `cst-<id>-<galaxy>`, stars and snacks get ids hashed from their text, and `S.constellations` lists what was

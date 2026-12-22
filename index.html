@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Raeomatic</title>
-<meta name="description" content="Set a goal, like Cinematographer. Every class you take and every hour you study earns XP that lights up the galaxies of skills on your way there.">
+<meta name="description" content="Set a goal, like Registered nurse. Every class you take and every hour you study earns XP that lights up the galaxies of skills on your way there.">
 <meta property="og:title" content="Raeomatic">
 <meta property="og:description" content="Set a goal. Light up the galaxies of skills on your way there.">
 <meta property="og:type" content="website">
@@ -885,7 +885,7 @@ body.pk-page #pk .pk-dock.dockm{background:transparent;margin:.2rem 0 0;padding:
     <div class="hero-text">
       <p class="kick">🎮 A learning game · by Volta Rae</p>
       <h1><span>Rae-o-matic</span></h1>
-      <p class="lede">Set a goal, like Cinematographer. Every skill on the way is a galaxy. Your classes and the hours you study earn XP that lights up its stars, and each galaxy that levels up raises your own level.</p>
+      <p class="lede">Set a goal, like Registered nurse. Every skill on the way is a galaxy. Your classes and the hours you study earn XP that lights up its stars, and each galaxy that levels up raises your own level.</p>
     </div>
     <div class="scene" id="scene" aria-hidden="true"></div>
   </div>
@@ -1269,7 +1269,7 @@ function courseSheet(c){
 // Raeomatic: the sky of skills
 // =====================================================================
 // How it plays (like Skyrim's skills):
-// - Your GOAL (say, Cinematographer) sits at the top of the sky.
+// - Your GOAL (say, Registered nurse) sits at the top of the sky.
 // - Each skill on the way is a GALAXY with a target level (1 to 100).
 // - Learning earns XP in a galaxy: graded class work (a whole class at 100% = 1,000 XP, split across
 //   the galaxies the class feeds) and logged study (self-study, workshops, certificates).
@@ -1428,56 +1428,72 @@ function ensureOwn(then){
 }
 
 // ---------------- Example sky (until you start your own) ----------------
+// The same goal, galaxies and stars as constellations/registered-nurse.json (a test keeps them matching), plus a
+// made-up class, study log and snacks so there's progress to look at. It's kept in memory only, never saved.
 function exampleSky(){
   const y = new Date().getFullYear();
-  const O = (text, mastered=false) => ({id:newId(), text, mastered, from:"example"});
-  const cam = {id:"g-cam", name:"Camera", emoji:"🎥", color:"Teal", target:60, after:null,
-    outcomes:[O("Build and balance a camera package"), O("Set exposure with the exposure triangle", true), O("Pull focus on a moving subject")]};
-  const light = {id:"g-light", name:"Lighting", emoji:"💡", color:"Blue", target:60, after:null,
-    outcomes:[O("Light a subject with three-point lighting"), O("Shape light with flags and diffusion"), O("Balance color temperatures")]};
-  const comp = {id:"g-comp", name:"Composition", emoji:"🖼️", color:"Pink", target:50, after:{id:"g-cam", level:8},
-    outcomes:[O("Frame shots with lines, thirds and depth"), O("Plan coverage for a scene")]};
-  const color = {id:"g-color", name:"Color", emoji:"🎨", color:"Violet", target:40, after:{id:"g-light", level:15},
-    outcomes:[O("Read a waveform and a vectorscope"), O("Build a look with a LUT")]};
-  const set = {id:"g-set", name:"Set Life", emoji:"🎬", color:"Orange", target:40, after:null,
-    outcomes:[O("Follow set etiquette and the call sheet"), O("Work safely around grip and electric")]};
+  const G = (id, name, emoji, color, target, after, stars) => ({id:"g-" + id, name, emoji, color, target, after, outcomes:stars.map(text => ({id:newId(), text, mastered:false, from:"example"}))});
+  const galaxies = [
+    G("school", "School plan", "🎓", "Teal", 20, null,
+      ["Compare associate, bachelor's and accelerated programs by cost, time and NCLEX pass rate","Check that a program is approved by the state board of nursing","Finish the prerequisite classes your program asks for","Apply for financial aid and scholarships before the deadlines"]),
+    G("science", "Body science", "🫀", "Pink", 30, null,
+      ["Explain how the heart, lungs and kidneys work together","Describe how infections spread and how to break the chain","Use medical terms and abbreviations correctly","Explain a common condition in words a patient would understand"]),
+    G("clear", "Certs & checks", "🪪", "Orange", 15, {id:"g-school", level:3},
+      ["Earn a Basic Life Support (BLS) card for healthcare providers","Gather vaccine records and health forms for clinicals","Complete the background check and drug screen your program asks for","Explain how to keep patient information private under HIPAA"]),
+    G("bedside", "Bedside skills", "🩺", "Blue", 40, {id:"g-science", level:5},
+      ["Clean your hands and put on protective gear in the right order","Take and record a full set of vital signs","Do a head-to-toe assessment","Move a patient safely without hurting your back","Chart care clearly and on time"]),
+    G("meds", "Medications", "💊", "Violet", 35, {id:"g-bedside", level:5},
+      ["Solve dosage problems and double-check the math","Check the rights of medication administration every time","Teach a patient what a medicine is for and what to watch for","Report a medication error or near miss honestly and right away"]),
+    G("people", "People skills", "💬", "Pink", 25, {id:"g-clear", level:3},
+      ["Listen to a worried patient without rushing to fix it","Hand off a patient using SBAR","Work with an interpreter instead of a family member","Speak up when something looks unsafe"]),
+    G("life", "Life skills", "🌙", "Green", 25, null,
+      ["Build a budget that covers school, exam and license fees","Keep a sleep routine that works with night shifts","Plan childcare, rides and meals for 12-hour days","Name the signs of burnout and who you would call for support"]),
+    G("license", "NCLEX", "📜", "Orange", 30, {id:"g-bedside", level:10},
+      ["Apply to your state board and register for the NCLEX-RN","Follow a study plan with timed practice questions","Explain the reasoning behind right and wrong practice answers","Pass the NCLEX-RN and receive your license"]),
+    G("job", "First job", "🏥", "Blue", 25, {id:"g-license", level:5},
+      ["Write a nursing resume that shows your clinical hours","Practice interview answers with real stories","Compare offers by orientation length, staffing, pay and benefits","Finish orientation or a nurse residency","Track license renewal dates and continuing education"]),
+  ];
+  const star = (g, i) => galaxies.find(x => x.id === "g-" + g).outcomes[i];
+  star("school", 1).mastered = star("clear", 0).mastered = star("science", 2).mastered = true;
   const q = (title, cat, md, max, score=null, done=false, outcome=null) => ({id:newId(), title, cat, due:`${y}-${md}`, max, score, done: done || score!=null, extra:false, outcome});
-  const course = {id:"example-course", name:"Intro to Cinematography", code:"FILM 101", instructor:"Example instructor", term:"Fall",
-    galaxies:["g-cam","g-light"],
-    categories:[{name:"Shooting assignments",weight:40},{name:"Quizzes",weight:15},{name:"Participation",weight:10},{name:"Midterm",weight:15},{name:"Final project",weight:20}],
+  const course = {id:"example-course", name:"Fundamentals of Nursing", code:"NURS 101", instructor:"Example instructor", term:"Fall",
+    galaxies:["g-science","g-bedside"],
+    categories:[{name:"Skills labs",weight:40},{name:"Quizzes",weight:15},{name:"Participation",weight:10},{name:"Midterm",weight:15},{name:"Final",weight:20}],
     quests:[
-      q("Exposure triangle exercise","Shooting assignments","09-08",50,48,false,cam.outcomes[1].id),
-      q("Quiz 1: Camera parts","Quizzes","09-10",20,20,false,cam.outcomes[0].id),
-      q("Lighting a single subject","Shooting assignments","09-22",50,50,false,light.outcomes[0].id),
-      q("Quiz 2: Lenses","Quizzes","09-24",20,17),
+      q("Skills lab: hand hygiene and gloves","Skills labs","09-08",50,48,false,star("bedside", 0).id),
+      q("Quiz 1: Medical terms","Quizzes","09-10",20,20,false,star("science", 2).id),
+      q("Skills lab: vital signs","Skills labs","09-22",50,50,false,star("bedside", 1).id),
+      q("Quiz 2: Infection control","Quizzes","09-24",20,17,false,star("science", 1).id),
       q("Participation, first half","Participation","10-15",50,50),
       q("Midterm exam","Midterm","10-20",100,91),
-      q("Three-point lighting scene","Shooting assignments","10-27",50,null,true,light.outcomes[0].id),
-      q("Quiz 3: Composition","Quizzes","11-05",20),
-      q("Camera movement study","Shooting assignments","11-12",50,null,false,cam.outcomes[2].id),
-      q("Quiz 4: Color temperature","Quizzes","11-19",20,null,false,light.outcomes[2].id),
-      q("Night exterior scene","Shooting assignments","12-01",50),
+      q("Skills lab: safe patient moves","Skills labs","10-27",50,null,true,star("bedside", 3).id),
+      q("Quiz 3: Heart, lungs and kidneys","Quizzes","11-05",20,null,false,star("science", 0).id),
+      q("Charting practice","Skills labs","11-12",50,null,false,star("bedside", 4).id),
+      q("Quiz 4: Teaching a patient","Quizzes","11-19",20,null,false,star("science", 3).id),
+      q("Skills lab: head-to-toe assessment","Skills labs","12-01",50,null,false,star("bedside", 2).id),
       q("Participation, second half","Participation","12-10",50),
-      q("Final project: 3-minute short","Final project","12-14",100),
+      q("Final: care of a practice patient","Final","12-14",100),
     ]};
   const study = [
-    {id:newId(), title:"Lighting tutorials: soft vs. hard light", date:`${y}-10-02`, kind:"study", hours:3, galaxy:"g-light", outcome:light.outcomes[1].id, note:""},
-    {id:newId(), title:"Grip & electric safety workshop", date:`${y}-10-18`, kind:"workshop", hours:4, galaxy:"g-set", outcome:set.outcomes[1].id, note:""},
-    {id:newId(), title:"Shot breakdowns of favorite films", date:`${y}-11-01`, kind:"study", hours:2, galaxy:"g-comp", outcome:null, note:""},
+    {id:newId(), title:"Basic Life Support (BLS) class", date:`${y}-09-05`, kind:"workshop", hours:4, galaxy:"g-clear", outcome:star("clear", 0).id, note:""},
+    {id:newId(), title:"Compared three nursing programs", date:`${y}-10-02`, kind:"study", hours:3, galaxy:"g-school", outcome:star("school", 0).id, note:""},
+    {id:newId(), title:"Made a school-year budget", date:`${y}-11-01`, kind:"study", hours:2, galaxy:"g-life", outcome:star("life", 0).id, note:""},
   ];
-  const sn = (type, galaxy, title, more) => ({id:newId(), type, galaxy, title, box:0, made:todayISO(), ...more});
+  const sn = (type, galaxy, title, more) => ({id:newId(), type, galaxy:"g-" + galaxy, title, box:0, made:todayISO(), ...more});
   const snacks = [
-    sn("term","g-cam","Rack focus",{body:"Shifting focus from one subject to another during a shot"}),
-    sn("fact","g-cam","What does a lower f-stop do?",{body:"Opens the aperture: more light and a shallower depth of field"}),
-    sn("fact","g-light","What does diffusion do to light?",{body:"Spreads it out, so it's softer with gentler shadows"}),
-    sn("term","g-light","Color temperature",{body:"How warm or cool a light is, in Kelvin: daylight is about 5600K, tungsten about 3200K"}),
-    sn("steps","g-light","Set up three-point lighting",{items:["Place the key light about 45° to one side","Add a softer fill light on the other side","Put a back light behind the subject"]}),
-    sn("list","g-comp","Ways to show depth in a frame",{items:["Leading lines","Foreground objects","Overlapping subjects","Light and shadow"]}),
-    sn("formula","g-cam","180° shutter rule",{body:"Shutter = 1 ÷ (2 × frame rate)", note:"At 24 fps, that's a shutter of 1/48"}),
-    sn("person","g-color","Roger Deakins",{body:"Cinematographer of Blade Runner 2049 and 1917"}),
-    sn("date","g-set","The Lumière brothers show films to a paying audience",{date:"1895-12-28"}),
+    sn("fact", "school", "How many RN openings are there in the US each year?", {"body":"About 180,800 a year on average from 2025 to 2035.","note":"US Bureau of Labor Statistics"}),
+    sn("fact", "school", "How short of health workers could the world be by 2030?", {"body":"About 11 million.","note":"World Health Organization projection"}),
+    sn("list", "school", "Ways to become an RN", {"items":["Associate degree in nursing","Bachelor's degree in nursing","Diploma from an approved program"]}),
+    sn("term", "clear", "BLS", {"body":"Basic Life Support: CPR, using an AED and clearing a blocked airway, taught for healthcare providers."}),
+    sn("term", "clear", "HIPAA", {"body":"The US law that protects the privacy of people's health information."}),
+    sn("list", "science", "The chain of infection", {"items":["Germ","Reservoir","Way out","Way it travels","Way in","Person who can catch it"]}),
+    sn("list", "people", "SBAR", {"items":["Situation","Background","Assessment","Recommendation"]}),
+    sn("list", "meds", "Five rights of medication administration", {"items":["Right patient","Right drug","Right dose","Right route","Right time"],"note":"Many schools teach more than five"}),
+    sn("fact", "license", "How long is the NCLEX-RN?", {"body":"85 to 150 questions, with up to five hours.","note":"NCLEX Candidate Bulletin, April 2026"}),
+    sn("person", "people", "Florence Nightingale", {"body":"A founder of modern nursing who used statistics to argue for cleaner hospitals."}),
+    sn("think", "life", "What would keep you steady after a hard shift?", {"body":"Think of one person, one habit and one place that help you recover, and plan them before you need them."}),
   ];
-  return {v:1, example:true, goal:{title:"Cinematographer", why:"Example goal: start your own sky to set yours."}, galaxies:[cam, light, comp, color, set], courses:[course], study, snacks,
+  return {v:1, example:true, goal:{title:"Registered nurse", why:"Example goal: start your own sky to set yours."}, galaxies, courses:[course], study, snacks,
     orbit:{...orbitBlank(), xp:30, fuel:45}};
 }
 
@@ -1503,7 +1519,7 @@ function render(daily){
 
 // ---------------- Home: the header, your goal, Starla, your galaxies and how it plays ----------------
 const emptySky = () => `<div class="empty"><h3>🌌 Your sky is empty</h3>
-      <p style="margin:0">Add a galaxy for each skill your goal needs. For a cinematographer that could be Camera, Lighting, Composition, Color and Set Life. Then add your classes and log your study to light them up.</p>
+      <p style="margin:0">Add a galaxy for each skill your goal needs. For a nurse that could be Body science, Bedside skills, Certs, People skills and Life skills. Then add your classes and log your study to light them up.</p>
       <div class="bar-row"><button class="teal" data-act="wizard">🤖 Set it up with ${esc(ON())}</button><button class="plain" data-act="new-galaxy">＋ Add a galaxy</button><button class="plain" data-view="guide">🧭 Build it with AI or a worksheet</button><button class="plain" data-act="cst">🌠 Start from a Constellation</button></div></div>`;
 function homeView(r){
   return `
@@ -1784,7 +1800,7 @@ function opensChain(fromId, targetId){ let g = gById(fromId), n = 0; while (g &&
 function goalSheet(then){
   openSheet(`
     <p class="kick">🎯 Your goal</p><h3>What are you working toward?</h3>
-    <label>Goal<input id="goal-title" value="${esc(S.goal.title)}" placeholder="Cinematographer"></label>
+    <label>Goal<input id="goal-title" value="${esc(S.goal.title)}" placeholder="Registered nurse"></label>
     <label>Why it matters to you (optional)<textarea id="goal-why" rows="3">${esc(S.goal.why)}</textarea></label>
     <div id="goal-err" class="err" role="alert"></div>
     <div class="actions"><button class="plain" data-close="1">${then ? "Later" : "Cancel"}</button><button class="fill" id="goal-save">Save</button></div>`,
@@ -2093,9 +2109,9 @@ function studySheet(e, isNew){
 // ---------------- Things coming in: a saved sky, a class, an AI's answer, a worksheet ----------------
 const GOAL_PROMPT = `Help me build my learning map for a game called Raeomatic.
 First ask me up to five short questions, one at a time: my goal, why it matters to me, what I can already do, how much time I have each week, and any classes, jobs, licenses or certificates on the way. Then reply with only JSON, in this shape:
-{"goalGalaxy":1,"goal":{"title":"Cinematographer","why":"One sentence, in my words"},
-"galaxies":[{"name":"Lighting","emoji":"💡","color":"Orange","target":40,"after":{"galaxy":"Camera","level":10},"stars":["Light a subject with three-point lighting"]}],
-"classes":[{"name":"Stage 1: Basics","code":"PATH 1","galaxies":["Lighting"],"categories":[{"name":"Drills","weight":60},{"name":"Capstone","weight":40}],"quests":[{"title":"Light one face five ways","category":"Drills","due":null,"points":20,"star":"Light a subject with three-point lighting"}]}]}
+{"goalGalaxy":1,"goal":{"title":"Registered nurse","why":"One sentence, in my words"},
+"galaxies":[{"name":"Bedside skills","emoji":"🩺","color":"Blue","target":40,"after":{"galaxy":"Body science","level":5},"stars":["Take and record a full set of vital signs"]}],
+"classes":[{"name":"Stage 1: Basics","code":"PATH 1","galaxies":["Bedside skills"],"categories":[{"name":"Drills","weight":60},{"name":"Capstone","weight":40}],"quests":[{"title":"Take vital signs on five people","category":"Drills","due":null,"points":20,"star":"Take and record a full set of vital signs"}]}]}
 - galaxies: the 4 to 12 skills my goal really needs, in the order I should learn them. name: 14 characters or fewer. color: Teal, Blue, Pink, Violet, Orange or Green.
 - target: 1 to 100, how deep I need to go in that skill (30 is working knowledge, 60 is professional).
 - after: the galaxy that has to reach a level before this one opens, or null where I start. Start me with two or three open galaxies, and put no more than three galaxies at each step of the path.
@@ -2506,7 +2522,7 @@ function wizShow(i, focusSel){
     html = head(wizT("What's the course?", "What are you working toward?"),
       wizT(`This goes at the top of the sky, where every student sees it. Name the course, then say in one sentence what students can do by the end. That's the goal every galaxy leads to.`,
         `Your goal shines at the top of your sky. It can be big, like a career, or close, like passing a class. Saying why it matters helps on hard days.`), "stars") + `
-      <label>${wizT("Course name", "My goal")}<input id="wz-goal" data-k="goal" value="${esc(W.goal)}" placeholder="${wizT("Intro to Cinematography", "Cinematographer, Pass Biology 101, Speak Spanish")}"></label>
+      <label>${wizT("Course name", "My goal")}<input id="wz-goal" data-k="goal" value="${esc(W.goal)}" placeholder="${wizT("Anatomy & Physiology 1", "Registered nurse, Pass Biology 101, Speak Spanish")}"></label>
       <label>${wizT("By the end, students will be able to…", "Why it matters to me (optional)")}<textarea data-k="why" rows="3" placeholder="${wizT("Shoot and light a short scene on their own", "I want to shoot my own films")}">${esc(W.why)}</textarea></label>${err}
       <div class="actions">${prev}${next()}</div>`;
   }

@@ -52,6 +52,20 @@ test("the game reads every library file the same way the checks do", async ({ pa
   }
 });
 
+test("the example sky is the registered nurse Constellation, with some progress to look at", async ({ page }) => {
+  const errs = errorsOf(page);
+  const c = JSON.parse(fs.readFileSync(path.join(lib.DIR, "registered-nurse.json"), "utf8"));
+  await page.goto("./");
+  const s = await page.evaluate(() => ({ example: S.example, goal: S.goal.title, level: compute().level, dangling: S.courses[0].quests.filter(q => q.outcome && !S.galaxies.some(g => g.outcomes.some(o => o.id === q.outcome))).length,
+    galaxies: S.galaxies.map(g => ({ name: g.name, emoji: g.emoji, color: g.color, target: g.target, after: g.after && { galaxy: g.after.id.slice(2), level: g.after.level }, stars: g.outcomes.map(o => o.text) })) }));
+  expect(s.example).toBe(true);
+  expect(s.goal).toBe(c.goal.title);
+  expect(s.galaxies).toEqual(c.galaxies.map(({ id, ...g }) => g));
+  expect(s.level).toBeGreaterThan(1);
+  expect(s.dangling).toBe(0);
+  expect(errs).toEqual([]);
+});
+
 // ---- the shelf ----
 test("a Constellation from the shelf starts a sky, and adding it twice adds nothing new", async ({ page }) => {
   const errs = errorsOf(page);

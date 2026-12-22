@@ -1,0 +1,264 @@
+{
+  "starmaticConstellation": 1,
+  "id": "registered-nurse",
+  "title": "Become a registered nurse",
+  "summary": "The whole path to RN: picking a school, the science, certs and clearances, bedside skills, the NCLEX, your first job, and the life skills that keep you going. Built on US steps; check your own state's or country's rules.",
+  "by": "Raeomatic",
+  "link": "https://github.com/voltarae/raeomatic",
+  "license": "CC-BY-SA-4.0",
+  "version": 1,
+  "emoji": "🩺",
+  "color": "Teal",
+  "tags": [
+    "nursing",
+    "healthcare",
+    "NCLEX",
+    "career"
+  ],
+  "goal": {
+    "title": "Registered nurse",
+    "why": "Nurses are needed almost everywhere, and the work matters every single day."
+  },
+  "galaxies": [
+    {
+      "id": "school",
+      "name": "School plan",
+      "emoji": "🎓",
+      "color": "Teal",
+      "target": 20,
+      "after": null,
+      "stars": [
+        "Compare associate, bachelor's and accelerated programs by cost, time and NCLEX pass rate",
+        "Check that a program is approved by the state board of nursing",
+        "Finish the prerequisite classes your program asks for",
+        "Apply for financial aid and scholarships before the deadlines"
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Body science",
+      "emoji": "🫀",
+      "color": "Pink",
+      "target": 30,
+      "after": null,
+      "stars": [
+        "Explain how the heart, lungs and kidneys work together",
+        "Describe how infections spread and how to break the chain",
+        "Use medical terms and abbreviations correctly",
+        "Explain a common condition in words a patient would understand"
+      ]
+    },
+    {
+      "id": "clear",
+      "name": "Certs & checks",
+      "emoji": "🪪",
+      "color": "Orange",
+      "target": 15,
+      "after": {
+        "galaxy": "school",
+        "level": 3
+      },
+      "stars": [
+        "Earn a Basic Life Support (BLS) card for healthcare providers",
+        "Gather vaccine records and health forms for clinicals",
+        "Complete the background check and drug screen your program asks for",
+        "Explain how to keep patient information private under HIPAA"
+      ]
+    },
+    {
+      "id": "bedside",
+      "name": "Bedside skills",
+      "emoji": "🩺",
+      "color": "Blue",
+      "target": 40,
+      "after": {
+        "galaxy": "science",
+        "level": 5
+      },
+      "stars": [
+        "Clean your hands and put on protective gear in the right order",
+        "Take and record a full set of vital signs",
+        "Do a head-to-toe assessment",
+        "Move a patient safely without hurting your back",
+        "Chart care clearly and on time"
+      ]
+    },
+    {
+      "id": "meds",
+      "name": "Medications",
+      "emoji": "💊",
+      "color": "Violet",
+      "target": 35,
+      "after": {
+        "galaxy": "bedside",
+        "level": 5
+      },
+      "stars": [
+        "Solve dosage problems and double-check the math",
+        "Check the rights of medication administration every time",
+        "Teach a patient what a medicine is for and what to watch for",
+        "Report a medication error or near miss honestly and right away"
+      ]
+    },
+    {
+      "id": "people",
+      "name": "People skills",
+      "emoji": "💬",
+      "color": "Pink",
+      "target": 25,
+      "after": {
+        "galaxy": "clear",
+        "level": 3
+      },
+      "stars": [
+        "Listen to a worried patient without rushing to fix it",
+        "Hand off a patient using SBAR",
+        "Work with an interpreter instead of a family member",
+        "Speak up when something looks unsafe"
+      ]
+    },
+    {
+      "id": "life",
+      "name": "Life skills",
+      "emoji": "🌙",
+      "color": "Green",
+      "target": 25,
+      "after": null,
+      "stars": [
+        "Build a budget that covers school, exam and license fees",
+        "Keep a sleep routine that works with night shifts",
+        "Plan childcare, rides and meals for 12-hour days",
+        "Name the signs of burnout and who you would call for support"
+      ]
+    },
+    {
+      "id": "license",
+      "name": "NCLEX",
+      "emoji": "📜",
+      "color": "Orange",
+      "target": 30,
+      "after": {
+        "galaxy": "bedside",
+        "level": 10
+      },
+      "stars": [
+        "Apply to your state board and register for the NCLEX-RN",
+        "Follow a study plan with timed practice questions",
+        "Explain the reasoning behind right and wrong practice answers",
+        "Pass the NCLEX-RN and receive your license"
+      ]
+    },
+    {
+      "id": "job",
+      "name": "First job",
+      "emoji": "🏥",
+      "color": "Blue",
+      "target": 25,
+      "after": {
+        "galaxy": "license",
+        "level": 5
+      },
+      "stars": [
+        "Write a nursing resume that shows your clinical hours",
+        "Practice interview answers with real stories",
+        "Compare offers by orientation length, staffing, pay and benefits",
+        "Finish orientation or a nurse residency",
+        "Track license renewal dates and continuing education"
+      ]
+    }
+  ],
+  "snacks": [
+    {
+      "galaxy": "school",
+      "type": "fact",
+      "title": "How many RN openings are there in the US each year?",
+      "body": "About 180,800 a year on average from 2025 to 2035.",
+      "note": "US Bureau of Labor Statistics"
+    },
+    {
+      "galaxy": "school",
+      "type": "fact",
+      "title": "How short of health workers could the world be by 2030?",
+      "body": "About 11 million.",
+      "note": "World Health Organization projection"
+    },
+    {
+      "galaxy": "school",
+      "type": "list",
+      "title": "Ways to become an RN",
+      "items": [
+        "Associate degree in nursing",
+        "Bachelor's degree in nursing",
+        "Diploma from an approved program"
+      ]
+    },
+    {
+      "galaxy": "clear",
+      "type": "term",
+      "title": "BLS",
+      "body": "Basic Life Support: CPR, using an AED and clearing a blocked airway, taught for healthcare providers."
+    },
+    {
+      "galaxy": "clear",
+      "type": "term",
+      "title": "HIPAA",
+      "body": "The US law that protects the privacy of people's health information."
+    },
+    {
+      "galaxy": "science",
+      "type": "list",
+      "title": "The chain of infection",
+      "items": [
+        "Germ",
+        "Reservoir",
+        "Way out",
+        "Way it travels",
+        "Way in",
+        "Person who can catch it"
+      ]
+    },
+    {
+      "galaxy": "people",
+      "type": "list",
+      "title": "SBAR",
+      "items": [
+        "Situation",
+        "Background",
+        "Assessment",
+        "Recommendation"
+      ]
+    },
+    {
+      "galaxy": "meds",
+      "type": "list",
+      "title": "Five rights of medication administration",
+      "items": [
+        "Right patient",
+        "Right drug",
+        "Right dose",
+        "Right route",
+        "Right time"
+      ],
+      "note": "Many schools teach more than five"
+    },
+    {
+      "galaxy": "license",
+      "type": "fact",
+      "title": "How long is the NCLEX-RN?",
+      "body": "85 to 150 questions, with up to five hours.",
+      "note": "NCLEX Candidate Bulletin, April 2026"
+    },
+    {
+      "galaxy": "people",
+      "type": "person",
+      "title": "Florence Nightingale",
+      "body": "A founder of modern nursing who used statistics to argue for cleaner hospitals."
+    },
+    {
+      "galaxy": "life",
+      "type": "think",
+      "title": "What would keep you steady after a hard shift?",
+      "body": "Think of one person, one habit and one place that help you recover, and plan them before you need them."
+    }
+  ]
+}

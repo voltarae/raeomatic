@@ -2,6 +2,66 @@
   "starmaticLibrary": 1,
   "constellations": [
     {
+      "id": "registered-nurse",
+      "title": "Become a registered nurse",
+      "summary": "The whole path to RN: picking a school, the science, certs and clearances, bedside skills, the NCLEX, your first job, and the life skills that keep you going. Built on US steps; check your own state's or country's rules.",
+      "by": "Raeomatic",
+      "emoji": "🩺",
+      "color": "Teal",
+      "tags": [
+        "nursing",
+        "healthcare",
+        "NCLEX",
+        "career"
+      ],
+      "version": 1,
+      "license": "CC-BY-SA-4.0",
+      "galaxies": 9,
+      "stars": 38,
+      "snacks": 11,
+      "file": "registered-nurse.json"
+    },
+    {
+      "id": "school-teacher",
+      "title": "Become a school teacher",
+      "summary": "From first classroom hours to a license and a first job: your subject, lesson planning, running a room, supporting every learner, and life skills. Built on US public school steps; check your own state's or country's rules.",
+      "by": "Raeomatic",
+      "emoji": "🍎",
+      "color": "Pink",
+      "tags": [
+        "teaching",
+        "education",
+        "license",
+        "career"
+      ],
+      "version": 1,
+      "license": "CC-BY-SA-4.0",
+      "galaxies": 10,
+      "stars": 38,
+      "snacks": 11,
+      "file": "school-teacher.json"
+    },
+    {
+      "id": "electrician",
+      "title": "Become an electrician",
+      "summary": "From zero to licensed: safety first, math and theory, tools and wiring, the code, a paid apprenticeship, the exam, and the life skills of a trade. Built on US steps; check your own state's or country's rules.",
+      "by": "Raeomatic",
+      "emoji": "⚡",
+      "color": "Orange",
+      "tags": [
+        "trades",
+        "electrical",
+        "apprentice",
+        "career"
+      ],
+      "version": 1,
+      "license": "CC-BY-SA-4.0",
+      "galaxies": 10,
+      "stars": 38,
+      "snacks": 11,
+      "file": "electrician.json"
+    },
+    {
       "id": "dit-basics",
       "title": "DIT basics: keeping camera files safe",
       "summary": "The first skills of a digital imaging technician: offloading camera cards, proving copies with checksums, backups, reports, and simple looks and dailies.",
