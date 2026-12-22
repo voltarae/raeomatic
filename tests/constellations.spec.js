@@ -109,6 +109,25 @@ test("adding a Constellation to your own sky keeps your galaxies and your progre
   expect(await page.evaluate(() => S.courses[0].quests[0].score)).toBe(40);
 });
 
+test("the shelf leads with Open one, Make your own and Find one, then the Constellations; a file someone sent opens as soon as it's picked", async ({ page }) => {
+  const errs = errorsOf(page);
+  await page.goto("./?constellations");
+  await expect(page.locator(".cst-cart")).toHaveCount(files.length);
+  await expect(page.locator(".cst-doors .wiz-door b")).toHaveText(["Open one", "Make your own", "Find one"]);
+  const tops = await page.locator(".cst-doors .wiz-door, .cst-cart").evaluateAll(a => a.map(e => e.getBoundingClientRect().top));
+  expect(tops).toEqual([...tops].sort((a, b) => a - b));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.locator("#cs-open-page").click();
+  await page.locator("#cs-open").click();
+  await expect(page.locator("#cs-err")).toContainText("Paste a Constellation file");
+  await page.locator("#cs-file").setInputFiles({ name: "mine.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ ...ELEC, id: "sent-to-me", title: "Sent to me" })) });
+  await expect(page.locator("#sheet h3")).toContainText("Sent to me");
+  await page.goto("./?constellations");
+  await page.locator("#cs-make").click();
+  await expect(page.locator("#sheet h3")).toHaveText("Make your own");
+  expect(errs).toEqual([]);
+});
+
 // ---- make and share your own ----
 test("a Constellation made from your sky passes the checks and leaves your progress out", async ({ page }) => {
   const errs = errorsOf(page);

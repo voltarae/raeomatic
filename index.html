@@ -449,20 +449,31 @@ button.sq{min-width:44px;padding-inline:.4rem}
 @media (max-width:480px){.wiz-door{grid-template-columns:52px minmax(0,1fr)}.wiz-door button{grid-column:1/-1}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Constellations: shared skies shown as game cartridges on a shelf (like the plant arcade's deck cartridges) */
-.cst-shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:1.1rem}
+.cst-shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1.4rem}
 .cst-shelf li{display:flex}
-.cst-cart{position:relative;width:100%;text-align:left;display:flex;flex-direction:column;gap:.5rem;padding:.6rem .7rem .8rem;background:#dcdfd9;color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--gc,var(--teal));font-weight:400}
+.cst-cart{position:relative;width:100%;text-align:left;display:flex;flex-direction:column;gap:.5rem;padding:.7rem .8rem 1rem;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--gc,var(--teal));font-weight:400}
 .cst-cart::after{content:"";position:absolute;top:-3px;right:-3px;width:20px;height:20px;background:linear-gradient(225deg,var(--paper) 50%,var(--ink) 50%,var(--ink) calc(50% + 3px),transparent calc(50% + 3px))}
 .cst-ridges{display:block;height:8px;margin-right:18px;background:repeating-linear-gradient(90deg,rgba(13,13,13,.4) 0 2px,transparent 2px 6px)}
-.cst-label{display:flex;flex-direction:column;gap:.2rem;background:var(--night);color:var(--paper);border:2px solid var(--ink);border-top:6px solid var(--gc,var(--teal));padding:.6rem}
-.cst-label .cst-emoji{font-size:1.8rem;line-height:1}
-.cst-label b{font-family:var(--head);font-weight:400;font-size:1.55rem;line-height:1}
-.cst-by{font-size:.85rem;color:#cfeff0}
-.cst-sum{font-size:.9rem}
-.cst-meta{font-size:.85rem;font-weight:700}
-.cst-tag{align-self:flex-start;font-size:.8rem;font-weight:700;background:var(--teal-deep);color:#fff;padding:.05rem .45rem}
+.cst-label{display:flex;align-items:center;gap:.8rem;background:var(--night);color:var(--paper);border:2px solid var(--ink);border-top:6px solid var(--gc,var(--teal));padding:.6rem}
+.cst-label .cst-emoji{font-size:2.8rem;line-height:1;flex:none}
+.cst-name{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.cst-label b{font-family:var(--head);font-weight:400;font-size:2rem;line-height:1}
+.cst-by{font-size:.95rem;color:#cfeff0}
+.cst-sum{font-size:1.05rem;line-height:1.5}
+.cst-meta{font-size:.95rem;font-weight:700;margin-top:auto}
+.cst-tag{align-self:flex-start;font-size:.95rem;font-weight:700;background:var(--teal-deep);color:#fff;padding:.15rem .55rem}
 .cst-tag.new{background:#a8411f}
-@media (prefers-reduced-motion:no-preference){.cst-cart{transition:transform .15s ease,box-shadow .15s ease}.cst-cart:hover,.cst-cart:focus-visible{transform:translate(-2px,-4px) rotate(-1deg);box-shadow:8px 9px 0 var(--gc,var(--teal))}}
+@media (prefers-reduced-motion:no-preference){.cst-cart{transition:transform .15s ease,box-shadow .15s ease}.cst-cart:hover,.cst-cart:focus-visible{transform:translate(-2px,-3px);box-shadow:8px 9px 0 var(--gc,var(--teal))}}
+/* the shelf's three cards (Open one, Make your own, Find one) match, with darker, larger words than other cards */
+.cst-lead{margin:0;font-size:1.05rem;line-height:1.55}
+.cst-doors{display:flex;flex-direction:column;gap:1.1rem;margin-bottom:.4rem}
+.cst-doors .wiz-door b,.cst-find b{font-size:1.9rem;margin-bottom:.25rem}
+.cst-doors .sub,.cst-find .sub{color:var(--ink);font-size:1rem;line-height:1.45}
+.cst-doors .wiz-door > button{min-width:7.5rem}
+.cst-find b label{font:inherit;color:inherit;display:inline}
+.cst-find > input,.cst-find > textarea,.cst-find > button,.cst-find > p{grid-column:1/-1}
+.cst-find > input,.cst-find > textarea{font-size:1.1rem;min-height:52px}
+.cst-find > p{margin:0;font-weight:700}
 .cst-pic{font-size:2.4rem;display:flex !important;align-items:center;justify-content:center;aspect-ratio:1}
 .cst-pick{border:2px solid var(--rule);padding:.6rem .8rem;margin:0;display:flex;flex-direction:column;gap:.3rem}
 .cst-pick legend{font-weight:700;padding:0 .3rem}
@@ -3256,25 +3267,48 @@ function cstCart(e){
   const n = [`${+e.galaxies || 0} ${+e.galaxies === 1 ? "galaxy" : "galaxies"}`, `${+e.stars || 0} stars`, +e.snacks ? `${+e.snacks} snacks` : ""].filter(Boolean).join(" · ");
   return `<li><button class="cst-cart" data-cst="${esc(e.id)}" style="--gc:${colorOf(e)}">
     <span class="cst-ridges" aria-hidden="true"></span>
-    <span class="cst-label"><span class="cst-emoji" aria-hidden="true">${esc(e.emoji || "✨")}</span><b>${esc(e.title)}</b><span class="cst-by">by ${esc(e.by)}</span></span>
+    <span class="cst-label"><span class="cst-emoji" aria-hidden="true">${esc(e.emoji || "✨")}</span><span class="cst-name"><b>${esc(e.title)}</b><span class="cst-by">by ${esc(e.by)}</span></span></span>
     <span class="cst-sum">${esc(e.summary || "")}</span><span class="cst-meta">${n}</span>${cstStatus(e.id, +e.version || 1)}</button></li>`;
+}
+// Open one someone sent: pick the file (it opens straight away), or paste the file or its link.
+function cstOpenPage(){
+  openSheet(`
+    <p class="kick">Constellations</p><h3>Open a Constellation</h3>
+    <p class="cst-lead">You'll see what's in it before anything is added to your sky.</p>
+    <div class="wiz-door cst-find"><span class="pic cst-pic" aria-hidden="true">📂</span>
+      <div><b><label for="cs-file">Pick the file</label></b><span class="sub">It ends in .json. It opens as soon as you pick it.</span></div>
+      <input id="cs-file" type="file" accept=".json,application/json,text/plain"></div>
+    <div class="wiz-door cst-find"><span class="pic cst-pic" aria-hidden="true">🔗</span>
+      <div><b><label for="cs-text">Or paste it</label></b><span class="sub">The link, or everything in the file.</span></div>
+      <textarea id="cs-text" rows="4" placeholder="Paste a link or a file"></textarea>
+      <button class="teal" id="cs-open">Open it</button></div>
+    <button class="plain" id="cs-shelf" style="align-self:flex-start">🌠 See all Constellations</button>
+    <div id="cs-err" class="err" role="alert"></div>`,
+  card => {
+    const box = card.querySelector("#cs-text"), err = card.querySelector("#cs-err");
+    const go = text => { err.textContent = ""; cstFromText(text).then(x => cstPage(x.c, {lib:x.lib, shared:!x.lib})).catch(x => { err.textContent = x.message; }); };
+    card.querySelector("#cs-file").onchange = e => { const f = e.target.files[0]; e.target.blur(); if (!f) return; const r = new FileReader(); r.onload = () => go(String(r.result).slice(0, CST_MAX)); r.readAsText(f); e.target.value = ""; };
+    card.querySelector("#cs-open").onclick = () => go(box.value);
+    card.querySelector("#cs-shelf").onclick = () => cstShelf();
+  });
 }
 function cstShelf(){
   openSheet(`
     <p class="kick">Constellations</p><h3>Learn what others mapped</h3>
-    <p style="margin:0">A Constellation is a ready-made map to a goal: the skills on the way, the certificates and life skills people forget to mention, and snacks for ${esc(ON())} to quiz you on. No experience needed. Pick one like a game cartridge. Adding it puts its galaxies and stars in your sky; nothing you have is removed.</p>
-    <label>Find a Constellation<input id="cs-q" type="search" placeholder="Nurse, trades, teaching…" autocomplete="off"></label>
-    <p id="cs-count" class="sub" role="status" aria-live="polite" style="margin:0">Loading the library…</p>
+    <p class="cst-lead">A Constellation is a ready-made map to a goal: the skills, certificates and life skills you'll need, in order. Pick one and it joins your sky. Nothing you have is removed.</p>
+    <div class="cst-doors">
+      <div class="wiz-door"><span class="pic cst-pic" aria-hidden="true">📂</span>
+        <div><b>Open one</b><span class="sub">Did someone send you a Constellation? Open the file or the link.</span></div>
+        <button class="teal" id="cs-open-page">Open one</button></div>
+      <div class="wiz-door"><span class="pic" aria-hidden="true">${orbSVG({face:"happy", pose:"wave", gear:S.orbit.wear})}</span>
+        <div><b>Make your own</b><span class="sub">Turn your own sky into a Constellation and share it with a link.</span></div>
+        <button class="teal" id="cs-make">Make one</button></div>
+      <div class="wiz-door cst-find"><span class="pic cst-pic" aria-hidden="true">🔭</span>
+        <div><b><label for="cs-q">Find one</label></b><span class="sub">Search by job, skill or subject.</span></div>
+        <input id="cs-q" type="search" placeholder="Nurse, trades, teaching…" autocomplete="off">
+        <p id="cs-count" role="status" aria-live="polite">Loading the library…</p></div>
+    </div>
     <ul class="cst-shelf" id="cs-list" aria-label="Constellations in the library"></ul>
-    <details id="cs-open-box"><summary>📂 Open a Constellation file or link</summary>
-      <p class="sub">Someone sent you a Constellation? Open the file, or paste the file or its link.</p>
-      <label>Constellation file<input id="cs-file" type="file" accept=".json,application/json,text/plain"></label>
-      <label>Or paste it<textarea id="cs-text" rows="4" placeholder="A Constellation file or link"></textarea></label>
-      <div class="actions" style="justify-content:flex-start"><button class="plain" id="cs-open">Open it</button></div>
-    </details>
-    <div class="wiz-door"><span class="pic" aria-hidden="true">${orbSVG({face:"happy", pose:"wave", gear:S.orbit.wear})}</span>
-      <div><b>Make your own</b><span class="sub">Turn galaxies from your sky into a Constellation, share it with a link, or send it to the library on GitHub.</span></div>
-      <button class="teal" id="cs-make">Make one</button></div>
     <div id="cs-err" class="err" role="alert"></div>
     <div class="actions"><button class="plain" data-close="1">Close</button></div>`,
   card => {
@@ -3290,9 +3324,7 @@ function cstShelf(){
     q.oninput = show;
     list.onclick = e => { const b = e.target.closest("[data-cst]"); if (!b) return;
       cstFetch(b.dataset.cst).then(c => cstPage(c, {lib:true})).catch(x => { err.textContent = x.message; }); };
-    const box = card.querySelector("#cs-text");
-    card.querySelector("#cs-file").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { box.value = String(r.result).slice(0, CST_MAX); err.textContent = ""; }; r.readAsText(f); };
-    card.querySelector("#cs-open").onclick = () => cstFromText(box.value).then(x => cstPage(x.c, {lib:x.lib, shared:!x.lib})).catch(x => { err.textContent = x.message; });
+    card.querySelector("#cs-open-page").onclick = () => cstOpenPage();
     card.querySelector("#cs-make").onclick = () => cstMake();
   });
 }
