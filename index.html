@@ -881,6 +881,30 @@ body.pk-page .pkp-b{display:flex;flex-direction:column;padding:.2rem .4rem max(.
 body.pk-page #pk{width:min(100%,520px);margin:auto}
 body.pk-page #pk .pk-wrap{width:100%}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Reports */
+.rp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:.8rem;margin-top:.9rem}
+.rp-card{display:flex;flex-direction:column;gap:.5rem;text-align:left;padding:0;background:var(--paper);box-shadow:4px 4px 0 var(--teal);font-weight:400}
+.rp-card .rp-sky{background:var(--night);border-bottom:2px solid var(--ink)}
+.rp-meta{display:flex;flex-direction:column;gap:.1rem;padding:.2rem .8rem .8rem}
+.rp-meta b{font-size:1.15rem}
+.rp-sky{display:block;width:100%;height:auto}
+.rp-night{background:var(--night);color:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--teal);padding:.6rem .8rem .8rem;margin:.6rem 0 1rem}
+.rp-say{margin:.2rem 0 0}
+.rp-tiles{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.rp-tiles .v{font-size:1.8rem;font-weight:800}
+.rp-h{font-size:1.25rem;margin:1.2rem 0 .3rem}
+.rp-area{font-weight:800;margin:.6rem 0 0}
+.rp-ul{margin:.2rem 0 0;padding-left:1.2rem}
+.rp-ul li{padding:.2rem 0}
+.rp-ul li.proud::marker{content:"★ ";color:var(--teal-deep)}
+.rp-wins{list-style:none;padding:0;margin:.4rem 0 .6rem}
+.rp-win{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-top:1px solid var(--rule)}
+.rp-win .check{min-height:44px;display:flex;align-items:center;gap:.5rem;margin:0}
+.rp-proud{flex:none;font-size:.9rem}
+.rp-hint{display:block;font-weight:400}
+.rp-early{margin:.4rem 0}
+.rp-pick{border:0;padding:0;margin:.8rem 0;display:grid;gap:.2rem}
+.rp-pick .check{min-height:44px;display:flex;align-items:center;gap:.6rem}
 </style>
 </head>
 <body>
@@ -1235,8 +1259,9 @@ function questSheet(q, isNew){
       if (!title) return $("#f-err").textContent = "Give the quest a title.";
       if (!(max > 0)) return $("#f-err").textContent = "“Out of” needs a number above 0.";
       if (sv !== "" && !(score >= 0)) return $("#f-err").textContent = "Your score needs to be a number, or leave it blank.";
-      const wasPerfect = q.score!=null && q.score>=q.max;
+      const wasPerfect = q.score!=null && q.score>=q.max, wasDone = q.done;
       Object.assign(q, {title, max, score, due:$("#f-due").value||null, cat:$("#f-cat").value, done:$("#f-done").checked || score!=null, extra:$("#f-extra").checked, outcome:$("#f-out").value||null});
+      if (q.done && !wasDone) q.doneOn = todayISO(); else if (!q.done) delete q.doneOn;     // Reports use the day a quest was turned in
       if (isNew) c.quests.push(q);
       closeSheet(); commit();
       const perfectNow = score!=null && score>=max && !wasPerfect;
@@ -1358,7 +1383,7 @@ const colorOf = g => (COLORS.find(c => c[0] === g.color) || COLORS[0])[1];
 const outcomeById = id => { for (const g of S.galaxies){ const o = g.outcomes.find(o => o.id === id); if (o) return [g,o]; } return [null,null]; };
 
 // ---------------- Keeping the sky (this browser) ----------------
-function blank(){ return {v:1, example:false, goal:{title:"", why:""}, galaxies:[], courses:[], study:[], snacks:[], orbit:orbitBlank(), constellations:[]}; }
+function blank(){ return {v:1, example:false, goal:{title:"", why:""}, galaxies:[], courses:[], study:[], snacks:[], orbit:orbitBlank(), constellations:[], reports:[]}; }
 function normalize(d){
   const s = blank();
   s.example = !!d.example;
@@ -1369,7 +1394,7 @@ function normalize(d){
     target: Math.min(100, Math.max(1, +g.target||50)),
     after: g.after && typeof g.after.id === "string" ? {id:g.after.id, level:Math.min(100, Math.max(1, +g.after.level||10))} : null,
     ...galDates(g), ...galGroup(g),
-    outcomes: (Array.isArray(g.outcomes) ? g.outcomes : []).filter(o => o && o.text).map(o => ({id: typeof o.id==="string"&&o.id ? o.id : newId(), text:String(o.text), mastered:!!o.mastered, from: o.from ? String(o.from) : null}))}));
+    outcomes: (Array.isArray(g.outcomes) ? g.outcomes : []).filter(o => o && o.text).map(o => ({id: typeof o.id==="string"&&o.id ? o.id : newId(), text:String(o.text), mastered:!!o.mastered, from: o.from ? String(o.from) : null, ...(o.mastered && isoDay(o.on) ? {on:o.on} : {})}))}));
   s.courses = (Array.isArray(d.courses) ? d.courses : []).map(raw => { try { return courseFrom(raw); } catch(e){ return null; } }).filter(Boolean);
   s.study = (Array.isArray(d.study) ? d.study : []).filter(e => e && e.title).map(e => ({id: typeof e.id==="string"&&e.id ? e.id : newId(), title:String(e.title),
     date: /^\d{4}-\d{2}-\d{2}$/.test(e.date||"") ? e.date : todayISO(), kind: KINDS[e.kind] ? e.kind : "study", hours: Math.max(0, +e.hours||0),
@@ -1378,6 +1403,7 @@ function normalize(d){
   s.snacks = (Array.isArray(d.snacks) ? d.snacks : []).map(snackFrom).filter(Boolean);
   s.orbit = orbitFrom(d.orbit);
   s.constellations = cstMarks(d.constellations);      // the shared Constellations this sky was built from (they hold no progress)
+  s.reports = reportsFrom(d.reports);                 // Reports: a record of what got done, kept with the sky
   return s;
 }
 // A galaxy can have dates (a unit that runs Jan 6 to Jan 24). Both are optional; a galaxy without them has no keys for them.
@@ -1510,18 +1536,18 @@ function exampleSky(){
 // ---------------- Drawing: the top tabs ----------------
 // Each device opens on the tab it was last on; the first time, that's Home.
 // (a function, not a const: viewStart() runs before this part of the script)
-function VIEWS_(){ return ["home", "sky", "orbit", "classes", "study"]; }
+function VIEWS_(){ return ["home", "sky", "orbit", "classes", "study", "reports"]; }
 function viewStart(){ try { const v = localStorage.getItem("raeomatic-view"); return VIEWS_().includes(v) ? v : "home"; } catch(e){ return "home"; } }
 function render(daily){
   // "guide" is the Build page (build a sky with AI or a worksheet); it was called Guide before Starla became your guide
-  const tabs = [["home","🏠","Home"],["sky","🌌","Sky"],["orbit","🤖",esc(ON())],["classes","📚","Classes"],["study","📖","Study"],["guide","🛠️","Build"],["file","💾","Save"]];
+  const tabs = [["home","🏠","Home"],["sky","🌌","Sky"],["orbit","🤖",esc(ON())],["classes","📚","Classes"],["study","📖","Study"],["reports","🏆","Reports"],["guide","🛠️","Build"],["file","💾","Save"]];
   $("#views").innerHTML = tabs.map(([k,i,n]) => `<button class="tab" data-view="${k}"${k===view ? ` aria-current="page"` : ""}><span class="ic" aria-hidden="true">${i}</span><span class="lb">${n}</span></button>`).join("");
   $("#note").innerHTML = S.example ? `<div class="note"><span>👋 This is an example sky: tap around and try it. Nothing is kept until you start your own.</span><span class="bar-row"><button class="fill" data-act="wizard">Set up my sky</button><button class="plain" data-act="cst">🌠 Constellations</button><button class="plain" data-act="own">Start empty</button></span></div>` : (acctNote() || backupNote());
   const r = compute();
   // Raeomatic's big header shows on Home only, so every other tab starts with its own work
   $(".hero").hidden = view !== "home"; document.body.dataset.tab = view;
   try { if (VIEWS_().includes(view)) localStorage.setItem("raeomatic-view", view); } catch(e){}
-  $("#game").innerHTML = view === "home" ? homeView(r) : view === "classes" ? classesView(r) : view === "study" ? studyView(r) : view === "orbit" ? orbitView(r) : skyView(r);
+  $("#game").innerHTML = view === "home" ? homeView(r) : view === "classes" ? classesView(r) : view === "study" ? studyView(r) : view === "orbit" ? orbitView(r) : view === "reports" ? reportsView(r) : skyView(r);
   if (view === "orbit") orbitMount(daily);
   skyMount();
   pkFab();
@@ -1537,7 +1563,7 @@ function homeView(r){
     ${orbCard(r)}
     ${S.galaxies.length ? `<section class="box">
       <div class="box-head"><h3><span class="e">🪐</span>Galaxies</h3>
-        <div class="bar-row"><button class="tab" data-view="sky">🌌 Open my sky</button><button class="tab" data-act="new-galaxy">＋ Galaxy</button><button class="tab" data-act="add-study">＋ Log study</button></div></div>
+        <div class="bar-row"><button class="tab" data-view="sky">🌌 Open my sky</button><button class="tab" data-act="new-galaxy">＋ Galaxy</button><button class="tab" data-act="add-study">＋ Log study</button><button class="tab" data-view="reports">🏆 My reports</button></div></div>
       ${groupChips()}
       <div class="gal-list">${shownGalaxies().map(g => galCard(g, r)).join("")}</div>
     </section>` : emptySky()}
@@ -1749,7 +1775,7 @@ function galaxySheet(g){
   card => {
     card.querySelectorAll("[data-master]").forEach(b => b.onclick = () => {
       const [gg, o] = outcomeById(b.dataset.master); if (!o) return;
-      o.mastered = !o.mastered; commit(); galaxySheet(gg);
+      o.mastered = !o.mastered; if (o.mastered) o.on = todayISO(); else delete o.on; commit(); galaxySheet(gg);
       if (o.mastered) toast(`🌟 Star lit: +${MASTER_BONUS} XP`);
     });
     card.querySelector("#gs-edit").onclick = () => galaxyEdit(gById(g.id) || null);
@@ -1965,7 +1991,8 @@ function fromJSON(data){
     quests:data.quests.filter(q=>q&&q.title).map(q=>({id:q.id&&typeof q.id==="string"?q.id:newId(), title:String(q.title), cat:String(q.category??q.cat??""),
       due:/^\d{4}-\d{2}-\d{2}$/.test(q.due||"")?q.due:null, max:+(q.points??q.max)>0?+(q.points??q.max):100,
       score:q.score!=null&&q.score!==""&&!isNaN(+q.score)?+q.score:null, done:!!q.done||(q.score!=null&&q.score!==""), extra:!!q.extra,
-      outcome: typeof q.outcome==="string" && q.outcome ? q.outcome : null})),
+      outcome: typeof q.outcome==="string" && q.outcome ? q.outcome : null,
+      ...((!!q.done||(q.score!=null&&q.score!==""))&&/^\d{4}-\d{2}-\d{2}$/.test(q.doneOn||"") ? {doneOn:q.doneOn} : {})})),
     outcomes:(Array.isArray(data.outcomes)?data.outcomes:[]).map(o=>String(typeof o==="string"?o:o&&o.text||"").trim()).filter(Boolean)};
 }
 function importSheet(){
@@ -2307,7 +2334,7 @@ function mergeSky(inc){
     for (const o of g.outcomes){
       let have = mine.outcomes.find(x => x.id === o.id) || mine.outcomes.find(x => same(x.text, o.text));
       if (!have){ have = {...o, id: ids.has(o.id) ? newId() : o.id}; mine.outcomes.push(have); ids.add(have.id); n.stars++; }
-      else if (o.mastered) have.mastered = true;
+      else if (o.mastered){ have.mastered = true; if (!have.on && o.on) have.on = o.on; }
       omap[o.id] = have.id;
     }
   }
@@ -4690,7 +4717,7 @@ function pkMount(card){
       if (a === "turnin"){
         const q = S.courses.flatMap(c => c.quests).find(x => x.id === v), inp = document.getElementById("pts-" + v); if (!q) return draw("stay");
         const n = Math.max(0, parseFloat(inp && inp.value) || 0);
-        q.score = Math.round(n * 100) / 100; q.done = true; pkS.turn = null; pkS.turned.push(q); pkBump("fun", 4);
+        q.score = Math.round(n * 100) / 100; if (!q.done) q.doneOn = todayISO(); q.done = true; pkS.turn = null; pkS.turned.push(q); pkBump("fun", 4);
         const up = orbGain(15, 5); persist(); cheer();
         pkSay(`Turned in! ${fmtN(q.score)} of ${fmtN(q.max)} points. ${q.score ? "Nice work." : "Done is done."}${pkUp(up)}`); return draw(".pk-scr");
       }
@@ -4803,6 +4830,209 @@ function pocketAboutHTML(){
     <button type="button" data-orb="pocket">Open Pocket Starla</button>
   </details>`;
 }
+// ---------------- Reports: a record of what got done, not only what's next ----------------
+// A report covers a month, a term, a year or the player's own dates. Raeomatic fills the draft from the sky
+// (quests turned in, stars lit, notes made, study logged, classes finished) and the player adds what no app can know:
+// people, hard things, proud moments and what's next. Reports live in S.reports, so they go in files and account saves
+// with the rest of the sky. Quests keep the day they were turned in (doneOn) and stars the day they were lit (on);
+// anything finished before those dates were kept shows up as an earlier win.
+const RP_KINDS = {month:"Month", term:"Term", year:"Year", custom:"Report"};
+const rpStr = (v, n=300) => String(v ?? "").trim().slice(0, n);
+function reportsFrom(list){
+  return (Array.isArray(list) ? list : []).filter(r => r && typeof r === "object").slice(0, 200).map(r => ({
+    id: typeof r.id === "string" && r.id ? r.id.slice(0, 60) : newId(),
+    title: rpStr(r.title, 120) || "My report", kind: RP_KINDS[r.kind] ? r.kind : "custom",
+    from: isoDay(r.from) ? r.from : null, to: isoDay(r.to) ? r.to : null, createdAt: isoDay(r.createdAt) ? r.createdAt : todayISO(),
+    areas: (Array.isArray(r.areas) ? r.areas : []).filter(a => a && rpStr(a.name)).slice(0, 30).map(a => ({id:rpStr(a.id, 80) || rpSlug(a.name), name:rpStr(a.name, 80)})),
+    wins: (Array.isArray(r.wins) ? r.wins : []).filter(w => w && rpStr(w.text)).slice(0, 400).map(w => ({id:rpStr(w.id, 60) || newId(), text:rpStr(w.text), area:w.area ? rpStr(w.area, 80) : null,
+      date: isoDay(w.date) ? w.date : null, proud:!!w.proud, source:["manual","quest","star","snack","course"].includes(w.source) ? w.source : "manual", ...(w.ref ? {ref:rpStr(w.ref, 80)} : {})})),
+    skills: rpLines(r.skills, s => s && (s.text ?? s)), made: rpLines(r.made, m => m && (m.text ?? m)),
+    people: (Array.isArray(r.people) ? r.people : []).filter(p => p && rpStr(p.name)).slice(0, 100).map(p => ({name:rpStr(p.name, 120), role:rpStr(p.role)})),
+    hardThings: rpLines(r.hardThings), proudMoments: rpLines(r.proudMoments), next: rpLines(r.next),
+    numbers: (Array.isArray(r.numbers) ? r.numbers : []).filter(n => n && rpStr(n.label)).slice(0, 30).map(n => ({label:rpStr(n.label, 120), value: n.value === "" || n.value == null ? "" : isNaN(+n.value) ? rpStr(n.value, 30) : +n.value}))}));
+}
+function rpLines(list, pick = x => x){ return (Array.isArray(list) ? list : []).map(x => rpStr(pick(x))).filter(Boolean).slice(0, 200); }
+const rpSlug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "area";
+const rpDay = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y, m-1, dd).toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"}); };
+const rpWhen = r => r.from && r.to ? `${rpDay(r.from)} to ${rpDay(r.to)}` : r.from ? `From ${rpDay(r.from)}` : r.to ? `Until ${rpDay(r.to)}` : "Any time";
+function rpPeriod(kind, extra){
+  const t = new Date(), y = t.getFullYear(), m = t.getMonth();
+  if (kind === "month") return {kind, from:iso(new Date(y, m, 1)), to:iso(new Date(y, m+1, 0)), title:t.toLocaleDateString(undefined, {month:"long", year:"numeric"})};
+  if (kind === "last"){ const d = new Date(y, m-1, 1); return {kind:"month", from:iso(d), to:iso(new Date(y, m, 0)), title:d.toLocaleDateString(undefined, {month:"long", year:"numeric"})}; }
+  if (kind === "year") return {kind, from:`${y}-01-01`, to:`${y}-12-31`, title:`My ${y}`};
+  if (kind === "term"){ const c = S.courses.find(x => x.id === extra) || S.courses[0]; if (!c) return null;
+    const days = c.quests.flatMap(q => [q.due, q.doneOn]).filter(isoDay).sort();
+    return {kind, from:days[0] || null, to:days[days.length-1] || null, title:`${c.code || c.name}${c.term ? " · " + c.term : ""}`, course:c.id}; }
+  return {kind:"custom", from:extra && extra.from || null, to:extra && extra.to || null, title:"My report"};
+}
+const rpIn = (d, p) => isoDay(d) && (!p.from || d >= p.from) && (!p.to || d <= p.to);
+// Where a win sits: the galaxy's constellation group if the sky has groups, or else the galaxy itself.
+const rpArea = g => g ? (g.group || g.name) : null;
+function reportDraft(p){
+  if (!p) return null;
+  const wins = [], early = [], areas = new Set(), course = p.course ? S.courses.find(c => c.id === p.course) : null;
+  const courses = course ? [course] : S.courses;
+  for (const c of courses) for (const q of c.quests){
+    if (!(q.done || q.score != null) || q.extra && q.score == null) continue;
+    const g = q.outcome ? outcomeById(q.outcome)[0] : gById((c.galaxies || [])[0]);
+    const w = {id:newId(), text:q.title, area:rpArea(g), date:q.doneOn || null, proud: q.score != null && q.score >= q.max, source:"quest", ref:q.id};
+    if (q.doneOn ? rpIn(q.doneOn, p) : false) wins.push(w); else if (!q.doneOn) early.push(w);
+  }
+  if (!course) for (const g of S.galaxies) for (const o of g.outcomes){
+    if (!o.mastered) continue;
+    const w = {id:newId(), text:o.text, area:rpArea(g), date:o.on || null, proud:false, source:"star", ref:o.id};
+    if (o.on ? rpIn(o.on, p) : false) wins.push(w); else if (!o.on) early.push(w);
+  }
+  const study = S.study.filter(e => rpIn(e.date, p) && (!course || (course.galaxies || []).includes(e.galaxy)));
+  const hours = study.reduce((n, e) => n + (+e.hours || 0), 0);
+  const skills = S.snacks.filter(x => rpIn(x.made, p)).map(x => x.title).slice(0, 40);
+  const made = courses.filter(c => c.quests.length && c.quests.every(q => q.done || q.score != null || q.extra) && c.quests.some(q => rpIn(q.doneOn, p))).map(c => `Finished ${c.name}`);
+  const pl = (n, one, many) => n === 1 ? one : many;
+  const nq = wins.filter(w => w.source === "quest").length, ns = wins.filter(w => w.source === "star").length, hr = Math.round(hours * 10) / 10;
+  const numbers = [[nq, pl(nq, "quest turned in", "quests turned in")], [ns, pl(ns, "star lit", "stars lit")],
+    [hr, pl(hr, "hour of study", "hours of study")], [study.length, pl(study.length, "study session", "study sessions")]].filter(([n]) => n > 0).map(([value, label]) => ({label, value}));
+  return {id:null, title:p.title, kind:p.kind, from:p.from, to:p.to, wins, early, skills, made, numbers, people:[], hardThings:[], proudMoments:[], next:[],
+    takeEarly: !wins.length || p.kind === "year"};
+}
+
+function reportStart(){
+  const opts = [["month","This month"],["last","Last month"],["year","This year"],["term","A term (one class)"],["custom","My own dates"]];
+  openSheet(`
+    <p class="kick">New report</p><h3>What stretch of time?</h3>
+    <p class="sub" style="margin:0">${esc(ON())} fills in what you finished in that time. You add the rest.</p>
+    <fieldset class="rp-pick"><legend class="sr">Report for</legend>${opts.map(([k, n], i) => `<label class="check"><input type="radio" name="rp-kind" value="${k}" ${i ? "" : "checked"}> ${n}</label>`).join("")}</fieldset>
+    <label id="rp-cw" hidden>Class<select id="rp-course">${S.courses.map(c => `<option value="${esc(c.id)}">${esc(c.code || c.name)}</option>`).join("")}</select></label>
+    <div class="row" id="rp-dw" hidden><label>From<input type="date" id="rp-from"></label><label>To<input type="date" id="rp-to"></label></div>
+    <div id="rp-err" class="err" role="alert"></div>
+    <div class="actions"><button class="plain" data-close="1">Cancel</button><button class="fill" id="rp-next">Next</button></div>`,
+  card => {
+    const kind = () => card.querySelector('[name="rp-kind"]:checked').value;
+    const sync = () => { $("#rp-cw").hidden = kind() !== "term"; $("#rp-dw").hidden = kind() !== "custom"; };
+    card.querySelectorAll('[name="rp-kind"]').forEach(r => r.onchange = sync);
+    $("#rp-next").onclick = () => {
+      const k = kind();
+      if (k === "term" && !S.courses.length) return $("#rp-err").textContent = "Add a class first, or pick another stretch of time.";
+      if (k === "custom" && $("#rp-from").value && $("#rp-to").value && $("#rp-to").value < $("#rp-from").value) return $("#rp-err").textContent = "The end date comes before the start date.";
+      const p = rpPeriod(k, k === "term" ? $("#rp-course").value : {from:$("#rp-from").value || null, to:$("#rp-to").value || null});
+      reportEdit(reportDraft(p));
+    };
+  });
+}
+// One page to check and fill a report: the wins Raeomatic found (untick to leave one out), then the human parts.
+function reportEdit(d){
+  if (!d) return;
+  const area = w => w.area ? `<span class="sub"> · ${esc(w.area)}</span>` : "";
+  const winRow = (w, on) => `<li class="rp-win"><label class="check"><input type="checkbox" data-keep="${esc(w.id)}" ${on ? "checked" : ""}> <span>${esc(w.text)}${area(w)}</span></label>
+    <label class="check rp-proud"><input type="checkbox" data-proud="${esc(w.id)}" ${w.proud ? "checked" : ""}> Proud</label></li>`;
+  const tx = (id, label, hint, list, rows=3) => `<label>${label}<span class="sub rp-hint">${hint}</span><textarea id="${id}" rows="${rows}">${esc(list.join("\n"))}</textarea></label>`;
+  const nums = d.numbers.map(n => `${n.value} ${n.label}`.trim());
+  const ppl = d.people.map(p => p.role ? `${p.name}: ${p.role}` : p.name);
+  const early = d.early || [];
+  openSheet(`
+    <p class="kick">${esc(RP_KINDS[d.kind] || "Report")} · ${esc(rpWhen(d))}</p><h3>${d.id ? "Edit your report" : "Check your report"}</h3>
+    <label>Title<input id="rp-title" value="${esc(d.title)}"></label>
+    <h4 class="rp-h">Wins</h4>
+    ${d.wins.length ? `<p class="sub" style="margin:0">${d.id ? "Untick a win to take it out." : `${esc(ON())} found these in your sky. Untick any you'd rather leave out.`}</p><ul class="rp-wins">${d.wins.map(w => winRow(w, true)).join("")}</ul>`
+      : `<p class="sub" style="margin:0">${d.id ? "No wins yet." : "Nothing in your sky has a finish date in this stretch yet."}</p>`}
+    ${early.length ? `<label class="check rp-early"><input type="checkbox" id="rp-early" ${d.takeEarly ? "checked" : ""}> Also add ${early.length} win${early.length > 1 ? "s" : ""} finished before Raeomatic kept dates</label>
+      <ul class="rp-wins" id="rp-early-list" ${d.takeEarly ? "" : "hidden"}>${early.map(w => winRow(w, true)).join("")}</ul>` : ""}
+    ${tx("rp-more", "Add your own wins", "Big or small, one per line.", [], 3)}
+    ${tx("rp-skills", "Skills you learned", "One per line.", d.skills)}
+    ${tx("rp-made", "Things you made or finished", "One per line.", d.made)}
+    ${tx("rp-people", "People who were part of it", "One per line, like: Sam: helped me study.", ppl)}
+    ${tx("rp-hard", "Hard things you got through", "What tried to stop you, and how you kept going.", d.hardThings)}
+    ${tx("rp-proud-t", "Proud moments", "The moments you want to remember.", d.proudMoments)}
+    ${tx("rp-nums", "Numbers", "One per line, number first: 12 hours of study.", nums)}
+    ${tx("rp-next", "What's next", "What you're carrying into the next stretch.", d.next)}
+    <div id="rp-err" class="err" role="alert"></div>
+    <div class="actions"><button class="plain" data-close="1">Cancel</button><button class="fill" id="rp-save">Save report</button></div>`,
+  card => {
+    const er = $("#rp-early"); if (er) er.onchange = () => { $("#rp-early-list").hidden = !er.checked; };
+    $("#rp-save").onclick = () => {
+      const lines = id => $("#" + id).value.split("\n").map(t => t.trim()).filter(Boolean);
+      const keep = id => card.querySelector(`[data-keep="${id}"]`)?.checked, proud = id => !!card.querySelector(`[data-proud="${id}"]`)?.checked;
+      const pool = [...d.wins, ...(er && er.checked ? early : [])];
+      const wins = pool.filter(w => keep(w.id)).map(w => ({...w, proud:proud(w.id)}))
+        .concat(lines("rp-more").map(t => ({id:newId(), text:t, area:null, date:null, proud:false, source:"manual"})));
+      const names = [...new Set(wins.map(w => w.area).filter(Boolean))];
+      const rp = reportsFrom([{id:d.id || newId(), title:$("#rp-title").value, kind:d.kind, from:d.from, to:d.to, createdAt:d.createdAt || todayISO(),
+        areas:names.map(n => ({id:n, name:n})), wins, skills:lines("rp-skills"), made:lines("rp-made"),
+        people:lines("rp-people").map(t => { const i = t.indexOf(":"); return i > 0 ? {name:t.slice(0, i), role:t.slice(i+1).trim()} : {name:t, role:""}; }),
+        hardThings:lines("rp-hard"), proudMoments:lines("rp-proud-t"), next:lines("rp-next"),
+        numbers:lines("rp-nums").map(t => { const m = t.match(/^(-?[\d.,]+)\s+(.+)$/); return m ? {value:+m[1].replace(/,/g, ""), label:m[2]} : {value:"", label:t}; })}])[0];
+      if (!rp.wins.length && !rp.skills.length && !rp.made.length && !rp.proudMoments.length) return $("#rp-err").textContent = "Add at least one win, skill or proud moment.";
+      const i = S.reports.findIndex(x => x.id === rp.id);
+      if (i >= 0) S.reports[i] = rp; else S.reports.unshift(rp);
+      view = "reports"; commit(); reportSheet(rp);
+      toast(S.example ? "Report made. The example sky isn't kept, so start your own to keep reports." : "🏆 Report saved");
+    };
+  });
+}
+// Starla reads it back: one line picked from what's in the report, written here, so it works offline.
+function rpStarla(r){
+  const w = r.wins.length, p = r.wins.filter(x => x.proud).length, h = r.hardThings.length, k = r.skills.length;
+  if (!w && !k) return "Every report starts small. Next time, one win is enough to light a star.";
+  if (h) return `You got through ${h} hard thing${h > 1 ? "s" : ""} and still put ${w} star${w === 1 ? "" : "s"} in this report. That's what keeping going looks like.`;
+  if (p) return `${p} of your ${w} wins made you proud. Come back to those on the slow days.`;
+  if (k > 2) return `${k} new skills in one stretch. Look how much more you know now.`;
+  return `${w} star${w === 1 ? "" : "s"} in this report. Look how far this stretch took you.`;
+}
+// Each report draws as its own little constellation: one cluster per area, a star per win, proud wins bigger.
+function rpSky(r, W=360, H=150){
+  let seed = 7; for (const c of r.id) seed = (seed * 31 + c.charCodeAt(0)) % 233280;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  let out = ""; for (let i = 0; i < 34; i++) out += `<circle cx="${(rnd()*W).toFixed(1)}" cy="${(rnd()*H).toFixed(1)}" r="${(rnd()*1+.4).toFixed(2)}" fill="#fff" opacity=".4"/>`;
+  const names = [...new Set(r.wins.map(w => w.area || ""))], n = Math.max(names.length, 1);
+  names.forEach((nm, gi) => {
+    const ws = r.wins.filter(w => (w.area || "") === nm).slice(0, 40), cx = (gi + .5) * W / n, cy = H * .44, rr = Math.min(W / n / 2.4, 46);
+    const pts = ws.map((w, i) => { const a = i / ws.length * 6.283 + gi; const d = rr * (.45 + rnd() * .55); return [cx + Math.cos(a) * d, cy + Math.sin(a) * d * .8, w.proud]; }).sort((a, b) => a[0] - b[0]);
+    if (pts.length > 1) out += `<path d="${pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ")}" fill="none" stroke="#5fd4c9" stroke-opacity=".6" stroke-width="1.4"/>`;
+    pts.forEach(p => out += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${p[2] ? 4.8 : 3.3}" fill="${p[2] ? "#ffcf5a" : "#fff"}"/>`);
+    if (nm && n > 1) out += `<text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#cfe9e6">${esc(nm.length > 16 ? nm.slice(0, 15) + "…" : nm)}</text>`;
+  });
+  return `<svg class="rp-sky" viewBox="0 0 ${W} ${H}" role="img" aria-label="${r.wins.length} wins drawn as stars${r.wins.some(w => w.proud) ? ", proud ones larger" : ""}">${out}</svg>`;
+}
+function reportsView(){
+  const list = S.reports;
+  const quick = `<div class="bar-row"><button class="tab" data-rpquick="month">This month</button><button class="tab" data-rpquick="year">This year</button><button class="tab" data-act="report-new">Other dates</button></div>`;
+  return `<section class="box">
+    <div class="box-head"><h3><span class="e">🏆</span>Reports</h3><button class="teal" data-act="report-new">＋ Make a report</button></div>
+    <p class="sub" style="margin:0">Your sky shows the way forward. Reports keep a record of how far you've come: wins, skills, people and the hard things you got through.</p>
+    ${list.length ? `<div class="rp-list">${list.map(r => `<button class="rp-card" data-report="${esc(r.id)}">${rpSky(r, 300, 110)}
+        <span class="rp-meta"><b>${esc(r.title)}</b><span class="sub">${esc(RP_KINDS[r.kind])} · ${esc(rpWhen(r))}</span>
+        <span class="sub num">${r.wins.length} win${r.wins.length === 1 ? "" : "s"} · ${r.skills.length} skill${r.skills.length === 1 ? "" : "s"} · ${r.people.length} ${r.people.length === 1 ? "person" : "people"}</span></span></button>`).join("")}</div>
+      <p class="sub" style="margin:.4rem 0 0">Quick start:</p>${quick}`
+    : `<div class="empty" style="margin-top:.8rem"><p style="margin:0"><b>No reports yet.</b> Make your first one and ${esc(ON())} fills in what you've finished.</p>${quick}</div>`}
+  </section>`;
+}
+function rpText(r){
+  const sec = (h, a) => a.length ? `\n${h}\n${a.map(x => "- " + x).join("\n")}\n` : "";
+  return `${r.title}\n${RP_KINDS[r.kind]} · ${rpWhen(r)}\n` + sec("Wins", r.wins.map(w => w.text + (w.proud ? " (proud)" : ""))) + sec("Skills", r.skills) + sec("Made or finished", r.made)
+    + sec("People", r.people.map(p => p.role ? `${p.name}: ${p.role}` : p.name)) + sec("Hard things I got through", r.hardThings) + sec("Proud moments", r.proudMoments)
+    + sec("Numbers", r.numbers.map(n => `${n.value} ${n.label}`.trim())) + sec("What's next", r.next) + `\n${ON()}: ${rpStarla(r)}\n`;
+}
+function reportSheet(r){
+  const ul = a => `<ul class="rp-ul">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const part = (h, a, body) => a.length ? `<h4 class="rp-h">${h}</h4>${body || ul(a)}` : "";
+  const byArea = [...new Set(r.wins.map(w => w.area || ""))];
+  openSheet(`
+    <p class="kick">${esc(RP_KINDS[r.kind])} · ${esc(rpWhen(r))}</p><h3>${esc(r.title)}</h3>
+    <div class="rp-night">${rpSky(r)}<p class="rp-say"><b>${esc(ON())}:</b> ${esc(rpStarla(r))}</p></div>
+    <div class="tiles rp-tiles"><div class="tile"><span class="v num">${r.wins.length}</span><span class="k">Wins</span></div><div class="tile"><span class="v num">${r.skills.length}</span><span class="k">Skills</span></div>
+      <div class="tile"><span class="v num">${r.people.length}</span><span class="k">People</span></div>${r.numbers.slice(0, 3).map(n => `<div class="tile"><span class="v num">${esc(n.value)}</span><span class="k">${esc(n.label)}</span></div>`).join("")}</div>
+    ${r.wins.length ? `<h4 class="rp-h">Wins</h4>${byArea.map(a => `${byArea.length > 1 ? `<p class="rp-area">${esc(a || "Other wins")}</p>` : ""}<ul class="rp-ul">${r.wins.filter(w => (w.area || "") === a).map(w => `<li${w.proud ? ` class="proud"` : ""}>${esc(w.text)}${w.proud ? ` <span class="sub">★ proud</span>` : ""}</li>`).join("")}</ul>`).join("")}` : ""}
+    ${part("Skills you learned", r.skills)}${part("Things you made or finished", r.made)}
+    ${part("People who were part of it", r.people, `<ul class="rp-ul">${r.people.map(p => `<li><b>${esc(p.name)}</b>${p.role ? ` · ${esc(p.role)}` : ""}</li>`).join("")}</ul>`)}
+    ${part("Hard things you got through", r.hardThings)}${part("Proud moments", r.proudMoments)}${part("What's next", r.next)}
+    <p class="sub">Made ${esc(rpDay(r.createdAt))}.</p>
+    <div class="actions"><button class="plain" id="rp-del">Delete this report</button><button class="plain" data-close="1">Close</button><button class="plain" id="rp-copy">Copy as text</button><button class="fill" id="rp-edit">Edit</button></div>`,
+  () => {
+    $("#rp-edit").onclick = () => reportEdit({...r, early:[], numbers:r.numbers});
+    $("#rp-copy").onclick = () => { const t = rpText(r); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Copied. Paste it anywhere."), () => toast("This browser won't copy here.")); };
+    $("#rp-del").onclick = () => armed($("#rp-del"), "Tap again to delete", () => { S.reports = S.reports.filter(x => x.id !== r.id); closeSheet(); commit(); toast("Report deleted"); });
+  });
+}
+
 // ---------------- Taps ----------------
 function openGalaxy(id){ const g = gById(id); if (g) galaxySheet(g); }
 document.addEventListener("click", e => {
@@ -4821,6 +5051,8 @@ document.addEventListener("click", e => {
   if (b.dataset.goal){ target = +b.dataset.goal; render(); return; }
   if (b.dataset.q){ const q = cur().quests.find(x => x.id === b.dataset.q); if (q) questSheet(q, false); return; }
   if (b.dataset.study){ const s = S.study.find(x => x.id === b.dataset.study); if (s) studySheet(s, false); return; }
+  if (b.dataset.report){ const rp = S.reports.find(x => x.id === b.dataset.report); if (rp) reportSheet(rp); return; }
+  if (b.dataset.rpquick){ reportEdit(reportDraft(rpPeriod(b.dataset.rpquick))); return; }
   const a = b.dataset.act;
   if (a === "later"){ setMeta({nudgedOn:todayISO()}); render(); return; }
   if (a === "acct-connect") return acctConnect();
@@ -4834,6 +5066,7 @@ document.addEventListener("click", e => {
   else if (a === "add-study") S.galaxies.length ? studySheet({id:newId(), title:"", date:todayISO(), kind:"study", hours:1, galaxy:S.galaxies[0].id, outcome:null, note:""}, true) : galaxyEdit(null);
   else if (a === "import") ensureOwn(() => { view = "classes"; render(); importSheet(); });
   else if (a === "feeds") feedsSheet(cur());
+  else if (a === "report-new") reportStart();
   else if (a === "course") courseSheet(cur());
   else if (a === "add") questSheet({id:newId(), title:"", cat:(cur().categories?.[0]?.name)||"", due:null, max:100, score:null, done:false, extra:false, outcome:null}, true);
 });
