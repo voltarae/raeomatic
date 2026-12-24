@@ -102,7 +102,11 @@ It lives at raeomatic.com (DreamHost, uploaded by `.github/workflows/deploy.yml`
   reports live in `S.reports` (cleaned by `reportsFrom()`), so they travel in files and account saves; each draws as its own
   little constellation (`rpSky()`) with one line from Starla (`rpStarla()`, written in the page, no AI). Quests keep the day
   they were turned in (`doneOn`) and stars the day they were lit (`on`); things finished before those were kept show as
-  "earlier" wins the player can add. Test: `tests/reports.spec.js`.
+  "earlier" wins the player can add. A report is also a way in: "Log your work" rows (what, galaxy or a new one, kind, hours,
+  a date inside the report, "I can do this now") become study lines (XP at that kind's rate) and lit stars when saved,
+  so work done before it was ever in the sky still counts; `rpLogSummary()` is Starla's live summary of them, and the
+  report keeps `logged` and `summary`. Periods: a day, a week, a month, a year, a term or the player's own dates.
+  Deleting a report leaves the logged work in the sky. Test: `tests/reports.spec.js`.
 - The star bot was called Orbit until December 2026. Inside the code and in sky files she is still `orbit`
   (`S.orbit`, `orbitView`, the `orbit` tab id); renaming those would strand players' skies. Study log lines made
   before the change keep the title "Orbit Tutor quizzes".

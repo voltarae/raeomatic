@@ -66,3 +66,38 @@ test("lighting a star or turning in a quest keeps the day, and old skies open wi
   await page.locator('[data-master="o-3"]').click();
   expect(await page.evaluate(() => "on" in S.galaxies[0].outcomes.find(o => o.id === "o-3"))).toBe(false);
 });
+
+test("log a day's work in a report: hours become XP, a new galaxy and a lit star", async ({ page }) => {
+  const errs = errorsOf(page);
+  await plant(page, { goalGalaxy: 1, v: 1, goal: { title: "First aid", why: "" }, galaxies: [{ id: "g-aid", name: "First aid", emoji: "🩹", color: "Teal", target: 40, after: null, outcomes: [] }], courses: [], study: [] });
+  await tab(page, "reports");
+  await page.locator('[data-rpquick="day"]').first().click();
+  await page.locator("#rp-l0-t").fill("Practiced splints on a friend");
+  await page.locator("#rp-l0-g").selectOption("__new");
+  await page.locator("#rp-l0-n").fill("Splinting");
+  await page.locator("#rp-l0-h").fill("1.5");
+  await page.locator("#rp-l0-s").check();
+  await expect(page.locator("#rp-sum")).toContainText("Today you put in 1.5 hours across Splinting and earned 1 new star");
+  await page.locator("#rp-save").click();
+  await expect(page.locator(".sheet-card .rp-say")).toContainText("+80 XP");
+  const s = await page.evaluate(() => ({ g: S.galaxies.map(g => [g.name, g.outcomes.map(o => o.text + (o.mastered ? " ✓" : ""))]), study: S.study.map(e => [e.title, e.hours]), logged: S.reports[0].logged.length }));
+  expect(s.g).toEqual([["First aid", []], ["Splinting", ["Practiced splints on a friend ✓"]]]);
+  expect(s.study).toEqual([["Practiced splints on a friend", 1.5]]);
+  expect(s.logged).toBe(1);
+  expect(errs).toEqual([]);
+});
+
+test("work logged in a year report keeps its own date inside the year", async ({ page }) => {
+  await plant(page, { goalGalaxy: 1, v: 1, goal: { title: "First aid", why: "" }, galaxies: [{ id: "g-aid", name: "First aid", emoji: "🩹", color: "Teal", target: 40, after: null, outcomes: [] }], courses: [], study: [] });
+  await tab(page, "reports");
+  await page.locator('[data-rpquick="year"]').first().click();
+  const y = new Date().getFullYear();
+  await page.locator("#rp-l0-t").fill("CPR class");
+  await page.locator("#rp-l0-h").fill("3");
+  await page.locator("#rp-l0-d").fill(`${y - 1}-06-01`);
+  await page.locator("#rp-save").click();
+  await expect(page.locator("#rp-err")).toContainText("outside this report's dates");
+  await page.locator("#rp-l0-d").fill(`${y}-03-14`);
+  await page.locator("#rp-save").click();
+  expect(await page.evaluate(() => S.study[0].date)).toBe(`${y}-03-14`);
+});

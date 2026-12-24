@@ -903,6 +903,12 @@ body.pk-page #pk .pk-wrap{width:100%}
 .rp-proud{flex:none;font-size:.9rem}
 .rp-hint{display:block;font-weight:400}
 .rp-early{margin:.4rem 0}
+.rp-log{border:2px solid var(--ink);padding:.6rem .8rem;margin:.6rem 0;box-shadow:3px 3px 0 var(--teal)}
+.rp-log-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
+.rp-log-foot .check{min-height:44px;display:flex;align-items:center;gap:.5rem}
+.rp-sum{background:var(--teal-soft);border:2px solid var(--ink);padding:.2rem .9rem;margin:.6rem 0}
+.rp-sum:empty{display:none}
+.rp-sum ul{margin:.2rem 0 .6rem;padding-left:1.2rem}
 .rp-pick{border:0;padding:0;margin:.8rem 0;display:grid;gap:.2rem}
 .rp-pick .check{min-height:44px;display:flex;align-items:center;gap:.6rem}
 </style>
@@ -4836,7 +4842,7 @@ function pocketAboutHTML(){
 // people, hard things, proud moments and what's next. Reports live in S.reports, so they go in files and account saves
 // with the rest of the sky. Quests keep the day they were turned in (doneOn) and stars the day they were lit (on);
 // anything finished before those dates were kept shows up as an earlier win.
-const RP_KINDS = {month:"Month", term:"Term", year:"Year", custom:"Report"};
+const RP_KINDS = {day:"Day", week:"Week", month:"Month", term:"Term", year:"Year", custom:"Report"};
 const rpStr = (v, n=300) => String(v ?? "").trim().slice(0, n);
 function reportsFrom(list){
   return (Array.isArray(list) ? list : []).filter(r => r && typeof r === "object").slice(0, 200).map(r => ({
@@ -4845,18 +4851,25 @@ function reportsFrom(list){
     from: isoDay(r.from) ? r.from : null, to: isoDay(r.to) ? r.to : null, createdAt: isoDay(r.createdAt) ? r.createdAt : todayISO(),
     areas: (Array.isArray(r.areas) ? r.areas : []).filter(a => a && rpStr(a.name)).slice(0, 30).map(a => ({id:rpStr(a.id, 80) || rpSlug(a.name), name:rpStr(a.name, 80)})),
     wins: (Array.isArray(r.wins) ? r.wins : []).filter(w => w && rpStr(w.text)).slice(0, 400).map(w => ({id:rpStr(w.id, 60) || newId(), text:rpStr(w.text), area:w.area ? rpStr(w.area, 80) : null,
-      date: isoDay(w.date) ? w.date : null, proud:!!w.proud, source:["manual","quest","star","snack","course"].includes(w.source) ? w.source : "manual", ...(w.ref ? {ref:rpStr(w.ref, 80)} : {})})),
+      date: isoDay(w.date) ? w.date : null, proud:!!w.proud, source:["manual","quest","star","snack","course","log"].includes(w.source) ? w.source : "manual", ...(w.ref ? {ref:rpStr(w.ref, 80)} : {})})),
     skills: rpLines(r.skills, s => s && (s.text ?? s)), made: rpLines(r.made, m => m && (m.text ?? m)),
     people: (Array.isArray(r.people) ? r.people : []).filter(p => p && rpStr(p.name)).slice(0, 100).map(p => ({name:rpStr(p.name, 120), role:rpStr(p.role)})),
     hardThings: rpLines(r.hardThings), proudMoments: rpLines(r.proudMoments), next: rpLines(r.next),
-    numbers: (Array.isArray(r.numbers) ? r.numbers : []).filter(n => n && rpStr(n.label)).slice(0, 30).map(n => ({label:rpStr(n.label, 120), value: n.value === "" || n.value == null ? "" : isNaN(+n.value) ? rpStr(n.value, 30) : +n.value}))}));
+    numbers: (Array.isArray(r.numbers) ? r.numbers : []).filter(n => n && rpStr(n.label)).slice(0, 30).map(n => ({label:rpStr(n.label, 120), value: n.value === "" || n.value == null ? "" : isNaN(+n.value) ? rpStr(n.value, 30) : +n.value})),
+    logged: (Array.isArray(r.logged) ? r.logged : []).filter(x => x && rpStr(x.text)).slice(0, 300).map(x => ({text:rpStr(x.text), galaxy:rpStr(x.galaxy, 80), kind:KINDS[x.kind] && !KINDS[x.kind].auto ? x.kind : "study",
+      hours:Math.max(0, +x.hours || 0), star:!!x.star, xp:Math.max(0, Math.round(+x.xp || 0))})),
+    summary: rpStr(r.summary, 400)}));
 }
 function rpLines(list, pick = x => x){ return (Array.isArray(list) ? list : []).map(x => rpStr(pick(x))).filter(Boolean).slice(0, 200); }
 const rpSlug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "area";
 const rpDay = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y, m-1, dd).toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"}); };
-const rpWhen = r => r.from && r.to ? `${rpDay(r.from)} to ${rpDay(r.to)}` : r.from ? `From ${rpDay(r.from)}` : r.to ? `Until ${rpDay(r.to)}` : "Any time";
+const rpWhen = r => r.from && r.from === r.to ? rpDay(r.from) : r.from && r.to ? `${rpDay(r.from)} to ${rpDay(r.to)}` : r.from ? `From ${rpDay(r.from)}` : r.to ? `Until ${rpDay(r.to)}` : "Any time";
 function rpPeriod(kind, extra){
   const t = new Date(), y = t.getFullYear(), m = t.getMonth();
+  if (kind === "day" || kind === "yesterday"){ const dd = new Date(y, m, t.getDate() - (kind === "yesterday" ? 1 : 0));
+    return {kind:"day", from:iso(dd), to:iso(dd), title:dd.toLocaleDateString(undefined, {weekday:"long", month:"long", day:"numeric"})}; }
+  if (kind === "week" || kind === "lastweek"){ const mon = new Date(y, m, t.getDate() - (t.getDay() + 6) % 7 - (kind === "lastweek" ? 7 : 0));
+    return {kind:"week", from:iso(mon), to:iso(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6)), title:`Week of ${mon.toLocaleDateString(undefined, {month:"long", day:"numeric"})}`}; }
   if (kind === "month") return {kind, from:iso(new Date(y, m, 1)), to:iso(new Date(y, m+1, 0)), title:t.toLocaleDateString(undefined, {month:"long", year:"numeric"})};
   if (kind === "last"){ const d = new Date(y, m-1, 1); return {kind:"month", from:iso(d), to:iso(new Date(y, m, 0)), title:d.toLocaleDateString(undefined, {month:"long", year:"numeric"})}; }
   if (kind === "year") return {kind, from:`${y}-01-01`, to:`${y}-12-31`, title:`My ${y}`};
@@ -4896,10 +4909,10 @@ function reportDraft(p){
 }
 
 function reportStart(){
-  const opts = [["month","This month"],["last","Last month"],["year","This year"],["term","A term (one class)"],["custom","My own dates"]];
+  const opts = [["day","Today"],["yesterday","Yesterday"],["week","This week"],["lastweek","Last week"],["month","This month"],["last","Last month"],["year","This year"],["term","A term (one class)"],["custom","My own dates"]];
   openSheet(`
     <p class="kick">New report</p><h3>What stretch of time?</h3>
-    <p class="sub" style="margin:0">${esc(ON())} fills in what you finished in that time. You add the rest.</p>
+    <p class="sub" style="margin:0">${esc(ON())} fills in what you finished in that time. You can also log work that isn't in your sky yet.</p>
     <fieldset class="rp-pick"><legend class="sr">Report for</legend>${opts.map(([k, n], i) => `<label class="check"><input type="radio" name="rp-kind" value="${k}" ${i ? "" : "checked"}> ${n}</label>`).join("")}</fieldset>
     <label id="rp-cw" hidden>Class<select id="rp-course">${S.courses.map(c => `<option value="${esc(c.id)}">${esc(c.code || c.name)}</option>`).join("")}</select></label>
     <div class="row" id="rp-dw" hidden><label>From<input type="date" id="rp-from"></label><label>To<input type="date" id="rp-to"></label></div>
@@ -4907,7 +4920,7 @@ function reportStart(){
     <div class="actions"><button class="plain" data-close="1">Cancel</button><button class="fill" id="rp-next">Next</button></div>`,
   card => {
     const kind = () => card.querySelector('[name="rp-kind"]:checked').value;
-    const sync = () => { $("#rp-cw").hidden = kind() !== "term"; $("#rp-dw").hidden = kind() !== "custom"; };
+    const sync = () => { card.querySelector("#rp-cw").hidden = kind() !== "term"; card.querySelector("#rp-dw").hidden = kind() !== "custom"; };
     card.querySelectorAll('[name="rp-kind"]').forEach(r => r.onchange = sync);
     $("#rp-next").onclick = () => {
       const k = kind();
@@ -4918,7 +4931,19 @@ function reportStart(){
     };
   });
 }
-// One page to check and fill a report: the wins Raeomatic found (untick to leave one out), then the human parts.
+// Logging work in a report: work that isn't in the sky yet. Each row becomes a study line (hours are XP for its galaxy,
+// at that kind's rate) and, when "I can do this now" is ticked, a new star that's already lit. Starla sums it up as you type.
+const rpLogXp = r => { const k = KINDS[r.kind] || KINDS.study; return Math.round((k.flat || 0) + (+r.hours || 0) * k.rate + (r.star ? MASTER_BONUS : 0)); };
+function rpLogSummary(rows, kind){
+  const use = rows.filter(r => r.text.trim()); if (!use.length) return "";
+  const by = {}; use.forEach(r => { const g = r.galaxyName || "your sky"; (by[g] = by[g] || {hours:0, stars:[], xp:0}); by[g].hours += +r.hours || 0; if (r.star) by[g].stars.push(r.text.trim()); by[g].xp += rpLogXp(r); });
+  const names = Object.keys(by), hrs = use.reduce((n, r) => n + (+r.hours || 0), 0), stars = use.filter(r => r.star).length, xp = use.reduce((n, r) => n + rpLogXp(r), 0);
+  const list = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const when = {day:"Today", week:"This week", month:"This month", year:"This year", term:"This term"}[kind] || "Here";
+  const bits = [hrs ? `put in ${fmtN(hrs)} hour${hrs === 1 ? "" : "s"}` : `logged ${use.length} thing${use.length === 1 ? "" : "s"}`];
+  const line = `${when} you ${bits[0]} across ${list(names)}${stars ? ` and earned ${stars} new star${stars === 1 ? "" : "s"}` : ""}. That's +${xp.toLocaleString()} XP for your sky.`;
+  return {line, by:names.map(n => ({name:n, ...by[n]})), hours:hrs, stars, xp};
+}
 function reportEdit(d){
   if (!d) return;
   const area = w => w.area ? `<span class="sub"> · ${esc(w.area)}</span>` : "";
@@ -4928,16 +4953,24 @@ function reportEdit(d){
   const nums = d.numbers.map(n => `${n.value} ${n.label}`.trim());
   const ppl = d.people.map(p => p.role ? `${p.name}: ${p.role}` : p.name);
   const early = d.early || [];
+  const t0 = todayISO(), day0 = rpIn(t0, d) ? t0 : (d.to || d.from || t0);
+  const L = [{text:"", galaxy:S.galaxies[0]?.id || "__new", newName:"", kind:"study", hours:"", star:false, date:day0}];
+  if (d.kind !== "day" && !d.id) L.push({...L[0]});
   openSheet(`
     <p class="kick">${esc(RP_KINDS[d.kind] || "Report")} · ${esc(rpWhen(d))}</p><h3>${d.id ? "Edit your report" : "Check your report"}</h3>
     <label>Title<input id="rp-title" value="${esc(d.title)}"></label>
+    <h4 class="rp-h">Log your work</h4>
+    <p class="sub" style="margin:0">Work that isn't in your sky yet. Hours turn into XP for that galaxy. Tick "I can do this now" to light a new star for it.</p>
+    <div id="rp-log"></div>
+    <div class="bar-row"><button class="plain" type="button" id="rp-log-add">＋ Add more work</button></div>
+    <div id="rp-sum" class="rp-sum" aria-live="polite"></div>
     <h4 class="rp-h">Wins</h4>
     ${d.wins.length ? `<p class="sub" style="margin:0">${d.id ? "Untick a win to take it out." : `${esc(ON())} found these in your sky. Untick any you'd rather leave out.`}</p><ul class="rp-wins">${d.wins.map(w => winRow(w, true)).join("")}</ul>`
-      : `<p class="sub" style="margin:0">${d.id ? "No wins yet." : "Nothing in your sky has a finish date in this stretch yet."}</p>`}
+      : `<p class="sub" style="margin:0">${d.id ? "No wins yet." : "Nothing in your sky has a finish date in this stretch yet. The work you log above counts."}</p>`}
     ${early.length ? `<label class="check rp-early"><input type="checkbox" id="rp-early" ${d.takeEarly ? "checked" : ""}> Also add ${early.length} win${early.length > 1 ? "s" : ""} finished before Raeomatic kept dates</label>
       <ul class="rp-wins" id="rp-early-list" ${d.takeEarly ? "" : "hidden"}>${early.map(w => winRow(w, true)).join("")}</ul>` : ""}
     ${tx("rp-more", "Add your own wins", "Big or small, one per line.", [], 3)}
-    ${tx("rp-skills", "Skills you learned", "One per line.", d.skills)}
+    ${tx("rp-skills", "Skills you learned", "One per line. New stars you light above are added here too.", d.skills)}
     ${tx("rp-made", "Things you made or finished", "One per line.", d.made)}
     ${tx("rp-people", "People who were part of it", "One per line, like: Sam: helped me study.", ppl)}
     ${tx("rp-hard", "Hard things you got through", "What tried to stop you, and how you kept going.", d.hardThings)}
@@ -4948,23 +4981,71 @@ function reportEdit(d){
     <div class="actions"><button class="plain" data-close="1">Cancel</button><button class="fill" id="rp-save">Save report</button></div>`,
   card => {
     const er = $("#rp-early"); if (er) er.onchange = () => { $("#rp-early-list").hidden = !er.checked; };
+    const gName = r => r.galaxy === "__new" ? r.newName.trim() : (gById(r.galaxy) || {}).name || "";
+    const kinds = Object.entries(KINDS).filter(([, v]) => !v.auto);
+    const rowHTML = (r, i) => `<div class="rp-log" data-row="${i}">
+      <label>What you did<input id="rp-l${i}-t" data-lf="text" value="${esc(r.text)}" placeholder="Practiced splints on a friend"></label>
+      <div class="row"><label>Galaxy<select id="rp-l${i}-g" data-lf="galaxy">${S.galaxies.map(g => `<option value="${esc(g.id)}" ${g.id === r.galaxy ? "selected" : ""}>${esc(g.emoji)} ${esc(g.name)}</option>`).join("")}<option value="__new" ${r.galaxy === "__new" ? "selected" : ""}>＋ New galaxy</option></select></label>
+        <label ${r.galaxy === "__new" ? "" : "hidden"} id="rp-l${i}-nw">New galaxy name<input id="rp-l${i}-n" data-lf="newName" value="${esc(r.newName)}" placeholder="Splinting"></label></div>
+      <div class="row"><label>Kind<select id="rp-l${i}-k" data-lf="kind">${kinds.map(([k, v]) => `<option value="${k}" ${k === r.kind ? "selected" : ""}>${v.e} ${v.name}</option>`).join("")}</select></label>
+        <label>Hours<input id="rp-l${i}-h" data-lf="hours" inputmode="decimal" value="${esc(r.hours)}" placeholder="0"></label></div>
+      ${d.kind === "day" ? "" : `<label>When<input type="date" id="rp-l${i}-d" data-lf="date" value="${esc(r.date)}"${d.from ? ` min="${d.from}"` : ""}${d.to ? ` max="${d.to}"` : ""}></label>`}
+      <div class="rp-log-foot"><label class="check"><input type="checkbox" id="rp-l${i}-s" data-lf="star" ${r.star ? "checked" : ""}> I can do this now (lights a new star)</label>
+        ${L.length > 1 ? `<button class="plain" type="button" data-lrm="${i}" aria-label="Remove work ${i + 1}">Remove</button>` : ""}</div></div>`;
+    const sum = () => { const s = rpLogSummary(L.map(r => ({...r, galaxyName:gName(r)})), d.kind);
+      $("#rp-sum").innerHTML = s ? `<p><b>${esc(ON())}'s summary:</b> ${esc(s.line)}</p><ul>${s.by.map(b => `<li><b>${esc(b.name)}</b>: ${fmtN(b.hours)} hr${b.stars.length ? ` · new star${b.stars.length > 1 ? "s" : ""}: ${b.stars.map(esc).join(", ")}` : ""} · +${b.xp} XP</li>`).join("")}</ul>` : ""; };
+    const draw = focus => { $("#rp-log").innerHTML = L.map(rowHTML).join(""); sum(); if (focus) $(focus)?.focus(); };
+    $("#rp-log").addEventListener("input", e => { const el = e.target, row = el.closest("[data-row]"); if (!row || !el.dataset.lf) return;
+      const r = L[+row.dataset.row]; r[el.dataset.lf] = el.type === "checkbox" ? el.checked : el.value;
+      if (el.dataset.lf === "galaxy") $(`#rp-l${row.dataset.row}-nw`).hidden = el.value !== "__new";
+      sum(); });
+    $("#rp-log").addEventListener("change", e => { if (e.target.type === "checkbox" || e.target.tagName === "SELECT") e.target.dispatchEvent(new Event("input", {bubbles:true})); });
+    $("#rp-log").addEventListener("click", e => { const b = e.target.closest("[data-lrm]"); if (!b) return; L.splice(+b.dataset.lrm, 1); draw("#rp-log-add"); });
+    $("#rp-log-add").onclick = () => { const p = L[L.length - 1]; L.push({text:"", galaxy:p?.galaxy || S.galaxies[0]?.id || "__new", newName:"", kind:"study", hours:"", star:false, date:p?.date || day0}); draw(`#rp-l${L.length - 1}-t`); };
+    draw();
     $("#rp-save").onclick = () => {
+      const err = m => { $("#rp-err").textContent = m; return null; };
+      const rows = L.filter(r => r.text.trim());
+      for (const r of rows){
+        if (r.galaxy === "__new" && !r.newName.trim()) return err(`Give the new galaxy for “${r.text.trim()}” a name.`);
+        if (r.hours !== "" && !(+r.hours >= 0)) return err(`Hours for “${r.text.trim()}” need to be a number.`);
+        if (r.date && !rpIn(r.date, d)) return err(`The date for “${r.text.trim()}” is outside this report's dates.`);
+      }
       const lines = id => $("#" + id).value.split("\n").map(t => t.trim()).filter(Boolean);
       const keep = id => card.querySelector(`[data-keep="${id}"]`)?.checked, proud = id => !!card.querySelector(`[data-proud="${id}"]`)?.checked;
       const pool = [...d.wins, ...(er && er.checked ? early : [])];
-      const wins = pool.filter(w => keep(w.id)).map(w => ({...w, proud:proud(w.id)}))
+      const summary = rpLogSummary(rows.map(r => ({...r, galaxyName:gName(r)})), d.kind);
+      // Add the logged work to the sky: new galaxies first, then study lines and lit stars, all dated inside the report.
+      const made = {}, logged = [], logWins = [];
+      for (const r of rows){
+        let g = r.galaxy === "__new" ? null : gById(r.galaxy);
+        if (!g){ const nm = r.newName.trim(); g = made[nm.toLowerCase()] || S.galaxies.find(x => x.name.toLowerCase() === nm.toLowerCase());
+          if (!g){ g = {id:newId(), name:nm, emoji:"✨", color:COLORS[S.galaxies.length % COLORS.length][0], target:50, after:null, outcomes:[]}; S.galaxies.push(g); }
+          made[nm.toLowerCase()] = g; }
+        const text = r.text.trim(), day = isoDay(r.date) ? r.date : day0; let star = null;
+        if (r.star){ star = g.outcomes.find(o => o.text.toLowerCase() === text.toLowerCase());
+          if (star){ if (!star.mastered){ star.mastered = true; star.on = day; } } else { star = {id:newId(), text, mastered:true, from:null, on:day}; g.outcomes.push(star); } }
+        let line = null;
+        if (+r.hours > 0 || r.kind === "cert"){ line = {id:newId(), title:text, date:day, kind:r.kind, hours:+r.hours || 0, galaxy:g.id, outcome:star ? star.id : null, note:"Logged in a report"}; S.study.push(line); }
+        logged.push({text, galaxy:g.name, kind:r.kind, hours:+r.hours || 0, star:!!r.star, xp:rpLogXp(r)});
+        logWins.push({id:newId(), text, area:rpArea(g), date:day, proud:false, source:"log", ref:(star || line || {}).id});
+      }
+      const wins = pool.filter(w => keep(w.id)).map(w => ({...w, proud:proud(w.id)})).concat(logWins)
         .concat(lines("rp-more").map(t => ({id:newId(), text:t, area:null, date:null, proud:false, source:"manual"})));
+      const skills = [...new Set([...lines("rp-skills"), ...logged.filter(x => x.star).map(x => x.text)])];
       const names = [...new Set(wins.map(w => w.area).filter(Boolean))];
       const rp = reportsFrom([{id:d.id || newId(), title:$("#rp-title").value, kind:d.kind, from:d.from, to:d.to, createdAt:d.createdAt || todayISO(),
-        areas:names.map(n => ({id:n, name:n})), wins, skills:lines("rp-skills"), made:lines("rp-made"),
+        areas:names.map(n => ({id:n, name:n})), wins, skills, made:lines("rp-made"),
         people:lines("rp-people").map(t => { const i = t.indexOf(":"); return i > 0 ? {name:t.slice(0, i), role:t.slice(i+1).trim()} : {name:t, role:""}; }),
         hardThings:lines("rp-hard"), proudMoments:lines("rp-proud-t"), next:lines("rp-next"),
-        numbers:lines("rp-nums").map(t => { const m = t.match(/^(-?[\d.,]+)\s+(.+)$/); return m ? {value:+m[1].replace(/,/g, ""), label:m[2]} : {value:"", label:t}; })}])[0];
-      if (!rp.wins.length && !rp.skills.length && !rp.made.length && !rp.proudMoments.length) return $("#rp-err").textContent = "Add at least one win, skill or proud moment.";
+        numbers:lines("rp-nums").map(t => { const m = t.match(/^(-?[\d.,]+)\s+(.+)$/); return m ? {value:+m[1].replace(/,/g, ""), label:m[2]} : {value:"", label:t}; }),
+        logged:[...(d.logged || []), ...logged], summary: summary ? summary.line : (d.summary || "")}])[0];
+      if (!rp.wins.length && !rp.skills.length && !rp.made.length && !rp.proudMoments.length) return err("Log some work or add at least one win, skill or proud moment.");
       const i = S.reports.findIndex(x => x.id === rp.id);
       if (i >= 0) S.reports[i] = rp; else S.reports.unshift(rp);
       view = "reports"; commit(); reportSheet(rp);
-      toast(S.example ? "Report made. The example sky isn't kept, so start your own to keep reports." : "🏆 Report saved");
+      toast(S.example ? "Report made. The example sky isn't kept, so start your own to keep reports."
+        : logged.length ? `🏆 Report saved. Your sky got +${summary.xp.toLocaleString()} XP${summary.stars ? ` and ${summary.stars} new star${summary.stars > 1 ? "s" : ""}` : ""}.` : "🏆 Report saved");
     };
   });
 }
@@ -4994,10 +5075,10 @@ function rpSky(r, W=360, H=150){
 }
 function reportsView(){
   const list = S.reports;
-  const quick = `<div class="bar-row"><button class="tab" data-rpquick="month">This month</button><button class="tab" data-rpquick="year">This year</button><button class="tab" data-act="report-new">Other dates</button></div>`;
+  const quick = `<div class="bar-row"><button class="tab" data-rpquick="day">Today</button><button class="tab" data-rpquick="week">This week</button><button class="tab" data-rpquick="month">This month</button><button class="tab" data-rpquick="year">This year</button><button class="tab" data-act="report-new">Other dates</button></div>`;
   return `<section class="box">
     <div class="box-head"><h3><span class="e">🏆</span>Reports</h3><button class="teal" data-act="report-new">＋ Make a report</button></div>
-    <p class="sub" style="margin:0">Your sky shows the way forward. Reports keep a record of how far you've come: wins, skills, people and the hard things you got through.</p>
+    <p class="sub" style="margin:0">Your sky shows the way forward. Reports keep a record of how far you've come: wins, skills, people and the hard things you got through. Log a day's, week's or year's work in one and ${esc(ON())} adds the hours and new stars to your sky.</p>
     ${list.length ? `<div class="rp-list">${list.map(r => `<button class="rp-card" data-report="${esc(r.id)}">${rpSky(r, 300, 110)}
         <span class="rp-meta"><b>${esc(r.title)}</b><span class="sub">${esc(RP_KINDS[r.kind])} · ${esc(rpWhen(r))}</span>
         <span class="sub num">${r.wins.length} win${r.wins.length === 1 ? "" : "s"} · ${r.skills.length} skill${r.skills.length === 1 ? "" : "s"} · ${r.people.length} ${r.people.length === 1 ? "person" : "people"}</span></span></button>`).join("")}</div>
@@ -5009,7 +5090,7 @@ function rpText(r){
   const sec = (h, a) => a.length ? `\n${h}\n${a.map(x => "- " + x).join("\n")}\n` : "";
   return `${r.title}\n${RP_KINDS[r.kind]} · ${rpWhen(r)}\n` + sec("Wins", r.wins.map(w => w.text + (w.proud ? " (proud)" : ""))) + sec("Skills", r.skills) + sec("Made or finished", r.made)
     + sec("People", r.people.map(p => p.role ? `${p.name}: ${p.role}` : p.name)) + sec("Hard things I got through", r.hardThings) + sec("Proud moments", r.proudMoments)
-    + sec("Numbers", r.numbers.map(n => `${n.value} ${n.label}`.trim())) + sec("What's next", r.next) + `\n${ON()}: ${rpStarla(r)}\n`;
+    + sec("Numbers", r.numbers.map(n => `${n.value} ${n.label}`.trim())) + sec("What's next", r.next) + sec("Added to my sky", r.logged.map(x => `${x.text} (${x.galaxy}${x.hours ? `, ${fmtN(x.hours)} hr` : ""}${x.star ? ", new star" : ""})`)) + `\n${ON()}: ${r.summary || rpStarla(r)}\n`;
 }
 function reportSheet(r){
   const ul = a => `<ul class="rp-ul">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
@@ -5017,7 +5098,8 @@ function reportSheet(r){
   const byArea = [...new Set(r.wins.map(w => w.area || ""))];
   openSheet(`
     <p class="kick">${esc(RP_KINDS[r.kind])} · ${esc(rpWhen(r))}</p><h3>${esc(r.title)}</h3>
-    <div class="rp-night">${rpSky(r)}<p class="rp-say"><b>${esc(ON())}:</b> ${esc(rpStarla(r))}</p></div>
+    <div class="rp-night">${rpSky(r)}<p class="rp-say"><b>${esc(ON())}:</b> ${esc(r.summary || rpStarla(r))}</p></div>
+    ${r.logged.length ? `<h4 class="rp-h">Added to your sky</h4><ul class="rp-ul">${r.logged.map(x => `<li>${esc(x.text)} <span class="sub">· ${esc(x.galaxy)}${x.hours ? ` · ${fmtN(x.hours)} hr` : ""}${x.star ? " · new star" : ""} · +${x.xp} XP</span></li>`).join("")}</ul>` : ""}
     <div class="tiles rp-tiles"><div class="tile"><span class="v num">${r.wins.length}</span><span class="k">Wins</span></div><div class="tile"><span class="v num">${r.skills.length}</span><span class="k">Skills</span></div>
       <div class="tile"><span class="v num">${r.people.length}</span><span class="k">People</span></div>${r.numbers.slice(0, 3).map(n => `<div class="tile"><span class="v num">${esc(n.value)}</span><span class="k">${esc(n.label)}</span></div>`).join("")}</div>
     ${r.wins.length ? `<h4 class="rp-h">Wins</h4>${byArea.map(a => `${byArea.length > 1 ? `<p class="rp-area">${esc(a || "Other wins")}</p>` : ""}<ul class="rp-ul">${r.wins.filter(w => (w.area || "") === a).map(w => `<li${w.proud ? ` class="proud"` : ""}>${esc(w.text)}${w.proud ? ` <span class="sub">★ proud</span>` : ""}</li>`).join("")}</ul>`).join("")}` : ""}
@@ -5027,9 +5109,9 @@ function reportSheet(r){
     <p class="sub">Made ${esc(rpDay(r.createdAt))}.</p>
     <div class="actions"><button class="plain" id="rp-del">Delete this report</button><button class="plain" data-close="1">Close</button><button class="plain" id="rp-copy">Copy as text</button><button class="fill" id="rp-edit">Edit</button></div>`,
   () => {
-    $("#rp-edit").onclick = () => reportEdit({...r, early:[], numbers:r.numbers});
+    $("#rp-edit").onclick = () => reportEdit({...r, early:[], wins:r.wins});
     $("#rp-copy").onclick = () => { const t = rpText(r); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Copied. Paste it anywhere."), () => toast("This browser won't copy here.")); };
-    $("#rp-del").onclick = () => armed($("#rp-del"), "Tap again to delete", () => { S.reports = S.reports.filter(x => x.id !== r.id); closeSheet(); commit(); toast("Report deleted"); });
+    $("#rp-del").onclick = () => armed($("#rp-del"), r.logged.length ? "Tap again to delete (logged work stays in your sky)" : "Tap again to delete", () => { S.reports = S.reports.filter(x => x.id !== r.id); closeSheet(); commit(); toast("Report deleted"); });
   });
 }
 
