@@ -237,6 +237,7 @@ details summary{cursor:pointer;font-weight:700}
 .views .tab .ic{font-size:1.4rem;line-height:1}
 .views .tab .lb{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .views .tab[aria-current="page"]{border-color:var(--ink);background:var(--teal-soft);font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+@media (max-width:699px){.views{gap:0}}     /* eight tabs keep 44px targets on a 390px phone */
 @media (min-width:700px){.views .tab{flex-direction:row;gap:.4rem;font-size:.95rem;min-height:48px}.views .tab .ic{font-size:1.15rem}}
 .goalcard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem}
 @media (max-width:680px){.goalcard{grid-template-columns:minmax(0,1fr)}}
