@@ -70,7 +70,7 @@ QUESTS:
 test("opens on the example sky with nothing broken", async ({ page }) => {
   const errs = errorsOf(page);
   await page.goto("./");
-  await expect(page.locator(".views .tab")).toHaveText(["🏠Home", "🌌Sky", "🤖Starla", "📚Classes", "📖Study", "🛠️Build", "💾Save"]);
+  await expect(page.locator(".views .tab")).toHaveText(["🏠Home", "🌌Sky", "🤖Starla", "📚Classes", "📖Study", "🏆Reports", "🛠️Build", "💾Save"]);
   const s = await sky(page);
   expect(s.example).toBe(true);
   expect(s.galaxies.length).toBeGreaterThan(2);
@@ -254,7 +254,7 @@ test("opens with no connection after the first visit, sky and all", async ({ bro
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await new Promise(done => { server.closeAllConnections(); server.close(done); });   // the site is gone
   await page.reload();
-  await expect(page.locator(".views .tab")).toHaveCount(7);
+  await expect(page.locator(".views .tab")).toHaveCount(8);
   expect((await sky(page)).goal).toBe("Gaffer");
   expect(await page.evaluate(() => fetch("fonts/bebas-neue-latin-400-normal.woff2").then(r => r.ok))).toBe(true);
   expect(await page.evaluate(() => fetch("manifest.webmanifest").then(r => r.json()).then(m => m.name))).toBe("Raeomatic");
